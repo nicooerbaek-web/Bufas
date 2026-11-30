@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T11:07:25.046299+00:00",
+  "updated_at": "2026-11-30T11:34:14.327658+00:00",
   "fact_locks": {
     "max_initial_capital_dkk": 10000.0,
     "leverage": 1.0,
@@ -7,41 +7,44 @@
     "out_of_sample_split": "70% train / 30% unseen test"
   },
   "best_verified_strategy": {
-    "id": "SQUEEZE_20_C2.5_A3.0_P3",
-    "label": "SQUEEZE_20 | Comp 2.5% | 1x Spot | ATR 3.0 | 3 pladser",
-    "entry_style": "SQUEEZE_20",
-    "compounding_pct": 2.5,
+    "id": "DONCHIAN_15_C4.0_A3.0_P3_R10.0",
+    "label": "Donchian 15d | Comp 4.0% | 1x Spot | ATR 3.0 | 3 pladser",
+    "entry_style": "DONCHIAN_15",
+    "compounding_pct": 4.0,
     "fixed_risk_dkk": 200.0,
     "atr_mult": 3.0,
     "max_positions": 3,
+    "rsi_thresh": 10.0,
+    "origin": "EXPLORE_NEW",
+    "failure_reason": "DEEP_DRAWDOWN",
     "oos_verified": true,
-    "robust_score": 1753.28,
+    "robust_score": 2380.96,
     "full_period": {
-      "final_equity": 12061.27,
-      "net_pnl": 2061.27,
-      "return_pct": 20.61,
-      "trades": 27,
-      "win_rate": 44.4,
-      "max_dd_dkk": 1572.81,
-      "costs_dkk": 607.68
+      "final_equity": 12329.54,
+      "net_pnl": 2329.54,
+      "return_pct": 23.3,
+      "trades": 39,
+      "win_rate": 43.6,
+      "max_dd_dkk": 2493.9,
+      "costs_dkk": 944.53
     },
     "train_70pct": {
-      "final_equity": 11567.34,
-      "net_pnl": 1567.34,
-      "return_pct": 15.67,
-      "trades": 17,
-      "win_rate": 47.1,
-      "max_dd_dkk": 1572.81,
-      "costs_dkk": 389.67
+      "final_equity": 10969.22,
+      "net_pnl": 969.22,
+      "return_pct": 9.69,
+      "trades": 30,
+      "win_rate": 36.7,
+      "max_dd_dkk": 2493.9,
+      "costs_dkk": 775.28
     },
     "test_30pct_oos": {
-      "final_equity": 10170.43,
-      "net_pnl": 170.43,
-      "return_pct": 1.7,
-      "trades": 11,
-      "win_rate": 36.4,
-      "max_dd_dkk": 778.99,
-      "costs_dkk": 215.73
+      "final_equity": 11349.79,
+      "net_pnl": 1349.79,
+      "return_pct": 13.5,
+      "trades": 12,
+      "win_rate": 58.3,
+      "max_dd_dkk": 557.86,
+      "costs_dkk": 233.55
     }
   }
 }
