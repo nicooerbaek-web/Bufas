@@ -1,0 +1,47 @@
+{
+  "updated_at": "2026-11-30T11:07:25.046299+00:00",
+  "fact_locks": {
+    "max_initial_capital_dkk": 10000.0,
+    "leverage": 1.0,
+    "cost_multiplier": 1.0,
+    "out_of_sample_split": "70% train / 30% unseen test"
+  },
+  "best_verified_strategy": {
+    "id": "SQUEEZE_20_C2.5_A3.0_P3",
+    "label": "SQUEEZE_20 | Comp 2.5% | 1x Spot | ATR 3.0 | 3 pladser",
+    "entry_style": "SQUEEZE_20",
+    "compounding_pct": 2.5,
+    "fixed_risk_dkk": 200.0,
+    "atr_mult": 3.0,
+    "max_positions": 3,
+    "oos_verified": true,
+    "robust_score": 1753.28,
+    "full_period": {
+      "final_equity": 12061.27,
+      "net_pnl": 2061.27,
+      "return_pct": 20.61,
+      "trades": 27,
+      "win_rate": 44.4,
+      "max_dd_dkk": 1572.81,
+      "costs_dkk": 607.68
+    },
+    "train_70pct": {
+      "final_equity": 11567.34,
+      "net_pnl": 1567.34,
+      "return_pct": 15.67,
+      "trades": 17,
+      "win_rate": 47.1,
+      "max_dd_dkk": 1572.81,
+      "costs_dkk": 389.67
+    },
+    "test_30pct_oos": {
+      "final_equity": 10170.43,
+      "net_pnl": 170.43,
+      "return_pct": 1.7,
+      "trades": 11,
+      "win_rate": 36.4,
+      "max_dd_dkk": 778.99,
+      "costs_dkk": 215.73
+    }
+  }
+}

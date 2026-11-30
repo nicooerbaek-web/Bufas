@@ -1,0 +1,132 @@
+# dashboard.py
+import streamlit as st
+import pandas as pd
+import config
+import database
+import risk_manager
+import paper_engine
+import market_data
+
+st.set_page_config(page_title="Dual Trading Bot v1.0", layout="wide")
+database.init_db()
+
+st.title("Dual Trading Bot v1.0 – Aktier & Krypto (Paper Trading)")
+
+if not config.LIVE_TRADING_ENABLED:
+    st.info("Sikkerhedsstatus: **PAPER TRADING AKTIV** – Live-handel er deaktiveret.")
+
+with st.sidebar:
+    st.header("Kontrolpanel")
+    if st.button("Kør markedsscanning & paper-handel nu", type="primary", use_container_width=True):
+        with st.spinner("Scanner Kraken og aktiemarkedet..."):
+            logs = paper_engine.run_trading_cycle()
+        st.session_state["last_logs"] = logs
+        st.rerun()
+
+    if st.button("Tjek Kraken handelspar", use_container_width=True):
+        with st.spinner("Kontrollerer Kraken API..."):
+            st.session_state["kraken_status"] = market_data.check_kraken_pairs_availability()
+
+    st.divider()
+    st.subheader("Aktive risikogrænser")
+    st.write(f"- Startkapital: **{config.INITIAL_CAPITAL_DKK:,.0f} DKK**")
+    st.write(f"- Maks. risiko/handel: **{config.MAX_RISK_PER_TRADE_DKK:,.0f} DKK**")
+    st.write(f"- Maks. åbne positioner: **{config.MAX_OPEN_POSITIONS}**")
+    st.write(f"- Daglig tabsgrænse: **{config.DAILY_LOSS_LIMIT_DKK:,.0f} DKK**")
+    st.write(f"- Drawdown-grænse: **{config.MAX_DRAWDOWN_LIMIT_DKK:,.0f} DKK**")
+
+if "kraken_status" in st.session_state:
+    st.sidebar.write("**Kraken tilgængelighed:**")
+    for pair, ok in st.session_state["kraken_status"].items():
+        st.sidebar.write(f"{'✅' if ok else '❌'} {pair}")
+
+account = database.get_account_state()
+positions_df = database.get_open_positions()
+trades_df = database.get_trades()
+signals_df = database.get_latest_signals()
+
+cash_dkk = account["cash_dkk"]
+portfolio_value_dkk = (
+    (positions_df["quantity"] * positions_df["entry_price_dkk"]).sum()
+    if not positions_df.empty else 0.0
+)
+total_capital_dkk = cash_dkk + portfolio_value_dkk
+total_pnl_dkk = total_capital_dkk - config.INITIAL_CAPITAL_DKK
+total_return_pct = (total_pnl_dkk / config.INITIAL_CAPITAL_DKK) * 100.0
+total_costs_dkk = trades_df["total_costs_dkk"].sum() if not trades_df.empty else 0.0
+
+risk_status = risk_manager.get_risk_status(total_capital_dkk)
+
+c1, c2, c3, c4, c5 = st.columns(5)
+c1.metric("Samlet kapital", f"{total_capital_dkk:,.2f} DKK")
+c2.metric("Kontantbeholdning", f"{cash_dkk:,.2f} DKK")
+c3.metric("Porteføljeværdi", f"{portfolio_value_dkk:,.2f} DKK")
+c4.metric("Samlet gevinst/tab", f"{total_pnl_dkk:,.2f} DKK", f"{total_return_pct:.2f}%")
+c5.metric("Handelsomkostninger", f"{total_costs_dkk:,.2f} DKK")
+
+st.subheader("Risikostatus (Begge motorer)")
+r1, r2, r3, r4 = st.columns(4)
+r1.metric("Åbne positioner", f"{risk_status['open_positions_count']} / {config.MAX_OPEN_POSITIONS}")
+r2.metric("Dagligt tab", f"{risk_status['daily_loss_dkk']:.2f} / {config.DAILY_LOSS_LIMIT_DKK:.0f} DKK")
+r3.metric("Aktuel drawdown", f"{risk_status['drawdown_dkk']:.2f} / {config.MAX_DRAWDOWN_LIMIT_DKK:.0f} DKK")
+r4.metric("Nye handler tilladt", "JA" if risk_status["can_open_new_trade"] else "NEJ")
+
+if not risk_status["can_open_new_trade"]:
+    st.error("Handel blokeret af risikostyring: " + " | ".join(risk_status["reasons"]))
+
+if "last_logs" in st.session_state:
+    with st.expander("Seneste scanningslog", expanded=True):
+        for entry in st.session_state["last_logs"]:
+            st.write(f"- {entry}")
+
+st.divider()
+
+tab1, tab2, tab3, tab4 = st.tabs([
+    "Aktive positioner", "Købs- & salgssignaler", "Handelsjournal", "Daglig & månedlig rapport"
+])
+
+with tab1:
+    if positions_df.empty:
+        st.write("Ingen aktive positioner i øjeblikket.")
+    else:
+        st.dataframe(positions_df[[
+            "engine", "symbol", "quantity", "entry_price_native", "currency",
+            "stop_loss_native", "take_profit_native", "entry_cost_dkk", "opened_at"
+        ]], use_container_width=True)
+
+with tab2:
+    if signals_df.empty:
+        st.write("Ingen signaler endnu. Tryk på 'Kør markedsscanning & paper-handel nu' i venstre menu.")
+    else:
+        st.dataframe(signals_df[[
+            "engine", "symbol", "signal", "price_native", "currency",
+            "sma50", "sma200", "rsi", "atr", "reason", "scanned_at"
+        ]], use_container_width=True)
+
+with tab3:
+    if trades_df.empty:
+        st.write("Ingen afsluttede handler endnu.")
+    else:
+        st.dataframe(trades_df[[
+            "engine", "symbol", "quantity", "entry_price_native", "exit_price_native",
+            "total_costs_dkk", "pnl_dkk", "pnl_pct", "exit_reason", "closed_at"
+        ]], use_container_width=True)
+
+with tab4:
+    if trades_df.empty:
+        st.write("Ingen afsluttede handler til rapportering endnu.")
+    else:
+        report_df = trades_df.copy()
+        report_df["closed_dt"] = pd.to_datetime(report_df["closed_at"])
+        report_df["Dag"] = report_df["closed_dt"].dt.strftime("%Y-%m-%d")
+        report_df["Måned"] = report_df["closed_dt"].dt.strftime("%Y-%m")
+
+        col_d, col_m = st.columns(2)
+        with col_d:
+            st.write("**Daglig rapport (DKK)**")
+            daily = report_df.groupby("Dag")[["pnl_dkk", "total_costs_dkk"]].sum().reset_index()
+            st.dataframe(daily, use_container_width=True)
+        with col_m:
+            st.write("**Månedlig rapport (DKK)**")
+            monthly = report_df.groupby("Måned")[["pnl_dkk", "total_costs_dkk"]].sum().reset_index()
+            st.dataframe(monthly, use_container_width=True)

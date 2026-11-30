@@ -1,0 +1,248 @@
+{
+  "status": "OK",
+  "timestamp": "2026-11-30T11:07:25.046299+00:00",
+  "fact_locks": {
+    "max_initial_capital_dkk": 10000.0,
+    "leverage": 1.0,
+    "cost_multiplier": 1.0,
+    "out_of_sample_split": "70% train / 30% unseen test"
+  },
+  "data_period": {
+    "start_date": "2025-06-27",
+    "oos_split_date": "2026-06-27",
+    "end_date": "2026-11-30",
+    "verified_assets": 12
+  },
+  "candidates_tested": 120,
+  "oos_verified_count": 54,
+  "best_verified_strategy": {
+    "id": "SQUEEZE_20_C2.5_A3.0_P3",
+    "label": "SQUEEZE_20 | Comp 2.5% | 1x Spot | ATR 3.0 | 3 pladser",
+    "entry_style": "SQUEEZE_20",
+    "compounding_pct": 2.5,
+    "fixed_risk_dkk": 200.0,
+    "atr_mult": 3.0,
+    "max_positions": 3,
+    "oos_verified": true,
+    "robust_score": 1753.28,
+    "full_period": {
+      "final_equity": 12061.27,
+      "net_pnl": 2061.27,
+      "return_pct": 20.61,
+      "trades": 27,
+      "win_rate": 44.4,
+      "max_dd_dkk": 1572.81,
+      "costs_dkk": 607.68
+    },
+    "train_70pct": {
+      "final_equity": 11567.34,
+      "net_pnl": 1567.34,
+      "return_pct": 15.67,
+      "trades": 17,
+      "win_rate": 47.1,
+      "max_dd_dkk": 1572.81,
+      "costs_dkk": 389.67
+    },
+    "test_30pct_oos": {
+      "final_equity": 10170.43,
+      "net_pnl": 170.43,
+      "return_pct": 1.7,
+      "trades": 11,
+      "win_rate": 36.4,
+      "max_dd_dkk": 778.99,
+      "costs_dkk": 215.73
+    }
+  },
+  "top_5": [
+    {
+      "id": "SQUEEZE_20_C2.5_A3.0_P3",
+      "label": "SQUEEZE_20 | Comp 2.5% | 1x Spot | ATR 3.0 | 3 pladser",
+      "entry_style": "SQUEEZE_20",
+      "compounding_pct": 2.5,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 3.0,
+      "max_positions": 3,
+      "oos_verified": true,
+      "robust_score": 1753.28,
+      "full_period": {
+        "final_equity": 12061.27,
+        "net_pnl": 2061.27,
+        "return_pct": 20.61,
+        "trades": 27,
+        "win_rate": 44.4,
+        "max_dd_dkk": 1572.81,
+        "costs_dkk": 607.68
+      },
+      "train_70pct": {
+        "final_equity": 11567.34,
+        "net_pnl": 1567.34,
+        "return_pct": 15.67,
+        "trades": 17,
+        "win_rate": 47.1,
+        "max_dd_dkk": 1572.81,
+        "costs_dkk": 389.67
+      },
+      "test_30pct_oos": {
+        "final_equity": 10170.43,
+        "net_pnl": 170.43,
+        "return_pct": 1.7,
+        "trades": 11,
+        "win_rate": 36.4,
+        "max_dd_dkk": 778.99,
+        "costs_dkk": 215.73
+      }
+    },
+    {
+      "id": "SQUEEZE_20_C3.0_A3.0_P3",
+      "label": "SQUEEZE_20 | Comp 3.0% | 1x Spot | ATR 3.0 | 3 pladser",
+      "entry_style": "SQUEEZE_20",
+      "compounding_pct": 3.0,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 3.0,
+      "max_positions": 3,
+      "oos_verified": true,
+      "robust_score": 1679.71,
+      "full_period": {
+        "final_equity": 12047.85,
+        "net_pnl": 2047.85,
+        "return_pct": 20.48,
+        "trades": 27,
+        "win_rate": 44.4,
+        "max_dd_dkk": 1778.57,
+        "costs_dkk": 684.99
+      },
+      "train_70pct": {
+        "final_equity": 11549.69,
+        "net_pnl": 1549.69,
+        "return_pct": 15.5,
+        "trades": 17,
+        "win_rate": 47.1,
+        "max_dd_dkk": 1778.57,
+        "costs_dkk": 457.85
+      },
+      "test_30pct_oos": {
+        "final_equity": 10153.01,
+        "net_pnl": 153.01,
+        "return_pct": 1.53,
+        "trades": 11,
+        "win_rate": 36.4,
+        "max_dd_dkk": 958.93,
+        "costs_dkk": 242.54
+      }
+    },
+    {
+      "id": "SQUEEZE_20_C2.0_A3.0_P3",
+      "label": "SQUEEZE_20 | Comp 2.0% | 1x Spot | ATR 3.0 | 3 pladser",
+      "entry_style": "SQUEEZE_20",
+      "compounding_pct": 2.0,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 3.0,
+      "max_positions": 3,
+      "oos_verified": true,
+      "robust_score": 1558.62,
+      "full_period": {
+        "final_equity": 11759.2,
+        "net_pnl": 1759.2,
+        "return_pct": 17.59,
+        "trades": 27,
+        "win_rate": 44.4,
+        "max_dd_dkk": 1247.81,
+        "costs_dkk": 515.35
+      },
+      "train_70pct": {
+        "final_equity": 11285.64,
+        "net_pnl": 1285.64,
+        "return_pct": 12.86,
+        "trades": 17,
+        "win_rate": 47.1,
+        "max_dd_dkk": 1247.81,
+        "costs_dkk": 317.06
+      },
+      "test_30pct_oos": {
+        "final_equity": 10222.75,
+        "net_pnl": 222.75,
+        "return_pct": 2.23,
+        "trades": 11,
+        "win_rate": 36.4,
+        "max_dd_dkk": 707.6,
+        "costs_dkk": 196.13
+      }
+    },
+    {
+      "id": "SQUEEZE_20_C0.0_A3.0_P3",
+      "label": "SQUEEZE_20 | Comp 0.0% | 1x Spot | ATR 3.0 | 3 pladser",
+      "entry_style": "SQUEEZE_20",
+      "compounding_pct": 0.0,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 3.0,
+      "max_positions": 3,
+      "oos_verified": true,
+      "robust_score": 1525.41,
+      "full_period": {
+        "final_equity": 11710.94,
+        "net_pnl": 1710.94,
+        "return_pct": 17.11,
+        "trades": 27,
+        "win_rate": 44.4,
+        "max_dd_dkk": 1206.29,
+        "costs_dkk": 480.65
+      },
+      "train_70pct": {
+        "final_equity": 11255.95,
+        "net_pnl": 1255.95,
+        "return_pct": 12.56,
+        "trades": 17,
+        "win_rate": 47.1,
+        "max_dd_dkk": 1206.29,
+        "costs_dkk": 301.02
+      },
+      "test_30pct_oos": {
+        "final_equity": 10232.09,
+        "net_pnl": 232.09,
+        "return_pct": 2.32,
+        "trades": 11,
+        "win_rate": 36.4,
+        "max_dd_dkk": 698.96,
+        "costs_dkk": 193.92
+      }
+    },
+    {
+      "id": "SQUEEZE_20_C0.0_A2.5_P3",
+      "label": "SQUEEZE_20 | Comp 0.0% | 1x Spot | ATR 2.5 | 3 pladser",
+      "entry_style": "SQUEEZE_20",
+      "compounding_pct": 0.0,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 2.5,
+      "max_positions": 3,
+      "oos_verified": true,
+      "robust_score": 1266.3,
+      "full_period": {
+        "final_equity": 11499.84,
+        "net_pnl": 1499.84,
+        "return_pct": 15.0,
+        "trades": 30,
+        "win_rate": 46.7,
+        "max_dd_dkk": 1348.22,
+        "costs_dkk": 601.93
+      },
+      "train_70pct": {
+        "final_equity": 11016.91,
+        "net_pnl": 1016.91,
+        "return_pct": 10.17,
+        "trades": 19,
+        "win_rate": 52.6,
+        "max_dd_dkk": 1348.22,
+        "costs_dkk": 383.05
+      },
+      "test_30pct_oos": {
+        "final_equity": 10207.04,
+        "net_pnl": 207.04,
+        "return_pct": 2.07,
+        "trades": 12,
+        "win_rate": 41.7,
+        "max_dd_dkk": 740.43,
+        "costs_dkk": 234.2
+      }
+    }
+  ]
+}

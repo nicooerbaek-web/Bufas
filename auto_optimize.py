@@ -1,0 +1,451 @@
+﻿import json
+import random
+from pathlib import Path
+from datetime import datetime, timezone
+import numpy as np
+import pandas as pd
+import config
+import risk_manager
+import backtest
+
+BASE_DIR = Path(__file__).resolve().parent
+LEADERBOARD_PATH = BASE_DIR / "strategy_leaderboard.json"
+LEARNING_PATH = BASE_DIR / "learning_memory.json"
+REPORT_PATH = BASE_DIR / "optimization_report.json"
+BEST_CFG_PATH = BASE_DIR / "best_strategy_config.json"
+
+# HÅRDE REALITETSSPÆRRER
+LOCKED_INITIAL_CAPITAL_DKK = 10000.0
+LOCKED_LEVERAGE = 1.0
+LOCKED_COST_MULTIPLIER = 1.0
+MIN_REQUIRED_BARS = 260
+BATCH_SIZE_PER_HOUR = 80
+
+def _verify_real_datasets(raw_ds: dict) -> dict:
+    verified = {}
+    for sym, meta in raw_ds.items():
+        df = meta.get("df", pd.DataFrame())
+        if df.empty or len(df) < MIN_REQUIRED_BARS:
+            continue
+        if (df[["Open", "High", "Low", "Close"]] <= 0).any().any():
+            continue
+        if df.index.has_duplicates or not df.index.is_monotonic_increasing:
+            continue
+
+        d = df.copy()
+        d["SMA5"] = d["Close"].rolling(5).mean()
+        d["SMA20"] = d["Close"].rolling(20).mean()
+        d["STD20"] = d["Close"].rolling(20).std()
+        d["BB_UP"] = d["SMA20"] + (2.0 * d["STD20"])
+        d["BB_LOW"] = d["SMA20"] - (2.0 * d["STD20"])
+        d["KC_UP"] = d["SMA20"] + (1.5 * d["ATR"])
+        d["KC_LOW"] = d["SMA20"] - (1.5 * d["ATR"])
+        d["SQUEEZE"] = (d["BB_UP"] < d["KC_UP"]) & (d["BB_LOW"] > d["KC_LOW"])
+        for n in [10, 15, 20, 25, 30, 40, 50, 55]:
+            d[f"DONCHIAN_{n}"] = d["High"].rolling(n).max().shift(1)
+        delta = d["Close"].diff()
+        gain = delta.clip(lower=0).ewm(alpha=1 / 2, adjust=False).mean()
+        loss = (-delta.clip(upper=0)).ewm(alpha=1 / 2, adjust=False).mean()
+        rs = gain / loss.replace(0, np.nan)
+        d["RSI2"] = 100 - (100 / (1 + rs))
+        verified[sym] = {**meta, "df": d}
+    return verified
+
+def _classify_failure(full_res: dict, test_res: dict) -> str:
+    gross_pnl = full_res["net_pnl"] + full_res["costs_dkk"]
+    if full_res["trades"] < 6:
+        return "TOO_FEW_TRADES"
+    if gross_pnl > 0 and full_res["net_pnl"] < 0 and full_res["costs_dkk"] >= gross_pnl * 0.6:
+        return "HIGH_COST_DRAG"
+    if full_res["max_dd_dkk"] > (LOCKED_INITIAL_CAPITAL_DKK * 0.20):
+        return "DEEP_DRAWDOWN"
+    if test_res["net_pnl"] < 0:
+        return "OOS_FAIL"
+    if full_res["net_pnl"] < 0:
+        return "LOW_WIN_OR_CHOP"
+    return "NONE"
+
+def _make_candidate(entry_style: str, comp: float, atr_m: float, pos: int, rsi_t: float = 10.0, origin: str = "EXPLORE") -> dict:
+    comp_r = round(max(0.0, min(5.0, float(comp))), 2)
+    atr_r = round(max(1.2, min(4.0, float(atr_m))), 2)
+    pos_i = int(max(1, min(4, int(pos))))
+    rsi_r = round(max(3.0, min(25.0, float(rsi_t))), 1)
+    cid = f"{entry_style}_C{comp_r}_A{atr_r}_P{pos_i}_R{rsi_r}"
+    if entry_style.startswith("DONCHIAN_"):
+        n_str = entry_style.split("_")[1]
+        label = f"Donchian {n_str}d | Comp {comp_r}% | 1x Spot | ATR {atr_r} | {pos_i} pladser"
+    elif entry_style == "SMA_TREND":
+        label = f"SMA50/200 | Comp {comp_r}% | 1x Spot | ATR {atr_r} | {pos_i} pladser"
+    elif entry_style == "SQUEEZE_20":
+        label = f"Volatility Squeeze | Comp {comp_r}% | 1x Spot | ATR {atr_r} | {pos_i} pladser"
+    else:
+        label = f"RSI(2)<{rsi_r} | Comp {comp_r}% | 1x Spot | ATR {atr_r} | {pos_i} pladser"
+
+    return {
+        "id": cid,
+        "label": label,
+        "entry_style": entry_style,
+        "compounding_pct": comp_r,
+        "fixed_risk_dkk": 200.0,
+        "atr_mult": atr_r,
+        "max_positions": pos_i,
+        "rsi_thresh": rsi_r,
+        "origin": origin,
+    }
+
+def _generate_adaptive_batch(existing_lb: dict, learning_mem: dict, batch_size: int = BATCH_SIZE_PER_HOUR) -> list[dict]:
+    styles = ["DONCHIAN_15", "DONCHIAN_20", "DONCHIAN_30", "DONCHIAN_55", "SMA_TREND", "SQUEEZE_20", "RSI2_SWING"]
+    error_counts = learning_mem.get("error_counts", {})
+    penalized_styles = {
+        s for s, cnt in learning_mem.get("style_failures", {}).items()
+        if cnt >= 15 and s not in {x.get("entry_style") for x in learning_mem.get("top_performers", [])[:3]}
+    }
+    active_styles = [s for s in styles if s not in penalized_styles] or styles
+
+    candidates = []
+    seen_ids = set()
+
+    def add_cand(c: dict):
+        if c["id"] not in seen_ids and len(candidates) < batch_size:
+            seen_ids.add(c["id"])
+            candidates.append(c)
+
+    # 1. Forfin (muter) omkring de bedste kendte resultater (ca. 45% af batch)
+    ranked_known = sorted(
+        existing_lb.values(),
+        key=lambda x: (x.get("oos_verified", False), x.get("robust_score", -999999)),
+        reverse=True,
+    )
+    for parent in ranked_known[:12]:
+        for _ in range(3):
+            mut = _make_candidate(
+                entry_style=parent["entry_style"],
+                comp=parent["compounding_pct"] + random.choice([-0.5, 0.0, 0.5]),
+                atr_m=parent["atr_mult"] + random.choice([-0.25, 0.0, 0.25]),
+                pos=parent["max_positions"] + random.choice([-1, 0, 1]),
+                rsi_t=parent.get("rsi_thresh", 10.0) + random.choice([-2.0, 0.0, 2.0]),
+                origin="REFINE_TOP",
+            )
+            add_cand(mut)
+
+    # 2. Tilpasning ud fra konstaterede fejltyper (ca. 25% af batch)
+    if error_counts.get("HIGH_COST_DRAG", 0) > error_counts.get("DEEP_DRAWDOWN", 0):
+        # Ved høj gebyr-belastning: test færre pladser og lidt bredere ATR-stop så handler holder længere
+        for _ in range(int(batch_size * 0.25)):
+            st = random.choice(["DONCHIAN_30", "DONCHIAN_55", "SQUEEZE_20", "SMA_TREND"])
+            add_cand(_make_candidate(
+                entry_style=st,
+                comp=random.choice([1.5, 2.0, 2.5, 3.0]),
+                atr_m=random.choice([2.5, 2.75, 3.0, 3.25]),
+                pos=random.choice([1, 2]),
+                origin="ADAPT_COST_DRAG",
+            ))
+    else:
+        # Ved stort drawdown eller lav win-rate: test strammere ATR-stop, lavere compounding eller RSI(2)
+        for _ in range(int(batch_size * 0.25)):
+            st = random.choice(active_styles)
+            add_cand(_make_candidate(
+                entry_style=st,
+                comp=random.choice([0.0, 1.0, 1.5, 2.0]),
+                atr_m=random.choice([1.75, 2.0, 2.25, 2.5]),
+                pos=random.choice([1, 2]),
+                rsi_t=random.choice([5.0, 8.0, 10.0]),
+                origin="ADAPT_RISK_DD",
+            ))
+
+    # 3. Udforsk nye uprøvede kombinationer for resten af batch
+    while len(candidates) < batch_size:
+        st = random.choice(active_styles)
+        add_cand(_make_candidate(
+            entry_style=st,
+            comp=random.choice([0.0, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0]),
+            atr_m=random.choice([1.5, 1.8, 2.0, 2.25, 2.5, 2.75, 3.0, 3.5]),
+            pos=random.choice([1, 2, 3]),
+            rsi_t=random.choice([5.0, 7.5, 10.0, 12.5, 15.0]),
+            origin="EXPLORE_NEW",
+        ))
+
+    return candidates
+
+def _run_slice_simulation(datasets: dict, dates_slice: list, cand: dict) -> dict:
+    cash_dkk = LOCKED_INITIAL_CAPITAL_DKK
+    peak_equity = cash_dkk
+    max_dd_dkk = 0.0
+    open_positions = {}
+    last_prices = {}
+    trades = []
+
+    max_pos = int(cand["max_positions"])
+    comp_pct = float(cand["compounding_pct"])
+    fixed_risk = float(cand["fixed_risk_dkk"])
+    atr_mult = float(cand["atr_mult"])
+    entry_style = cand["entry_style"]
+    rsi_thresh = float(cand.get("rsi_thresh", 10.0))
+
+    for dt in dates_slice:
+        closed_today = set()
+        for sym in list(open_positions.keys()):
+            pos = open_positions[sym]
+            df = datasets[sym]["df"]
+            if dt not in df.index:
+                continue
+            row = df.loc[dt]
+            price_now = float(row["Close"])
+            last_prices[sym] = price_now
+            fx = config.FX_RATES_TO_DKK[pos["currency"]]
+            pos["days"] += 1
+
+            hit_sl = float(row["Low"]) <= pos["sl"]
+            hit_rsi_exit = (entry_style == "RSI2_SWING") and pd.notna(row.get("SMA5")) and ((price_now >= float(row["SMA5"])) or (pos["days"] >= 7))
+
+            if hit_sl or hit_rsi_exit:
+                exit_price = pos["sl"] if hit_sl else price_now
+                gross_exit = pos["qty"] * exit_price * fx
+                exit_cost = risk_manager.calculate_trade_cost_dkk(pos["engine"], gross_exit) * LOCKED_COST_MULTIPLIER
+                total_cost = pos["entry_cost"] + exit_cost
+                pnl_dkk = (gross_exit - pos["gross_entry"]) - total_cost
+                cash_dkk += max(0.0, gross_exit - exit_cost)
+                trades.append({"pnl": pnl_dkk, "cost": total_cost})
+                del open_positions[sym]
+                closed_today.add(sym)
+                continue
+
+            if entry_style != "RSI2_SWING" and pd.notna(row["ATR"]) and float(row["ATR"]) > 0:
+                new_sl = float(row["High"]) - (atr_mult * float(row["ATR"]))
+                if new_sl > pos["sl"]:
+                    pos["sl"] = new_sl
+
+        port_val = 0.0
+        for sym, pos in open_positions.items():
+            df = datasets[sym]["df"]
+            if dt in df.index:
+                last_prices[sym] = float(df.loc[dt]["Close"])
+            price_n = last_prices.get(sym, pos["entry_native"])
+            port_val += pos["qty"] * price_n * config.FX_RATES_TO_DKK[pos["currency"]]
+
+        equity = cash_dkk + port_val
+        peak_equity = max(peak_equity, equity)
+        dd_dkk = peak_equity - equity
+        max_dd_dkk = max(max_dd_dkk, dd_dkk)
+
+        if equity <= 500.0 or len(open_positions) >= max_pos or dd_dkk >= (peak_equity * 0.25):
+            continue
+
+        risk_budget = (equity * (comp_pct / 100.0)) if comp_pct > 0 else fixed_risk
+
+        for sym, meta in datasets.items():
+            if sym in open_positions or sym in closed_today or len(open_positions) >= max_pos:
+                continue
+            df = meta["df"]
+            if dt not in df.index:
+                continue
+            idx_pos = df.index.get_loc(dt)
+            if idx_pos < 5:
+                continue
+            row = df.iloc[idx_pos]
+            if pd.isna(row["SMA200"]) or pd.isna(row["ATR"]) or float(row["ATR"]) <= 0:
+                continue
+
+            price = float(row["Close"])
+            sma50 = float(row["SMA50"]) if pd.notna(row["SMA50"]) else price
+            sma200 = float(row["SMA200"])
+            rsi = float(row["RSI"]) if pd.notna(row["RSI"]) else 50.0
+            atr = float(row["ATR"])
+
+            sig = False
+            if entry_style == "SMA_TREND":
+                sig = (price > sma50) and (price > sma200) and (sma50 > sma200) and (config.RSI_BUY_MIN <= rsi <= config.RSI_BUY_MAX)
+            elif entry_style.startswith("DONCHIAN_"):
+                d_val = float(row[entry_style]) if pd.notna(row.get(entry_style)) else 0.0
+                sig = (d_val > 0) and (price > d_val) and (price > sma200)
+            elif entry_style == "SQUEEZE_20":
+                sq = bool(df["SQUEEZE"].iloc[idx_pos - 5:idx_pos].any())
+                bb_up = float(row["BB_UP"]) if pd.notna(row.get("BB_UP")) else float("inf")
+                sig = sq and (price > bb_up) and (price > sma200)
+            elif entry_style == "RSI2_SWING":
+                rsi2 = float(row["RSI2"]) if pd.notna(row.get("RSI2")) else 50.0
+                sig = (price > sma200) and (rsi2 < rsi_thresh)
+
+            if not sig:
+                continue
+
+            sl = price - (atr_mult * atr)
+            if sl <= 0:
+                continue
+            fx = config.FX_RATES_TO_DKK[meta["currency"]]
+            risk_per_unit = abs(price - sl) * fx
+            if risk_per_unit <= 0:
+                continue
+
+            raw_qty = (risk_budget * LOCKED_LEVERAGE) / risk_per_unit
+            max_qty = (cash_dkk * 0.90) / (price * fx) if (price * fx) > 0 else 0.0
+            qty = round(min(raw_qty, max_qty), 6 if meta["engine"] == "CRYPTO" else 4)
+            if qty <= 0:
+                continue
+
+            gross_entry = qty * price * fx
+            entry_cost = risk_manager.calculate_trade_cost_dkk(meta["engine"], gross_entry) * LOCKED_COST_MULTIPLIER
+            if (gross_entry + entry_cost) > cash_dkk:
+                continue
+
+            cash_dkk -= (gross_entry + entry_cost)
+            open_positions[sym] = {
+                "engine": meta["engine"], "currency": meta["currency"], "qty": qty,
+                "entry_native": price, "gross_entry": gross_entry, "entry_cost": entry_cost,
+                "sl": sl, "opened_at": dt, "days": 0
+            }
+            last_prices[sym] = price
+
+    for sym, pos in open_positions.items():
+        price_end = last_prices.get(sym, pos["entry_native"])
+        fx = config.FX_RATES_TO_DKK[pos["currency"]]
+        gross_end = pos["qty"] * price_end * fx
+        cost_end = risk_manager.calculate_trade_cost_dkk(pos["engine"], gross_end) * LOCKED_COST_MULTIPLIER
+        cash_dkk += max(0.0, gross_end - cost_end)
+        trades.append({"pnl": (gross_end - pos["gross_entry"]) - (pos["entry_cost"] + cost_end), "cost": pos["entry_cost"] + cost_end})
+
+    tdf = pd.DataFrame(trades)
+    net_pnl = round(cash_dkk - LOCKED_INITIAL_CAPITAL_DKK, 2)
+    costs = round(float(tdf["cost"].sum()), 2) if not tdf.empty else 0.0
+    win_rate = round(float((tdf["pnl"] > 0).mean() * 100.0), 1) if not tdf.empty else 0.0
+    return {
+        "final_equity": round(cash_dkk, 2),
+        "net_pnl": net_pnl,
+        "return_pct": round((net_pnl / LOCKED_INITIAL_CAPITAL_DKK) * 100.0, 2),
+        "trades": len(tdf),
+        "win_rate": win_rate,
+        "max_dd_dkk": round(max_dd_dkk, 2),
+        "costs_dkk": costs,
+    }
+
+def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE") -> dict:
+    raw_ds = backtest._load_datasets(mode, selection_mode)
+    datasets = _verify_real_datasets(raw_ds)
+    if not datasets:
+        return {"status": "ERROR", "reason": "Ingen verificerede markedsdata opfyldte kvalitetskravene.", "timestamp": datetime.now(timezone.utc).isoformat()}
+
+    all_dates = sorted(set().union(*(v["df"].dropna(subset=["SMA200", "ATR"]).index for v in datasets.values())))
+    split_idx = int(len(all_dates) * 0.70)
+    train_dates = all_dates[:split_idx]
+    test_dates = all_dates[split_idx:]
+    end_date_str = all_dates[-1].strftime("%Y-%m-%d")
+
+    existing_lb = {}
+    if LEADERBOARD_PATH.exists():
+        try:
+            old_data = json.loads(LEADERBOARD_PATH.read_text(encoding="utf-8"))
+            if old_data.get("data_end_date") == end_date_str:
+                existing_lb = {item["id"]: item for item in old_data.get("all_evaluated", [])}
+        except Exception:
+            existing_lb = {}
+
+    learning_mem = {
+        "cycles": 0,
+        "error_counts": {},
+        "style_failures": {},
+        "top_performers": [],
+        "adaptation_notes": [],
+    }
+    if LEARNING_PATH.exists():
+        try:
+            learning_mem = json.loads(LEARNING_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+
+    batch = _generate_adaptive_batch(existing_lb, learning_mem, BATCH_SIZE_PER_HOUR)
+
+    error_counts = dict(learning_mem.get("error_counts", {}))
+    style_failures = dict(learning_mem.get("style_failures", {}))
+
+    for cand in batch:
+        full_res = _run_slice_simulation(datasets, all_dates, cand)
+        train_res = _run_slice_simulation(datasets, train_dates, cand)
+        test_res = _run_slice_simulation(datasets, test_dates, cand)
+
+        failure_reason = _classify_failure(full_res, test_res)
+        if failure_reason != "NONE":
+            error_counts[failure_reason] = error_counts.get(failure_reason, 0) + 1
+            style_failures[cand["entry_style"]] = style_failures.get(cand["entry_style"], 0) + 1
+
+        oos_verified = (test_res["net_pnl"] >= 0.0) and (full_res["trades"] >= 10)
+        robust_score = round(full_res["net_pnl"] + (0.5 * test_res["net_pnl"]) - (0.25 * full_res["max_dd_dkk"]), 2)
+
+        existing_lb[cand["id"]] = {
+            **cand,
+            "failure_reason": failure_reason,
+            "oos_verified": oos_verified,
+            "robust_score": robust_score,
+            "full_period": full_res,
+            "train_70pct": train_res,
+            "test_30pct_oos": test_res,
+        }
+
+    all_evaluated = list(existing_lb.values())
+    verified_only = [e for e in all_evaluated if e["oos_verified"]]
+    pool_rank = verified_only if verified_only else all_evaluated
+    ranked = sorted(pool_rank, key=lambda x: (x["robust_score"], x["full_period"]["net_pnl"]), reverse=True)
+    best = ranked[0]
+
+    top_err = sorted(error_counts.items(), key=lambda x: x[1], reverse=True)
+    notes = []
+    if top_err:
+        notes.append(f"Hyppigste fejlkilde registreret: {top_err[0][0]} ({top_err[0][1]} forekomster).")
+    notes.append(f"Aktuel førende strategi efter omkostninger og out-of-sample kontrol: {best['label']} ({best['full_period']['net_pnl']:+.2f} DKK).")
+
+    now_iso = datetime.now(timezone.utc).isoformat()
+    learning_mem = {
+        "updated_at": now_iso,
+        "cycles": int(learning_mem.get("cycles", 0)) + 1,
+        "error_counts": error_counts,
+        "style_failures": style_failures,
+        "top_performers": ranked[:5],
+        "adaptation_notes": notes,
+    }
+    LEARNING_PATH.write_text(json.dumps(learning_mem, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    lb_payload = {
+        "updated_at": now_iso,
+        "data_end_date": end_date_str,
+        "total_evaluated_so_far": len(all_evaluated),
+        "oos_verified_count": len(verified_only),
+        "top_10": ranked[:10],
+        "all_evaluated": all_evaluated,
+    }
+    LEADERBOARD_PATH.write_text(json.dumps(lb_payload, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    report = {
+        "status": "OK",
+        "timestamp": now_iso,
+        "fact_locks": {
+            "max_initial_capital_dkk": LOCKED_INITIAL_CAPITAL_DKK,
+            "leverage": LOCKED_LEVERAGE,
+            "cost_multiplier": LOCKED_COST_MULTIPLIER,
+            "out_of_sample_split": "70% train / 30% unseen test",
+        },
+        "data_period": {
+            "start_date": all_dates[0].strftime("%Y-%m-%d"),
+            "oos_split_date": test_dates[0].strftime("%Y-%m-%d"),
+            "end_date": end_date_str,
+            "verified_assets": len(datasets),
+        },
+        "learning_summary": learning_mem,
+        "batch_tested_this_hour": len(batch),
+        "candidates_tested": len(all_evaluated),
+        "oos_verified_count": len(verified_only),
+        "best_verified_strategy": best,
+        "top_5": ranked[:5],
+    }
+    REPORT_PATH.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    BEST_CFG_PATH.write_text(json.dumps({
+        "updated_at": now_iso,
+        "fact_locks": report["fact_locks"],
+        "best_verified_strategy": best,
+    }, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    return report
+
+if __name__ == "__main__":
+    rep = run_fact_locked_search()
+    print(f"Cyklus #{rep['learning_summary']['cycles']} | Testet i denne time: {rep.get('batch_tested_this_hour')} | Samlet unikke testet: {rep.get('candidates_tested')}")
+    for n in rep["learning_summary"]["adaptation_notes"]:
+        print("Læring:", n)

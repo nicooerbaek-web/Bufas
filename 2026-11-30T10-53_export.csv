@@ -1,0 +1,7 @@
+﻿,Løsning,Slutkapital (DKK),Netto P/L (DKK),Afkast (%),Handler,Win-rate (%),Profit Factor,Maks. Drawdown (DKK),Omkostninger (DKK)
+0,"1. Reference: Donchian 20d + 2,5% Compounding",10321.62,321.62,3.22,32,37.5,1.13,2431.47,829.63
+1,"2. Pyramiding (tilkøb i vindere) + 4,0% Compounding",8870.55,-1129.45,-11.29,32,28.1,0.76,3344.76,1064.63
+2,3. 4H Krypto + Daglige Aktier + Donchian + Pyramiding,9194.36,-805.64,-8.06,27,22.2,0.72,2204.41,712.91
+3,"4. 2x Gearing + Donchian 20d + 2,5% Compounding",10387.15,387.15,3.87,32,37.5,1.09,4846.91,1649.92
+4,"5. Vinder-fokus (5 bedst) + Pyramiding + 4,0% Comp.",9824.29,-175.71,-1.76,27,29.6,1.1,3141.15,1015.91
+5,"6. Vinder-fokus + 2x Gearing + Pyramiding + 3,0% Comp.",9138.18,-861.82,-8.62,27,22.2,1,5779.55,1714.94

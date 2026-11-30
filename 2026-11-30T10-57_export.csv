@@ -1,0 +1,7 @@
+﻿,Løsning,Slutkapital (DKK),Netto P/L (DKK),Afkast (%),Handler,Win-rate (%),Profit Factor,Maks. Drawdown (DKK),Omkostninger (DKK)
+0,"1. Reference: Donchian 20d + 2,5% Comp. (1x)",10321.61,321.61,3.22,32,37.5,1.13,2431.47,829.63
+1,2. 2x-Stress A: 3x Gearing + 5% Compounding,7186.46,-2813.54,-28.14,19,31.6,0.64,6470.83,1789.7
+2,3. 2x-Stress B: 3x Gearing + 8% Compounding,5944.08,-4055.92,-40.56,23,30.4,0.6,9230.28,2204.94
+3,"4. Høj-beta univers + 2,5x Gearing + 5% Comp.",8554.76,-1445.24,-14.45,18,33.3,0.92,7880.91,1732.98
+4,5. Lavere gebyr (-65%) + 3x Gearing + 5% Comp.,12055.18,2055.18,20.55,31,41.9,1.26,6679.77,1139.75
+5,6. Max 2x-jagt: Høj-beta + Lav gebyr + 3x + 6% Comp.,10085.72,85.72,0.86,19,31.6,1.05,11266.82,937.35

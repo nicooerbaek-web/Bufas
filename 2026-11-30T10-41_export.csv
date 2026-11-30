@@ -1,0 +1,7 @@
+﻿,Scenarie,Slutkapital (DKK),Netto P/L (DKK),Afkast (%),Handler,Win-rate (%),Profit Factor,Maks. Drawdown (DKK),Omkostninger (DKK)
+0,1. Baseline (200 DKK | 2 pladser | Standard),10207.73,207.73,2.08,44,31.8,1,1263.78,874.19
+1,2. Stærk trend-filter (200 DKK | 2 pladser | Stærk trend),9880.56,-119.44,-1.19,42,33.3,0.91,1341.78,828.08
+2,3. Offensiv risiko (350 DKK | 2 pladser | Standard),9418.1,-581.9,-5.82,44,31.8,0.79,2186.96,1237.01
+3,4. Offensiv + Stærk trend (350 DKK | 2 pladser | Stærk trend),9462.94,-537.06,-5.37,42,33.3,0.8,2137.97,1177.65
+4,5. Offensiv + 3 pladser (350 DKK | 3 pladser | Stærk trend),8714.33,-1285.67,-12.86,57,28.1,0.68,2402.68,1297.68
+5,6. Høj risiko + 3 pladser (500 DKK | 3 pladser | Stærk trend),8606.34,-1393.66,-13.94,57,26.3,0.68,2747.14,1421.21

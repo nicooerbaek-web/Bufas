@@ -1,0 +1,7 @@
+﻿,Strategikoncept,Slutkapital (DKK),Netto P/L (DKK),Afkast (%),Handler,Win-rate (%),Profit Factor,Maks. Drawdown (DKK),Omkostninger (DKK)
+0,1. RSI(2) Pullback Swing (1x Spot | Standard gebyr),7533.84,-2466.16,-24.66,80,61.3,0.69,2787.76,2124.42
+1,2. RSI(2) Pullback Swing (2x Gearing | Lav gebyr),7788.44,-2211.56,-22.12,80,66.2,0.88,3575.45,2280.66
+2,3. Momentum Rotation Top-2 (1x Spot | Hver 14. dag),7672.79,-2327.21,-23.27,67,50.7,0.89,5961.73,2275.6
+3,4. Momentum Rotation Top-2 (2x Gearing | Lav gebyr),7157.12,-2842.88,-28.43,67,50.7,0.93,11228.89,2566.6
+4,5. Momentum Rotation Top-1 (2x Gearing | Koncentreret),7127.27,-2872.73,-28.73,35,51.4,0.92,12574.77,2408.94
+5,6. Volatility Squeeze Breakout (2x Gearing | 4% Comp.),10880.4,880.4,8.8,32,46.9,1.27,2406.25,1260.93
