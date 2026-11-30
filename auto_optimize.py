@@ -1,4 +1,5 @@
 ﻿import json
+import math
 import random
 from pathlib import Path
 from datetime import datetime, timezone
@@ -15,12 +16,15 @@ WINNER_HISTORY_PATH = BASE_DIR / "winner_history.json"
 REPORT_PATH = BASE_DIR / "optimization_report.json"
 BEST_CFG_PATH = BASE_DIR / "best_strategy_config.json"
 
-# HÅRDE REALITETSSPÆRRER
+# HÅRDE REALITETSSPÆRRER & 2-ÅRS FORDOBLINGSMÅL
 LOCKED_INITIAL_CAPITAL_DKK = 10000.0
 LOCKED_LEVERAGE = 1.0
 LOCKED_COST_MULTIPLIER = 1.0
+TARGET_2YR_RETURN_PCT = 100.0
+REQUIRED_CAGR_PCT = ((1.0 + (TARGET_2YR_RETURN_PCT / 100.0)) ** 0.5 - 1.0) * 100.0  # ~41.42% p.a.
 MIN_REQUIRED_BARS = 260
 BATCH_SIZE_PER_HOUR = 80
+
 
 def _verify_real_datasets(raw_ds: dict) -> dict:
     verified = {}
@@ -52,35 +56,40 @@ def _verify_real_datasets(raw_ds: dict) -> dict:
         verified[sym] = {**meta, "df": d}
     return verified
 
+
 def _classify_failure(full_res: dict, test_res: dict) -> str:
     gross_pnl = full_res["net_pnl"] + full_res["costs_dkk"]
     if full_res["trades"] < 6:
         return "TOO_FEW_TRADES"
     if gross_pnl > 0 and full_res["net_pnl"] < 0 and full_res["costs_dkk"] >= gross_pnl * 0.6:
         return "HIGH_COST_DRAG"
-    if full_res["max_dd_dkk"] > (LOCKED_INITIAL_CAPITAL_DKK * 0.20):
+    if full_res["max_dd_dkk"] > (LOCKED_INITIAL_CAPITAL_DKK * 0.25):
         return "DEEP_DRAWDOWN"
     if test_res["net_pnl"] < 0:
         return "OOS_FAIL"
+    if full_res.get("projected_2yr_return_pct", 0.0) < TARGET_2YR_RETURN_PCT:
+        return "BELOW_2YR_DOUBLE_TARGET"
     if full_res["net_pnl"] < 0:
         return "LOW_WIN_OR_CHOP"
     return "NONE"
 
+
 def _make_candidate(entry_style: str, comp: float, atr_m: float, pos: int, rsi_t: float = 10.0, origin: str = "EXPLORE") -> dict:
-    comp_r = round(max(0.0, min(5.0, float(comp))), 2)
+    # Altid positiv compounding så gevinst geninvesteres i indsatsen
+    comp_r = round(max(1.0, min(5.0, float(comp))), 2)
     atr_r = round(max(1.2, min(4.0, float(atr_m))), 2)
     pos_i = int(max(1, min(4, int(pos))))
     rsi_r = round(max(3.0, min(25.0, float(rsi_t))), 1)
     cid = f"{entry_style}_C{comp_r}_A{atr_r}_P{pos_i}_R{rsi_r}"
     if entry_style.startswith("DONCHIAN_"):
         n_str = entry_style.split("_")[1]
-        label = f"Donchian {n_str}d | Comp {comp_r}% | 1x Spot | ATR {atr_r} | {pos_i} pladser"
+        label = f"Donchian {n_str}d | Geninvest {comp_r}% | 1x Spot | ATR {atr_r} | {pos_i} pladser"
     elif entry_style == "SMA_TREND":
-        label = f"SMA50/200 | Comp {comp_r}% | 1x Spot | ATR {atr_r} | {pos_i} pladser"
+        label = f"SMA50/200 | Geninvest {comp_r}% | 1x Spot | ATR {atr_r} | {pos_i} pladser"
     elif entry_style == "SQUEEZE_20":
-        label = f"Volatility Squeeze | Comp {comp_r}% | 1x Spot | ATR {atr_r} | {pos_i} pladser"
+        label = f"Volatility Squeeze | Geninvest {comp_r}% | 1x Spot | ATR {atr_r} | {pos_i} pladser"
     else:
-        label = f"RSI(2)<{rsi_r} | Comp {comp_r}% | 1x Spot | ATR {atr_r} | {pos_i} pladser"
+        label = f"RSI(2)<{rsi_r} | Geninvest {comp_r}% | 1x Spot | ATR {atr_r} | {pos_i} pladser"
 
     return {
         "id": cid,
@@ -91,8 +100,10 @@ def _make_candidate(entry_style: str, comp: float, atr_m: float, pos: int, rsi_t
         "atr_mult": atr_r,
         "max_positions": pos_i,
         "rsi_thresh": rsi_r,
+        "target_2yr_return_pct": TARGET_2YR_RETURN_PCT,
         "origin": origin,
     }
+
 
 def _generate_adaptive_batch(existing_lb: dict, learning_mem: dict, batch_size: int = BATCH_SIZE_PER_HOUR) -> list[dict]:
     styles = ["DONCHIAN_15", "DONCHIAN_20", "DONCHIAN_30", "DONCHIAN_55", "SMA_TREND", "SQUEEZE_20", "RSI2_SWING"]
@@ -113,39 +124,43 @@ def _generate_adaptive_batch(existing_lb: dict, learning_mem: dict, batch_size: 
 
     ranked_known = sorted(
         existing_lb.values(),
-        key=lambda x: (x.get("oos_verified", False), x.get("robust_score", -999999)),
+        key=lambda x: (
+            x.get("doubles_in_2yr", False),
+            x.get("oos_verified", False),
+            x.get("robust_score", -999999),
+        ),
         reverse=True,
     )
-    for parent in ranked_known[:12]:
+    for parent in ranked_known[:14]:
         for _ in range(3):
             mut = _make_candidate(
                 entry_style=parent["entry_style"],
-                comp=parent["compounding_pct"] + random.choice([-0.5, 0.0, 0.5]),
+                comp=parent["compounding_pct"] + random.choice([-0.5, 0.0, 0.5, 1.0]),
                 atr_m=parent["atr_mult"] + random.choice([-0.25, 0.0, 0.25]),
                 pos=parent["max_positions"] + random.choice([-1, 0, 1]),
                 rsi_t=parent.get("rsi_thresh", 10.0) + random.choice([-2.0, 0.0, 2.0]),
-                origin="REFINE_TOP",
+                origin="REFINE_2YR_TARGET",
             )
             add_cand(mut)
 
     if error_counts.get("HIGH_COST_DRAG", 0) > error_counts.get("DEEP_DRAWDOWN", 0):
-        for _ in range(int(batch_size * 0.25)):
+        for _ in range(int(batch_size * 0.20)):
             st = random.choice(["DONCHIAN_30", "DONCHIAN_55", "SQUEEZE_20", "SMA_TREND"])
             add_cand(_make_candidate(
                 entry_style=st,
-                comp=random.choice([1.5, 2.0, 2.5, 3.0]),
+                comp=random.choice([2.0, 2.5, 3.0, 3.5]),
                 atr_m=random.choice([2.5, 2.75, 3.0, 3.25]),
                 pos=random.choice([1, 2]),
                 origin="ADAPT_COST_DRAG",
             ))
     else:
-        for _ in range(int(batch_size * 0.25)):
+        for _ in range(int(batch_size * 0.20)):
             st = random.choice(active_styles)
             add_cand(_make_candidate(
                 entry_style=st,
-                comp=random.choice([0.0, 1.0, 1.5, 2.0]),
+                comp=random.choice([1.5, 2.0, 2.5, 3.0]),
                 atr_m=random.choice([1.75, 2.0, 2.25, 2.5]),
-                pos=random.choice([1, 2]),
+                pos=random.choice([1, 2, 3]),
                 rsi_t=random.choice([5.0, 8.0, 10.0]),
                 origin="ADAPT_RISK_DD",
             ))
@@ -154,7 +169,7 @@ def _generate_adaptive_batch(existing_lb: dict, learning_mem: dict, batch_size: 
         st = random.choice(active_styles)
         add_cand(_make_candidate(
             entry_style=st,
-            comp=random.choice([0.0, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0]),
+            comp=random.choice([1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0]),
             atr_m=random.choice([1.5, 1.8, 2.0, 2.25, 2.5, 2.75, 3.0, 3.5]),
             pos=random.choice([1, 2, 3, 4]),
             rsi_t=random.choice([5.0, 7.5, 10.0, 12.5, 15.0]),
@@ -162,6 +177,7 @@ def _generate_adaptive_batch(existing_lb: dict, learning_mem: dict, batch_size: 
         ))
 
     return candidates
+
 
 def _run_slice_simulation(datasets: dict, dates_slice: list, cand: dict) -> dict:
     cash_dkk = LOCKED_INITIAL_CAPITAL_DKK
@@ -172,8 +188,8 @@ def _run_slice_simulation(datasets: dict, dates_slice: list, cand: dict) -> dict
     trades = []
 
     max_pos = int(cand["max_positions"])
-    comp_pct = float(cand["compounding_pct"])
-    fixed_risk = float(cand["fixed_risk_dkk"])
+    # Altid geninvestering af gevinst (minimum 1.0%)
+    comp_pct = max(1.0, float(cand["compounding_pct"]))
     atr_mult = float(cand["atr_mult"])
     entry_style = cand["entry_style"]
     rsi_thresh = float(cand.get("rsi_thresh", 10.0))
@@ -227,7 +243,8 @@ def _run_slice_simulation(datasets: dict, dates_slice: list, cand: dict) -> dict
         if equity <= 500.0 or len(open_positions) >= max_pos or dd_dkk >= (peak_equity * 0.25):
             continue
 
-        risk_budget = (equity * (comp_pct / 100.0)) if comp_pct > 0 else fixed_risk
+        # Indsatsen skaleres dynamisk med aktuel egenkapital så gevinster altid øger indsatsen
+        risk_budget = equity * (comp_pct / 100.0)
 
         for sym, meta in datasets.items():
             if sym in open_positions or sym in closed_today or len(open_positions) >= max_pos:
@@ -259,7 +276,7 @@ def _run_slice_simulation(datasets: dict, dates_slice: list, cand: dict) -> dict
                 bb_up = float(row["BB_UP"]) if pd.notna(row.get("BB_UP")) else float("inf")
                 sig = sq and (price > bb_up) and (price > sma200)
             elif entry_style == "RSI2_SWING":
-                rsi2 = float(row["RSI2"]) if pd.notna(row["RSI2"]) else 50.0
+                rsi2 = float(row["RSI2"]) if pd.notna(row.get("RSI2")) else 50.0
                 sig = (price > sma200) and (rsi2 < rsi_thresh)
 
             if not sig:
@@ -302,17 +319,28 @@ def _run_slice_simulation(datasets: dict, dates_slice: list, cand: dict) -> dict
 
     tdf = pd.DataFrame(trades)
     net_pnl = round(cash_dkk - LOCKED_INITIAL_CAPITAL_DKK, 2)
+    return_pct = round((net_pnl / LOCKED_INITIAL_CAPITAL_DKK) * 100.0, 2)
     costs = round(float(tdf["cost"].sum()), 2) if not tdf.empty else 0.0
     win_rate = round(float((tdf["pnl"] > 0).mean() * 100.0), 1) if not tdf.empty else 0.0
+
+    years = max(0.25, len(dates_slice) / 252.0)
+    growth_ratio = max(0.05, cash_dkk / LOCKED_INITIAL_CAPITAL_DKK)
+    cagr_pct = round(((growth_ratio ** (1.0 / years)) - 1.0) * 100.0, 2)
+    proj_2yr_pct = round(((growth_ratio ** (2.0 / years)) - 1.0) * 100.0, 2)
+
     return {
         "final_equity": round(cash_dkk, 2),
         "net_pnl": net_pnl,
-        "return_pct": round((net_pnl / LOCKED_INITIAL_CAPITAL_DKK) * 100.0, 2),
+        "return_pct": return_pct,
+        "cagr_pct": cagr_pct,
+        "projected_2yr_return_pct": proj_2yr_pct,
+        "projected_2yr_equity_dkk": round(LOCKED_INITIAL_CAPITAL_DKK * (1.0 + (proj_2yr_pct / 100.0)), 2),
         "trades": len(tdf),
         "win_rate": win_rate,
         "max_dd_dkk": round(max_dd_dkk, 2),
         "costs_dkk": costs,
     }
+
 
 def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE") -> dict:
     raw_ds = backtest._load_datasets(mode, selection_mode)
@@ -327,7 +355,6 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
     start_date_str = all_dates[0].strftime("%Y-%m-%d")
     end_date_str = all_dates[-1].strftime("%Y-%m-%d")
 
-    # BEVAR ALT HISTORISK DATA: Nulstil aldrig leaderboard ved datoskift
     existing_lb = {}
     if LEADERBOARD_PATH.exists():
         try:
@@ -366,7 +393,16 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
             style_failures[cand["entry_style"]] = style_failures.get(cand["entry_style"], 0) + 1
 
         oos_verified = (test_res["net_pnl"] >= 0.0) and (full_res["trades"] >= 10)
-        robust_score = round(full_res["net_pnl"] + (0.5 * test_res["net_pnl"]) - (0.25 * full_res["max_dd_dkk"]), 2)
+        doubles_in_2yr = (full_res["projected_2yr_return_pct"] >= TARGET_2YR_RETURN_PCT) and (test_res["net_pnl"] >= 0.0)
+
+        target_bonus = 2500.0 if doubles_in_2yr else max(-2000.0, (full_res["projected_2yr_return_pct"] - TARGET_2YR_RETURN_PCT) * 15.0)
+        robust_score = round(
+            full_res["net_pnl"]
+            + (0.5 * test_res["net_pnl"])
+            + target_bonus
+            - (0.35 * full_res["max_dd_dkk"]),
+            2,
+        )
 
         prev = existing_lb.get(cand["id"], {})
         history_runs = list(prev.get("evaluation_history", []))
@@ -375,6 +411,8 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
             "data_end_date": end_date_str,
             "robust_score": robust_score,
             "net_pnl": full_res["net_pnl"],
+            "projected_2yr_return_pct": full_res["projected_2yr_return_pct"],
+            "cagr_pct": full_res["cagr_pct"],
             "oos_net_pnl": test_res["net_pnl"],
             "max_dd_dkk": full_res["max_dd_dkk"],
             "costs_dkk": full_res["costs_dkk"],
@@ -386,6 +424,7 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
             "data_end_date": end_date_str,
             "failure_reason": failure_reason,
             "oos_verified": oos_verified,
+            "doubles_in_2yr": doubles_in_2yr,
             "robust_score": robust_score,
             "full_period": full_res,
             "train_70pct": train_res,
@@ -394,12 +433,12 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
         }
 
     all_evaluated = list(existing_lb.values())
-    verified_only = [e for e in all_evaluated if e["oos_verified"]]
-    pool_rank = verified_only if verified_only else all_evaluated
-    ranked = sorted(pool_rank, key=lambda x: (x["robust_score"], x["full_period"]["net_pnl"]), reverse=True)
+    double_candidates = [e for e in all_evaluated if e.get("doubles_in_2yr")]
+    verified_only = [e for e in all_evaluated if e.get("oos_verified")]
+    pool_rank = double_candidates if double_candidates else (verified_only if verified_only else all_evaluated)
+    ranked = sorted(pool_rank, key=lambda x: (x["robust_score"], x["full_period"]["projected_2yr_return_pct"]), reverse=True)
     best = ranked[0]
 
-    # Gem permanent historik over alle vinderstrategier så du altid kan rulle tilbage
     winner_history = {"records": []}
     if WINNER_HISTORY_PATH.exists():
         try:
@@ -427,13 +466,16 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
             },
             "robust_score": best["robust_score"],
             "oos_verified": best["oos_verified"],
+            "doubles_in_2yr": best.get("doubles_in_2yr", False),
             "full_period": best["full_period"],
             "test_30pct_oos": best["test_30pct_oos"],
         })
     WINNER_HISTORY_PATH.write_text(json.dumps({
         "updated_at": now_iso,
+        "target_2yr_return_pct": TARGET_2YR_RETURN_PCT,
+        "required_cagr_pct": round(REQUIRED_CAGR_PCT, 2),
         "total_winner_snapshots": len(records),
-        "all_time_best": max(records, key=lambda r: (r["robust_score"], r["full_period"]["net_pnl"])),
+        "all_time_best": max(records, key=lambda r: (r["robust_score"], r["full_period"]["projected_2yr_return_pct"])),
         "records": records,
     }, indent=2, ensure_ascii=False), encoding="utf-8")
 
@@ -441,7 +483,10 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
     notes = []
     if top_err:
         notes.append(f"Hyppigste fejlkilde registreret: {top_err[0][0]} ({top_err[0][1]} forekomster).")
-    notes.append(f"Aktuel førende strategi efter omkostninger og out-of-sample kontrol: {best['label']} ({best['full_period']['net_pnl']:+.2f} DKK).")
+    notes.append(
+        f"Førende strategi (geninvesterer {best['compounding_pct']}% gevinst/indsats): {best['label']} | "
+        f"Est. 2-års afkast: {best['full_period']['projected_2yr_return_pct']:+.1f}% (mål: +100.0%, CAGR: {best['full_period']['cagr_pct']:+.1f}%/år)."
+    )
 
     learning_mem = {
         "updated_at": now_iso,
@@ -456,8 +501,10 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
     lb_payload = {
         "updated_at": now_iso,
         "data_end_date": end_date_str,
+        "target_2yr_return_pct": TARGET_2YR_RETURN_PCT,
         "total_evaluated_so_far": len(all_evaluated),
         "oos_verified_count": len(verified_only),
+        "doubles_in_2yr_count": len(double_candidates),
         "top_20": ranked[:20],
         "all_evaluated": all_evaluated,
     }
@@ -470,6 +517,9 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
             "max_initial_capital_dkk": LOCKED_INITIAL_CAPITAL_DKK,
             "leverage": LOCKED_LEVERAGE,
             "cost_multiplier": LOCKED_COST_MULTIPLIER,
+            "always_reinvest_gains": True,
+            "target_2yr_return_pct": TARGET_2YR_RETURN_PCT,
+            "required_cagr_pct": round(REQUIRED_CAGR_PCT, 2),
             "out_of_sample_split": "70% train / 30% unseen test",
         },
         "data_period": {
@@ -482,6 +532,7 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
         "batch_tested_this_hour": len(batch),
         "candidates_tested": len(all_evaluated),
         "oos_verified_count": len(verified_only),
+        "doubles_in_2yr_count": len(double_candidates),
         "best_verified_strategy": best,
         "top_5": ranked[:5],
     }
@@ -494,8 +545,11 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
 
     return report
 
+
 if __name__ == "__main__":
     rep = run_fact_locked_search()
-    print(f"Cyklus #{rep['learning_summary']['cycles']} | Testet i denne time: {rep.get('batch_tested_this_hour')} | Samlet unikke testet: {rep.get('candidates_tested')}")
+    best = rep.get("best_verified_strategy", {})
+    fp = best.get("full_period", {})
+    print(f"Cyklus #{rep['learning_summary']['cycles']} | Est. 2-års afkast: {fp.get('projected_2yr_return_pct', 0):+.1f}% (Mål: +100.0%)")
     for n in rep["learning_summary"]["adaptation_notes"]:
         print("Læring:", n)
