@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-30T11:41:00.999333+00:00",
+  "timestamp": "2026-11-30T11:46:19.128316+00:00",
   "fact_locks": {
     "max_initial_capital_dkk": 10000.0,
     "leverage": 1.0,
@@ -9,9 +9,9 @@
   "live_trading_enabled": false,
   "total_capital_dkk": 10000.0,
   "risk_can_trade": true,
-  "best_verified_strategy": "Donchian 15d | Comp 4.0% | 1x Spot | ATR 3.0 | 3 pladser",
+  "best_verified_strategy": "Donchian 15d | Comp 4.0% | 1x Spot | ATR 1.25 | 2 pladser",
   "logs": [
-    "Fakta-låst søgning færdig (158 testet, 86 godkendt på usete data frem til 2026-11-30): Vinder = Donchian 15d | Comp 4.0% | 1x Spot | ATR 3.0 | 3 pladser | Hele perioden: +2329.54 DKK (+23.30%), omkostninger: 944.53 DKK | Usete sidste 30%: +1349.79 DKK.",
+    "Fakta-låst søgning færdig (234 testet, 134 godkendt på usete data frem til 2026-11-30): Vinder = Donchian 15d | Comp 4.0% | 1x Spot | ATR 1.25 | 2 pladser | Hele perioden: +3256.58 DKK (+32.57%), omkostninger: 3051.77 DKK | Usete sidste 30%: +269.69 DKK.",
     "Scanning gennemført. Ingen nye handler eller lukninger."
   ]
 }
