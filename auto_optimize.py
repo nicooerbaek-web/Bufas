@@ -11,6 +11,7 @@ import backtest
 BASE_DIR = Path(__file__).resolve().parent
 LEADERBOARD_PATH = BASE_DIR / "strategy_leaderboard.json"
 LEARNING_PATH = BASE_DIR / "learning_memory.json"
+WINNER_HISTORY_PATH = BASE_DIR / "winner_history.json"
 REPORT_PATH = BASE_DIR / "optimization_report.json"
 BEST_CFG_PATH = BASE_DIR / "best_strategy_config.json"
 
@@ -110,7 +111,6 @@ def _generate_adaptive_batch(existing_lb: dict, learning_mem: dict, batch_size: 
             seen_ids.add(c["id"])
             candidates.append(c)
 
-    # 1. Forfin (muter) omkring de bedste kendte resultater (ca. 45% af batch)
     ranked_known = sorted(
         existing_lb.values(),
         key=lambda x: (x.get("oos_verified", False), x.get("robust_score", -999999)),
@@ -128,9 +128,7 @@ def _generate_adaptive_batch(existing_lb: dict, learning_mem: dict, batch_size: 
             )
             add_cand(mut)
 
-    # 2. Tilpasning ud fra konstaterede fejltyper (ca. 25% af batch)
     if error_counts.get("HIGH_COST_DRAG", 0) > error_counts.get("DEEP_DRAWDOWN", 0):
-        # Ved høj gebyr-belastning: test færre pladser og lidt bredere ATR-stop så handler holder længere
         for _ in range(int(batch_size * 0.25)):
             st = random.choice(["DONCHIAN_30", "DONCHIAN_55", "SQUEEZE_20", "SMA_TREND"])
             add_cand(_make_candidate(
@@ -141,7 +139,6 @@ def _generate_adaptive_batch(existing_lb: dict, learning_mem: dict, batch_size: 
                 origin="ADAPT_COST_DRAG",
             ))
     else:
-        # Ved stort drawdown eller lav win-rate: test strammere ATR-stop, lavere compounding eller RSI(2)
         for _ in range(int(batch_size * 0.25)):
             st = random.choice(active_styles)
             add_cand(_make_candidate(
@@ -153,14 +150,13 @@ def _generate_adaptive_batch(existing_lb: dict, learning_mem: dict, batch_size: 
                 origin="ADAPT_RISK_DD",
             ))
 
-    # 3. Udforsk nye uprøvede kombinationer for resten af batch
     while len(candidates) < batch_size:
         st = random.choice(active_styles)
         add_cand(_make_candidate(
             entry_style=st,
             comp=random.choice([0.0, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0]),
             atr_m=random.choice([1.5, 1.8, 2.0, 2.25, 2.5, 2.75, 3.0, 3.5]),
-            pos=random.choice([1, 2, 3]),
+            pos=random.choice([1, 2, 3, 4]),
             rsi_t=random.choice([5.0, 7.5, 10.0, 12.5, 15.0]),
             origin="EXPLORE_NEW",
         ))
@@ -263,7 +259,7 @@ def _run_slice_simulation(datasets: dict, dates_slice: list, cand: dict) -> dict
                 bb_up = float(row["BB_UP"]) if pd.notna(row.get("BB_UP")) else float("inf")
                 sig = sq and (price > bb_up) and (price > sma200)
             elif entry_style == "RSI2_SWING":
-                rsi2 = float(row["RSI2"]) if pd.notna(row.get("RSI2")) else 50.0
+                rsi2 = float(row["RSI2"]) if pd.notna(row["RSI2"]) else 50.0
                 sig = (price > sma200) and (rsi2 < rsi_thresh)
 
             if not sig:
@@ -328,14 +324,15 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
     split_idx = int(len(all_dates) * 0.70)
     train_dates = all_dates[:split_idx]
     test_dates = all_dates[split_idx:]
+    start_date_str = all_dates[0].strftime("%Y-%m-%d")
     end_date_str = all_dates[-1].strftime("%Y-%m-%d")
 
+    # BEVAR ALT HISTORISK DATA: Nulstil aldrig leaderboard ved datoskift
     existing_lb = {}
     if LEADERBOARD_PATH.exists():
         try:
             old_data = json.loads(LEADERBOARD_PATH.read_text(encoding="utf-8"))
-            if old_data.get("data_end_date") == end_date_str:
-                existing_lb = {item["id"]: item for item in old_data.get("all_evaluated", [])}
+            existing_lb = {item["id"]: item for item in old_data.get("all_evaluated", [])}
         except Exception:
             existing_lb = {}
 
@@ -356,6 +353,7 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
 
     error_counts = dict(learning_mem.get("error_counts", {}))
     style_failures = dict(learning_mem.get("style_failures", {}))
+    now_iso = datetime.now(timezone.utc).isoformat()
 
     for cand in batch:
         full_res = _run_slice_simulation(datasets, all_dates, cand)
@@ -370,14 +368,29 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
         oos_verified = (test_res["net_pnl"] >= 0.0) and (full_res["trades"] >= 10)
         robust_score = round(full_res["net_pnl"] + (0.5 * test_res["net_pnl"]) - (0.25 * full_res["max_dd_dkk"]), 2)
 
+        prev = existing_lb.get(cand["id"], {})
+        history_runs = list(prev.get("evaluation_history", []))
+        history_runs.append({
+            "evaluated_at": now_iso,
+            "data_end_date": end_date_str,
+            "robust_score": robust_score,
+            "net_pnl": full_res["net_pnl"],
+            "oos_net_pnl": test_res["net_pnl"],
+            "max_dd_dkk": full_res["max_dd_dkk"],
+            "costs_dkk": full_res["costs_dkk"],
+        })
+
         existing_lb[cand["id"]] = {
             **cand,
+            "last_evaluated_at": now_iso,
+            "data_end_date": end_date_str,
             "failure_reason": failure_reason,
             "oos_verified": oos_verified,
             "robust_score": robust_score,
             "full_period": full_res,
             "train_70pct": train_res,
             "test_30pct_oos": test_res,
+            "evaluation_history": history_runs[-25:],
         }
 
     all_evaluated = list(existing_lb.values())
@@ -386,19 +399,56 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
     ranked = sorted(pool_rank, key=lambda x: (x["robust_score"], x["full_period"]["net_pnl"]), reverse=True)
     best = ranked[0]
 
+    # Gem permanent historik over alle vinderstrategier så du altid kan rulle tilbage
+    winner_history = {"records": []}
+    if WINNER_HISTORY_PATH.exists():
+        try:
+            winner_history = json.loads(WINNER_HISTORY_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            winner_history = {"records": []}
+
+    records = list(winner_history.get("records", []))
+    last_rec = records[-1] if records else None
+    is_new_best = (last_rec is None) or (last_rec.get("strategy_id") != best["id"]) or (abs(last_rec.get("robust_score", 0) - best["robust_score"]) >= 1.0)
+    if is_new_best:
+        records.append({
+            "recorded_at": now_iso,
+            "cycle": int(learning_mem.get("cycles", 0)) + 1,
+            "data_period": f"{start_date_str} -> {end_date_str}",
+            "strategy_id": best["id"],
+            "label": best["label"],
+            "parameters": {
+                "entry_style": best["entry_style"],
+                "compounding_pct": best["compounding_pct"],
+                "fixed_risk_dkk": best["fixed_risk_dkk"],
+                "atr_mult": best["atr_mult"],
+                "max_positions": best["max_positions"],
+                "rsi_thresh": best.get("rsi_thresh", 10.0),
+            },
+            "robust_score": best["robust_score"],
+            "oos_verified": best["oos_verified"],
+            "full_period": best["full_period"],
+            "test_30pct_oos": best["test_30pct_oos"],
+        })
+    WINNER_HISTORY_PATH.write_text(json.dumps({
+        "updated_at": now_iso,
+        "total_winner_snapshots": len(records),
+        "all_time_best": max(records, key=lambda r: (r["robust_score"], r["full_period"]["net_pnl"])),
+        "records": records,
+    }, indent=2, ensure_ascii=False), encoding="utf-8")
+
     top_err = sorted(error_counts.items(), key=lambda x: x[1], reverse=True)
     notes = []
     if top_err:
         notes.append(f"Hyppigste fejlkilde registreret: {top_err[0][0]} ({top_err[0][1]} forekomster).")
     notes.append(f"Aktuel førende strategi efter omkostninger og out-of-sample kontrol: {best['label']} ({best['full_period']['net_pnl']:+.2f} DKK).")
 
-    now_iso = datetime.now(timezone.utc).isoformat()
     learning_mem = {
         "updated_at": now_iso,
         "cycles": int(learning_mem.get("cycles", 0)) + 1,
         "error_counts": error_counts,
         "style_failures": style_failures,
-        "top_performers": ranked[:5],
+        "top_performers": ranked[:10],
         "adaptation_notes": notes,
     }
     LEARNING_PATH.write_text(json.dumps(learning_mem, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -408,7 +458,7 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
         "data_end_date": end_date_str,
         "total_evaluated_so_far": len(all_evaluated),
         "oos_verified_count": len(verified_only),
-        "top_10": ranked[:10],
+        "top_20": ranked[:20],
         "all_evaluated": all_evaluated,
     }
     LEADERBOARD_PATH.write_text(json.dumps(lb_payload, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -423,7 +473,7 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
             "out_of_sample_split": "70% train / 30% unseen test",
         },
         "data_period": {
-            "start_date": all_dates[0].strftime("%Y-%m-%d"),
+            "start_date": start_date_str,
             "oos_split_date": test_dates[0].strftime("%Y-%m-%d"),
             "end_date": end_date_str,
             "verified_assets": len(datasets),
