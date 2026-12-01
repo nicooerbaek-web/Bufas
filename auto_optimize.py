@@ -48,6 +48,7 @@ def _verify_real_datasets(raw_ds: dict) -> dict:
         d["SQUEEZE"] = (d["BB_UP"] < d["KC_UP"]) & (d["BB_LOW"] > d["KC_LOW"])
         for n in [10, 15, 20, 25, 30, 40, 50, 55]:
             d[f"DONCHIAN_{n}"] = d["High"].rolling(n).max().shift(1)
+            d[f"DONCHIAN_LOW_{n}"] = d["Low"].rolling(n).min().shift(1)
         delta = d["Close"].diff()
         gain = delta.clip(lower=0).ewm(alpha=1 / 2, adjust=False).mean()
         loss = (-delta.clip(upper=0)).ewm(alpha=1 / 2, adjust=False).mean()
@@ -74,27 +75,31 @@ def _classify_failure(full_res: dict, test_res: dict) -> str:
     return "NONE"
 
 
-def _make_candidate(entry_style: str, comp: float, atr_m: float, pos: int, rsi_t: float = 10.0, origin: str = "EXPLORE") -> dict:
+def _make_candidate(entry_style: str, comp: float, atr_m: float, pos: int, rsi_t: float = 10.0, origin: str = "EXPLORE", allow_short: bool = True) -> dict:
     # Altid positiv compounding så gevinst geninvesteres i indsatsen
     comp_r = round(max(1.0, min(5.0, float(comp))), 2)
     atr_r = round(max(1.2, min(4.0, float(atr_m))), 2)
     pos_i = int(max(1, min(4, int(pos))))
     rsi_r = round(max(3.0, min(25.0, float(rsi_t))), 1)
-    cid = f"{entry_style}_C{comp_r}_A{atr_r}_P{pos_i}_R{rsi_r}"
+    short_b = bool(allow_short)
+    dir_tag = "Long+Short" if short_b else "Long Only"
+    s_code = "S1" if short_b else "S0"
+    cid = f"{entry_style}_{s_code}_C{comp_r}_A{atr_r}_P{pos_i}_R{rsi_r}"
     if entry_style.startswith("DONCHIAN_"):
         n_str = entry_style.split("_")[1]
-        label = f"Donchian {n_str}d | Geninvest {comp_r}% | 1x Spot | ATR {atr_r} | {pos_i} pladser"
+        label = f"Donchian {n_str}d | Geninvest {comp_r}% | {dir_tag} | ATR {atr_r} | {pos_i} pladser"
     elif entry_style == "SMA_TREND":
-        label = f"SMA50/200 | Geninvest {comp_r}% | 1x Spot | ATR {atr_r} | {pos_i} pladser"
+        label = f"SMA50/200 | Geninvest {comp_r}% | {dir_tag} | ATR {atr_r} | {pos_i} pladser"
     elif entry_style == "SQUEEZE_20":
-        label = f"Volatility Squeeze | Geninvest {comp_r}% | 1x Spot | ATR {atr_r} | {pos_i} pladser"
+        label = f"Volatility Squeeze | Geninvest {comp_r}% | {dir_tag} | ATR {atr_r} | {pos_i} pladser"
     else:
-        label = f"RSI(2)<{rsi_r} | Geninvest {comp_r}% | 1x Spot | ATR {atr_r} | {pos_i} pladser"
+        label = f"RSI(2)<{rsi_r} | Geninvest {comp_r}% | {dir_tag} | ATR {atr_r} | {pos_i} pladser"
 
     return {
         "id": cid,
         "label": label,
         "entry_style": entry_style,
+        "allow_short": short_b,
         "compounding_pct": comp_r,
         "fixed_risk_dkk": 200.0,
         "atr_mult": atr_r,
@@ -518,6 +523,7 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
             "leverage": LOCKED_LEVERAGE,
             "cost_multiplier": LOCKED_COST_MULTIPLIER,
             "always_reinvest_gains": True,
+            "allow_short": True,
             "target_2yr_return_pct": TARGET_2YR_RETURN_PCT,
             "required_cagr_pct": round(REQUIRED_CAGR_PCT, 2),
             "out_of_sample_split": "70% train / 30% unseen test",
