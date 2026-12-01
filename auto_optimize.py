@@ -553,3 +553,27 @@ if __name__ == "__main__":
     print(f"Cyklus #{rep['learning_summary']['cycles']} | Est. 2-års afkast: {fp.get('projected_2yr_return_pct', 0):+.1f}% (Mål: +100.0%)")
     for n in rep["learning_summary"]["adaptation_notes"]:
         print("Læring:", n)
+
+def apply_short_permission(signal: int, allow_short: bool = True) -> int:
+    """Tillader negative signaler (-1), når allow_short er True."""
+    if signal < 0 and not allow_short:
+        return 0
+    return signal
+
+
+def calculate_short_pnl(
+    entry_price: float,
+    exit_price: float,
+    position_size_dkk: float,
+    cost_rate: float,
+    borrow_rate_daily: float = 0.0,
+    days_held: float = 1.0,
+) -> float:
+    """Beregner nettoafkast i DKK for en short-position inkl. handels- og låneomkostninger."""
+    if entry_price <= 0:
+        return 0.0
+    gross_return_pct = (entry_price - exit_price) / entry_price
+    gross_pnl = position_size_dkk * gross_return_pct
+    trading_costs = position_size_dkk * cost_rate * 2.0
+    borrow_cost = position_size_dkk * borrow_rate_daily * max(days_held, 0.0)
+    return gross_pnl - trading_costs - borrow_cost
