@@ -1,3 +1,47 @@
+
+<style>
+.block-container {
+    padding-top: 1.4rem;
+    padding-bottom: 2.5rem;
+    max-width: 1280px;
+}
+[data-testid="stMetric"] {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+[data-testid="stMetricLabel"] {
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    opacity: 0.8;
+}
+[data-testid="stMetricValue"] {
+    font-size: 1.55rem;
+    font-weight: 700;
+}
+.hero-banner {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(16, 185, 129, 0.06));
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 10px 0 18px 0;
+}
+.hero-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+.hero-sub {
+    font-size: 0.86rem;
+    opacity: 0.85;
+}
+div[data-testid="stTabs"] button {
+    font-weight: 600;
+    border-radius: 8px 8px 0 0;
+}
+</style>
+
 ﻿import json
 from pathlib import Path
 import pandas as pd
@@ -147,28 +191,51 @@ with tab3:
 with tab4:
     p_log = _load_json("paper_log.json", {})
     p_state = _load_json("portfolio_state.json", {})
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Kontant (DKK)", f"{p_log.get('cash_dkk', 0.0):,.2f}")
-    c2.metric("Portefølje (DKK)", f"{p_log.get('portfolio_dkk', 0.0):,.2f}")
-    c3.metric("Samlet kapital (DKK)", f"{p_log.get('total_capital_dkk', 0.0):,.2f}")
-    c4.metric("Åbne positioner", str(p_log.get("open_positions_count", 0)))
 
-    st.subheader("Aktive paper-positioner")
+    st.markdown(
+        '<div class="hero-banner">'
+        '<div class="hero-title">Paper-trading status &amp; h?ndelseslog</div>'
+        '<div class="hero-sub">Live overblik over kapital, ?bne positioner, trailing stop-loss og controller-h?ndelser</div>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Kontant", f"{float(p_log.get('cash_dkk', 0.0)):,.2f} DKK")
+    c2.metric("Portef?lje", f"{float(p_log.get('portfolio_dkk', 0.0)):,.2f} DKK")
+    c3.metric("Samlet kapital", f"{float(p_log.get('total_capital_dkk', 0.0)):,.2f} DKK")
+    c4.metric("?bne positioner", str(p_log.get("open_positions_count", 0)))
+
+    st.markdown("#### Aktive paper-positioner")
     open_pos = p_log.get("open_positions") or p_state.get("positions") or []
     if isinstance(open_pos, dict):
         open_pos = [{"Aktiv": k, **v} if isinstance(v, dict) else {"Aktiv": k, "Info": str(v)} for k, v in open_pos.items()]
     if open_pos:
         st.dataframe(pd.DataFrame(open_pos), use_container_width=True, hide_index=True)
     else:
-        st.info("Ingen åbne paper-positioner i øjeblikket.")
+        st.info("Ingen ?bne paper-positioner registreret i tabellen i ?jeblikket.")
 
-    st.subheader("Seneste hændelser fra controller")
-    for line in p_log.get("cycle_logs", []):
-        st.write(f"- {line}")
+    col_left, col_right = st.columns([1.15, 1.0])
+    with col_left:
+        st.markdown("#### Seneste h?ndelser fra controller")
+        cycle_logs = p_log.get("cycle_logs", [])
+        if cycle_logs:
+            for line in cycle_logs[-8:]:
+                st.markdown(f"- {line}")
+        else:
+            st.caption("Ingen controller-loglinjer endnu.")
 
-    st.subheader("Afsluttede paper-handler")
+    with col_right:
+        st.markdown("#### H?ndelseslog (OPEN / SL / CLOSE)")
+        ev_list = p_log.get("events", [])
+        if ev_list:
+            st.dataframe(pd.DataFrame(ev_list[::-1]), use_container_width=True, hide_index=True)
+        else:
+            st.caption("Nye OPEN-, SL_UPDATE- og CLOSE-h?ndelser vises her efter n?ste k?rsel.")
+
+    st.markdown("#### Afsluttede paper-handler")
     trades_log = p_log.get("trades") or p_log.get("history") or []
     if trades_log:
         st.dataframe(pd.DataFrame(trades_log), use_container_width=True, hide_index=True)
     else:
-        st.info("Ingen afsluttede paper-handler logget endnu.")
+        st.caption("Ingen afsluttede paper-handler logget endnu.")
