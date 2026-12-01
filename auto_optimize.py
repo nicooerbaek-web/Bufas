@@ -485,7 +485,7 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
         notes.append(f"Hyppigste fejlkilde registreret: {top_err[0][0]} ({top_err[0][1]} forekomster).")
     notes.append(
         f"Førende strategi (geninvesterer {best['compounding_pct']}% gevinst/indsats): {best['label']} | "
-        f"Est. 2-års afkast: {best['full_period']['projected_2yr_return_pct']:+.1f}% (mål: +100.0%, CAGR: {best['full_period']['cagr_pct']:+.1f}%/år)."
+        f"Est. 2-års afkast: {best.get('full_period', {}).get('projected_2yr_return_pct', 0.0):+.1f}% (mål: +100.0%, CAGR: {best.get('full_period', {}).get('cagr_pct', 0.0):+.1f}%/år)."
     )
 
     learning_mem = {
