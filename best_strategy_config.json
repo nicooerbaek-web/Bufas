@@ -30,7 +30,10 @@
       "trades": 71,
       "win_rate": 33.8,
       "max_dd_dkk": 1600.76,
-      "costs_dkk": 3051.77
+      "costs_dkk": 3051.77,
+      "cagr_pct": 21.82,
+      "projected_2yr_return_pct": 48.39,
+      "projected_2yr_equity_dkk": 14839.0
     },
     "train_70pct": {
       "final_equity": 12872.89,

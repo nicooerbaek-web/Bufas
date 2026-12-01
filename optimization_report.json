@@ -636,7 +636,10 @@
       "trades": 71,
       "win_rate": 33.8,
       "max_dd_dkk": 1600.76,
-      "costs_dkk": 3051.77
+      "costs_dkk": 3051.77,
+      "cagr_pct": 21.82,
+      "projected_2yr_return_pct": 48.39,
+      "projected_2yr_equity_dkk": 14839.0
     },
     "train_70pct": {
       "final_equity": 12872.89,
@@ -678,7 +681,10 @@
         "trades": 71,
         "win_rate": 33.8,
         "max_dd_dkk": 1600.76,
-        "costs_dkk": 3051.77
+        "costs_dkk": 3051.77,
+        "cagr_pct": 21.82,
+        "projected_2yr_return_pct": 48.39,
+        "projected_2yr_equity_dkk": 14839.0
       },
       "train_70pct": {
         "final_equity": 12872.89,
@@ -719,7 +725,10 @@
         "trades": 46,
         "win_rate": 43.5,
         "max_dd_dkk": 1895.03,
-        "costs_dkk": 2804.57
+        "costs_dkk": 2804.57,
+        "cagr_pct": 19.97,
+        "projected_2yr_return_pct": 43.93,
+        "projected_2yr_equity_dkk": 14393.0
       },
       "train_70pct": {
         "final_equity": 12012.78,
@@ -827,7 +836,10 @@
         "trades": 20,
         "win_rate": 55.0,
         "max_dd_dkk": 1366.09,
-        "costs_dkk": 673.11
+        "costs_dkk": 673.11,
+        "cagr_pct": 16.81,
+        "projected_2yr_return_pct": 36.44,
+        "projected_2yr_equity_dkk": 13644.0
       },
       "train_70pct": {
         "final_equity": 12038.92,
