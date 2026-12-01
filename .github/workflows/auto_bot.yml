@@ -34,13 +34,13 @@ jobs:
       - name: Persist all history, leaderboard & state
         run: |
           mkdir -p /tmp/bot_out
-          cp -f winner_history.json learning_memory.json strategy_leaderboard.json optimization_report.json best_strategy_config.json controller_status.json /tmp/bot_out/
+          cp -f winner_history.json learning_memory.json strategy_leaderboard.json optimization_report.json best_strategy_config.json controller_status.json paper_log.json /tmp/bot_out/ 2>/dev/null || cp -f winner_history.json learning_memory.json strategy_leaderboard.json optimization_report.json best_strategy_config.json controller_status.json /tmp/bot_out/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main
           git reset --hard origin/main
           cp -f /tmp/bot_out/*.json .
-          git add winner_history.json learning_memory.json strategy_leaderboard.json optimization_report.json best_strategy_config.json controller_status.json
+          git add winner_history.json learning_memory.json strategy_leaderboard.json optimization_report.json best_strategy_config.json controller_status.json paper_log.json
           if ! git diff --staged --quiet; then
             git commit -m "chore: hourly adaptive learning & winner archive update"
             git push origin main

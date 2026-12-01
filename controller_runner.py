@@ -49,6 +49,23 @@ def run_autonomous_controller() -> dict:
     with open("controller_status.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2, ensure_ascii=False)
 
+    open_records = positions_df.to_dict(orient="records") if not positions_df.empty else []
+    closed_records = trades_df.tail(200).to_dict(orient="records") if not trades_df.empty else []
+    paper_payload = {
+        "updated_at": summary["timestamp"],
+        "live_trading_enabled": bool(config.LIVE_TRADING_ENABLED),
+        "cash_dkk": round(cash_dkk, 2),
+        "portfolio_dkk": round(portfolio_dkk, 2),
+        "total_capital_dkk": round(total_capital_dkk, 2),
+        "best_verified_strategy": summary["best_verified_strategy"],
+        "open_positions_count": len(open_records),
+        "open_positions": open_records,
+        "trades": closed_records,
+        "cycle_logs": logs,
+    }
+    with open("paper_log.json", "w", encoding="utf-8") as f:
+        json.dump(paper_payload, f, indent=2, ensure_ascii=False)
+
     return summary
 
 if __name__ == "__main__":
