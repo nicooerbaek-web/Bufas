@@ -436,7 +436,7 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
     double_candidates = [e for e in all_evaluated if e.get("doubles_in_2yr")]
     verified_only = [e for e in all_evaluated if e.get("oos_verified")]
     pool_rank = double_candidates if double_candidates else (verified_only if verified_only else all_evaluated)
-    ranked = sorted(pool_rank, key=lambda x: (x["robust_score"], x["full_period"]["projected_2yr_return_pct"]), reverse=True)
+    ranked = sorted(pool_rank, key=lambda x: (x.get("robust_score", -999999.0), x.get("full_period", {}).get("projected_2yr_return_pct", -999.0)), reverse=True)
     best = ranked[0]
 
     winner_history = {"records": []}
