@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T08:42:06.162885+00:00",
+  "updated_at": "2026-12-01T09:25:28.705728+00:00",
   "live_trading_enabled": false,
   "cash_dkk": 10000.0,
   "portfolio_dkk": 0.0,
@@ -9,7 +9,7 @@
   "open_positions": [],
   "trades": [],
   "cycle_logs": [
-    "Fakta-låst søgning færdig (458 testet, 259 godkendt på usete data frem til 2026-12-01): Vinder = Donchian 15d | Comp 4.0% | 1x Spot | ATR 1.25 | 2 pladser | Hele perioden: +3256.58 DKK (+32.57%), omkostninger: 3051.77 DKK | Usete sidste 30%: +269.69 DKK.",
+    "Fakta-låst søgning færdig (531 testet, 300 godkendt på usete data frem til 2026-12-01): Vinder = Donchian 15d | Comp 4.0% | 1x Spot | ATR 1.25 | 2 pladser | Hele perioden: +3256.58 DKK (+32.57%), omkostninger: 3051.77 DKK | Usete sidste 30%: +269.69 DKK.",
     "[KØBT - PAPER] AAPL (STOCK): 1.4417 stk @ 354.00 USD | Trailing SL: 335.04",
     "[KØBT - PAPER] AMZN (STOCK): 1.0729 stk @ 258.74 USD | Trailing SL: 233.26",
     "[RISIKO-STOP] Kan ikke købe V: Maks. antal åbne positioner nået (2/2)"

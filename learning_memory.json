@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-01T08:41:19.209293+00:00",
-  "cycles": 6,
+  "updated_at": "2026-12-01T09:25:00.370379+00:00",
+  "cycles": 7,
   "error_counts": {
-    "OOS_FAIL": 65,
-    "HIGH_COST_DRAG": 138,
-    "DEEP_DRAWDOWN": 93,
+    "OOS_FAIL": 75,
+    "HIGH_COST_DRAG": 164,
+    "DEEP_DRAWDOWN": 108,
     "LOW_WIN_OR_CHOP": 8,
-    "BELOW_2YR_DOUBLE_TARGET": 92
+    "BELOW_2YR_DOUBLE_TARGET": 121
   },
   "style_failures": {
-    "SQUEEZE_20": 54,
-    "DONCHIAN_30": 42,
-    "DONCHIAN_15": 200,
+    "SQUEEZE_20": 66,
+    "DONCHIAN_30": 46,
+    "DONCHIAN_15": 256,
     "DONCHIAN_20": 21,
     "RSI2_SWING": 20,
-    "SMA_TREND": 34,
-    "DONCHIAN_55": 25
+    "SMA_TREND": 39,
+    "DONCHIAN_55": 28
   },
   "top_performers": [
     {
@@ -174,6 +174,210 @@
       ]
     },
     {
+      "id": "DONCHIAN_15_S0_C5.0_A1.2_P4_R5.0",
+      "label": "Donchian 15d | Geninvest 5.0% | Long Only | ATR 1.2 | 4 pladser",
+      "entry_style": "DONCHIAN_15",
+      "allow_short": false,
+      "compounding_pct": 5.0,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 1.2,
+      "max_positions": 4,
+      "rsi_thresh": 5.0,
+      "target_2yr_return_pct": 100.0,
+      "origin": "REFINE_2YR_TARGET",
+      "last_evaluated_at": "2026-12-01T09:25:00.370379+00:00",
+      "data_end_date": "2026-12-01",
+      "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
+      "oos_verified": true,
+      "doubles_in_2yr": false,
+      "robust_score": 2784.11,
+      "full_period": {
+        "final_equity": 14139.05,
+        "net_pnl": 4139.05,
+        "return_pct": 41.39,
+        "cagr_pct": 18.2,
+        "projected_2yr_return_pct": 39.71,
+        "projected_2yr_equity_dkk": 13971.0,
+        "trades": 97,
+        "win_rate": 33.0,
+        "max_dd_dkk": 1733.31,
+        "costs_dkk": 3570.6
+      },
+      "train_70pct": {
+        "final_equity": 13646.18,
+        "net_pnl": 3646.18,
+        "return_pct": 36.46,
+        "cagr_pct": 23.94,
+        "projected_2yr_return_pct": 53.61,
+        "projected_2yr_equity_dkk": 15361.0,
+        "trades": 61,
+        "win_rate": 34.4,
+        "max_dd_dkk": 1606.05,
+        "costs_dkk": 2318.28
+      },
+      "test_30pct_oos": {
+        "final_equity": 10312.14,
+        "net_pnl": 312.14,
+        "return_pct": 3.12,
+        "cagr_pct": 5.06,
+        "projected_2yr_return_pct": 10.37,
+        "projected_2yr_equity_dkk": 11037.0,
+        "trades": 36,
+        "win_rate": 25.0,
+        "max_dd_dkk": 1284.93,
+        "costs_dkk": 964.28
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-01T09:25:00.370379+00:00",
+          "data_end_date": "2026-12-01",
+          "robust_score": 2784.11,
+          "net_pnl": 4139.05,
+          "projected_2yr_return_pct": 39.71,
+          "cagr_pct": 18.2,
+          "oos_net_pnl": 312.14,
+          "max_dd_dkk": 1733.31,
+          "costs_dkk": 3570.6
+        }
+      ]
+    },
+    {
+      "id": "DONCHIAN_15_S0_C5.0_A1.2_P4_R7.0",
+      "label": "Donchian 15d | Geninvest 5.0% | Long Only | ATR 1.2 | 4 pladser",
+      "entry_style": "DONCHIAN_15",
+      "allow_short": false,
+      "compounding_pct": 5.0,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 1.2,
+      "max_positions": 4,
+      "rsi_thresh": 7.0,
+      "target_2yr_return_pct": 100.0,
+      "origin": "REFINE_2YR_TARGET",
+      "last_evaluated_at": "2026-12-01T09:25:00.370379+00:00",
+      "data_end_date": "2026-12-01",
+      "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
+      "oos_verified": true,
+      "doubles_in_2yr": false,
+      "robust_score": 2784.11,
+      "full_period": {
+        "final_equity": 14139.05,
+        "net_pnl": 4139.05,
+        "return_pct": 41.39,
+        "cagr_pct": 18.2,
+        "projected_2yr_return_pct": 39.71,
+        "projected_2yr_equity_dkk": 13971.0,
+        "trades": 97,
+        "win_rate": 33.0,
+        "max_dd_dkk": 1733.31,
+        "costs_dkk": 3570.6
+      },
+      "train_70pct": {
+        "final_equity": 13646.18,
+        "net_pnl": 3646.18,
+        "return_pct": 36.46,
+        "cagr_pct": 23.94,
+        "projected_2yr_return_pct": 53.61,
+        "projected_2yr_equity_dkk": 15361.0,
+        "trades": 61,
+        "win_rate": 34.4,
+        "max_dd_dkk": 1606.05,
+        "costs_dkk": 2318.28
+      },
+      "test_30pct_oos": {
+        "final_equity": 10312.14,
+        "net_pnl": 312.14,
+        "return_pct": 3.12,
+        "cagr_pct": 5.06,
+        "projected_2yr_return_pct": 10.37,
+        "projected_2yr_equity_dkk": 11037.0,
+        "trades": 36,
+        "win_rate": 25.0,
+        "max_dd_dkk": 1284.93,
+        "costs_dkk": 964.28
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-01T09:25:00.370379+00:00",
+          "data_end_date": "2026-12-01",
+          "robust_score": 2784.11,
+          "net_pnl": 4139.05,
+          "projected_2yr_return_pct": 39.71,
+          "cagr_pct": 18.2,
+          "oos_net_pnl": 312.14,
+          "max_dd_dkk": 1733.31,
+          "costs_dkk": 3570.6
+        }
+      ]
+    },
+    {
+      "id": "DONCHIAN_15_S0_C5.0_A1.2_P4_R3.0",
+      "label": "Donchian 15d | Geninvest 5.0% | Long Only | ATR 1.2 | 4 pladser",
+      "entry_style": "DONCHIAN_15",
+      "allow_short": false,
+      "compounding_pct": 5.0,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 1.2,
+      "max_positions": 4,
+      "rsi_thresh": 3.0,
+      "target_2yr_return_pct": 100.0,
+      "origin": "REFINE_2YR_TARGET",
+      "last_evaluated_at": "2026-12-01T09:25:00.370379+00:00",
+      "data_end_date": "2026-12-01",
+      "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
+      "oos_verified": true,
+      "doubles_in_2yr": false,
+      "robust_score": 2784.11,
+      "full_period": {
+        "final_equity": 14139.05,
+        "net_pnl": 4139.05,
+        "return_pct": 41.39,
+        "cagr_pct": 18.2,
+        "projected_2yr_return_pct": 39.71,
+        "projected_2yr_equity_dkk": 13971.0,
+        "trades": 97,
+        "win_rate": 33.0,
+        "max_dd_dkk": 1733.31,
+        "costs_dkk": 3570.6
+      },
+      "train_70pct": {
+        "final_equity": 13646.18,
+        "net_pnl": 3646.18,
+        "return_pct": 36.46,
+        "cagr_pct": 23.94,
+        "projected_2yr_return_pct": 53.61,
+        "projected_2yr_equity_dkk": 15361.0,
+        "trades": 61,
+        "win_rate": 34.4,
+        "max_dd_dkk": 1606.05,
+        "costs_dkk": 2318.28
+      },
+      "test_30pct_oos": {
+        "final_equity": 10312.14,
+        "net_pnl": 312.14,
+        "return_pct": 3.12,
+        "cagr_pct": 5.06,
+        "projected_2yr_return_pct": 10.37,
+        "projected_2yr_equity_dkk": 11037.0,
+        "trades": 36,
+        "win_rate": 25.0,
+        "max_dd_dkk": 1284.93,
+        "costs_dkk": 964.28
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-01T09:25:00.370379+00:00",
+          "data_end_date": "2026-12-01",
+          "robust_score": 2784.11,
+          "net_pnl": 4139.05,
+          "projected_2yr_return_pct": 39.71,
+          "cagr_pct": 18.2,
+          "oos_net_pnl": 312.14,
+          "max_dd_dkk": 1733.31,
+          "costs_dkk": 3570.6
+        }
+      ]
+    },
+    {
       "id": "DONCHIAN_15_S0_C4.5_A1.2_P4_R5.0",
       "label": "Donchian 15d | Geninvest 4.5% | Long Only | ATR 1.2 | 4 pladser",
       "entry_style": "DONCHIAN_15",
@@ -310,6 +514,74 @@
       ]
     },
     {
+      "id": "DONCHIAN_15_S0_C5.0_A1.2_P2_R9.0",
+      "label": "Donchian 15d | Geninvest 5.0% | Long Only | ATR 1.2 | 2 pladser",
+      "entry_style": "DONCHIAN_15",
+      "allow_short": false,
+      "compounding_pct": 5.0,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 1.2,
+      "max_positions": 2,
+      "rsi_thresh": 9.0,
+      "target_2yr_return_pct": 100.0,
+      "origin": "REFINE_2YR_TARGET",
+      "last_evaluated_at": "2026-12-01T09:25:00.370379+00:00",
+      "data_end_date": "2026-12-01",
+      "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
+      "oos_verified": true,
+      "doubles_in_2yr": false,
+      "robust_score": 2608.96,
+      "full_period": {
+        "final_equity": 13923.22,
+        "net_pnl": 3923.22,
+        "return_pct": 39.23,
+        "cagr_pct": 17.33,
+        "projected_2yr_return_pct": 37.65,
+        "projected_2yr_equity_dkk": 13765.0,
+        "trades": 74,
+        "win_rate": 37.8,
+        "max_dd_dkk": 1651.52,
+        "costs_dkk": 3457.1
+      },
+      "train_70pct": {
+        "final_equity": 13349.11,
+        "net_pnl": 3349.11,
+        "return_pct": 33.49,
+        "cagr_pct": 22.07,
+        "projected_2yr_return_pct": 49.01,
+        "projected_2yr_equity_dkk": 14901.0,
+        "trades": 47,
+        "win_rate": 38.3,
+        "max_dd_dkk": 1591.81,
+        "costs_dkk": 2284.54
+      },
+      "test_30pct_oos": {
+        "final_equity": 10398.05,
+        "net_pnl": 398.05,
+        "return_pct": 3.98,
+        "cagr_pct": 6.47,
+        "projected_2yr_return_pct": 13.35,
+        "projected_2yr_equity_dkk": 11335.0,
+        "trades": 27,
+        "win_rate": 29.6,
+        "max_dd_dkk": 1245.1,
+        "costs_dkk": 908.62
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-01T09:25:00.370379+00:00",
+          "data_end_date": "2026-12-01",
+          "robust_score": 2608.96,
+          "net_pnl": 3923.22,
+          "projected_2yr_return_pct": 37.65,
+          "cagr_pct": 17.33,
+          "oos_net_pnl": 398.05,
+          "max_dd_dkk": 1651.52,
+          "costs_dkk": 3457.1
+        }
+      ]
+    },
+    {
       "id": "SQUEEZE_20_S1_C5.0_A2.75_P3_R5.0",
       "label": "Volatility Squeeze | Geninvest 5.0% | Long+Short | ATR 2.75 | 3 pladser",
       "entry_style": "SQUEEZE_20",
@@ -376,258 +648,10 @@
           "costs_dkk": 1130.94
         }
       ]
-    },
-    {
-      "id": "SQUEEZE_20_S1_C5.0_A2.75_P3_R7.0",
-      "label": "Volatility Squeeze | Geninvest 5.0% | Long+Short | ATR 2.75 | 3 pladser",
-      "entry_style": "SQUEEZE_20",
-      "allow_short": true,
-      "compounding_pct": 5.0,
-      "fixed_risk_dkk": 200.0,
-      "atr_mult": 2.75,
-      "max_positions": 3,
-      "rsi_thresh": 7.0,
-      "target_2yr_return_pct": 100.0,
-      "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-01T08:41:19.209293+00:00",
-      "data_end_date": "2026-12-01",
-      "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
-      "oos_verified": true,
-      "doubles_in_2yr": false,
-      "robust_score": 2444.59,
-      "full_period": {
-        "final_equity": 13430.34,
-        "net_pnl": 3430.34,
-        "return_pct": 34.3,
-        "cagr_pct": 15.3,
-        "projected_2yr_return_pct": 32.94,
-        "projected_2yr_equity_dkk": 13294.0,
-        "trades": 44,
-        "win_rate": 40.9,
-        "max_dd_dkk": 1462.49,
-        "costs_dkk": 1130.94
-      },
-      "train_70pct": {
-        "final_equity": 11703.82,
-        "net_pnl": 1703.82,
-        "return_pct": 17.04,
-        "cagr_pct": 11.47,
-        "projected_2yr_return_pct": 24.26,
-        "projected_2yr_equity_dkk": 12426.0,
-        "trades": 30,
-        "win_rate": 40.0,
-        "max_dd_dkk": 1462.49,
-        "costs_dkk": 751.79
-      },
-      "test_30pct_oos": {
-        "final_equity": 11064.04,
-        "net_pnl": 1064.04,
-        "return_pct": 10.64,
-        "cagr_pct": 17.62,
-        "projected_2yr_return_pct": 38.35,
-        "projected_2yr_equity_dkk": 13835.0,
-        "trades": 15,
-        "win_rate": 40.0,
-        "max_dd_dkk": 1295.44,
-        "costs_dkk": 341.5
-      },
-      "evaluation_history": [
-        {
-          "evaluated_at": "2026-12-01T08:41:19.209293+00:00",
-          "data_end_date": "2026-12-01",
-          "robust_score": 2444.59,
-          "net_pnl": 3430.34,
-          "projected_2yr_return_pct": 32.94,
-          "cagr_pct": 15.3,
-          "oos_net_pnl": 1064.04,
-          "max_dd_dkk": 1462.49,
-          "costs_dkk": 1130.94
-        }
-      ]
-    },
-    {
-      "id": "DONCHIAN_15_S0_C4.0_A1.2_P4_R5.0",
-      "label": "Donchian 15d | Geninvest 4.0% | Long Only | ATR 1.2 | 4 pladser",
-      "entry_style": "DONCHIAN_15",
-      "allow_short": false,
-      "compounding_pct": 4.0,
-      "fixed_risk_dkk": 200.0,
-      "atr_mult": 1.2,
-      "max_positions": 4,
-      "rsi_thresh": 5.0,
-      "target_2yr_return_pct": 100.0,
-      "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-01T08:41:19.209293+00:00",
-      "data_end_date": "2026-12-01",
-      "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
-      "oos_verified": true,
-      "doubles_in_2yr": false,
-      "robust_score": 2347.66,
-      "full_period": {
-        "final_equity": 13689.35,
-        "net_pnl": 3689.35,
-        "return_pct": 36.89,
-        "cagr_pct": 16.37,
-        "projected_2yr_return_pct": 35.42,
-        "projected_2yr_equity_dkk": 13542.0,
-        "trades": 97,
-        "win_rate": 33.0,
-        "max_dd_dkk": 1594.83,
-        "costs_dkk": 3426.27
-      },
-      "train_70pct": {
-        "final_equity": 13144.54,
-        "net_pnl": 3144.54,
-        "return_pct": 31.45,
-        "cagr_pct": 20.78,
-        "projected_2yr_return_pct": 45.87,
-        "projected_2yr_equity_dkk": 14587.0,
-        "trades": 61,
-        "win_rate": 34.4,
-        "max_dd_dkk": 1548.36,
-        "costs_dkk": 2231.34
-      },
-      "test_30pct_oos": {
-        "final_equity": 10370.41,
-        "net_pnl": 370.41,
-        "return_pct": 3.7,
-        "cagr_pct": 6.01,
-        "projected_2yr_return_pct": 12.38,
-        "projected_2yr_equity_dkk": 11238.0,
-        "trades": 36,
-        "win_rate": 25.0,
-        "max_dd_dkk": 1226.66,
-        "costs_dkk": 950.8
-      },
-      "evaluation_history": [
-        {
-          "evaluated_at": "2026-12-01T08:41:19.209293+00:00",
-          "data_end_date": "2026-12-01",
-          "robust_score": 2347.66,
-          "net_pnl": 3689.35,
-          "projected_2yr_return_pct": 35.42,
-          "cagr_pct": 16.37,
-          "oos_net_pnl": 370.41,
-          "max_dd_dkk": 1594.83,
-          "costs_dkk": 3426.27
-        }
-      ]
-    },
-    {
-      "id": "DONCHIAN_15_C4.5_A3.25_P2_R12.0",
-      "label": "Donchian 15d | Comp 4.5% | 1x Spot | ATR 3.25 | 2 pladser",
-      "entry_style": "DONCHIAN_15",
-      "compounding_pct": 4.5,
-      "fixed_risk_dkk": 200.0,
-      "atr_mult": 3.25,
-      "max_positions": 2,
-      "rsi_thresh": 12.0,
-      "origin": "REFINE_TOP",
-      "failure_reason": "NONE",
-      "oos_verified": true,
-      "robust_score": 2318.48,
-      "full_period": {
-        "final_equity": 12484.82,
-        "net_pnl": 2484.82,
-        "return_pct": 24.85,
-        "trades": 20,
-        "win_rate": 55.0,
-        "max_dd_dkk": 1366.09,
-        "costs_dkk": 673.11,
-        "cagr_pct": 16.81,
-        "projected_2yr_return_pct": 36.44,
-        "projected_2yr_equity_dkk": 13644.0
-      },
-      "train_70pct": {
-        "final_equity": 12038.92,
-        "net_pnl": 2038.92,
-        "return_pct": 20.39,
-        "trades": 15,
-        "win_rate": 60.0,
-        "max_dd_dkk": 1366.09,
-        "costs_dkk": 523.51
-      },
-      "test_30pct_oos": {
-        "final_equity": 10350.36,
-        "net_pnl": 350.36,
-        "return_pct": 3.5,
-        "trades": 7,
-        "win_rate": 57.1,
-        "max_dd_dkk": 758.12,
-        "costs_dkk": 155.86
-      }
-    },
-    {
-      "id": "DONCHIAN_15_S0_C4.0_A1.2_P2_R7.0",
-      "label": "Donchian 15d | Geninvest 4.0% | Long Only | ATR 1.2 | 2 pladser",
-      "entry_style": "DONCHIAN_15",
-      "allow_short": false,
-      "compounding_pct": 4.0,
-      "fixed_risk_dkk": 200.0,
-      "atr_mult": 1.2,
-      "max_positions": 2,
-      "rsi_thresh": 7.0,
-      "target_2yr_return_pct": 100.0,
-      "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-01T08:31:00.447890+00:00",
-      "data_end_date": "2026-12-01",
-      "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
-      "oos_verified": true,
-      "doubles_in_2yr": false,
-      "robust_score": 2305.3,
-      "full_period": {
-        "final_equity": 13594.35,
-        "net_pnl": 3594.35,
-        "return_pct": 35.94,
-        "cagr_pct": 15.98,
-        "projected_2yr_return_pct": 34.51,
-        "projected_2yr_equity_dkk": 13451.0,
-        "trades": 74,
-        "win_rate": 37.8,
-        "max_dd_dkk": 1528.7,
-        "costs_dkk": 3294.71
-      },
-      "train_70pct": {
-        "final_equity": 12964.31,
-        "net_pnl": 2964.31,
-        "return_pct": 29.64,
-        "cagr_pct": 19.63,
-        "projected_2yr_return_pct": 43.12,
-        "projected_2yr_equity_dkk": 14312.0,
-        "trades": 47,
-        "win_rate": 38.3,
-        "max_dd_dkk": 1494.53,
-        "costs_dkk": 2170.04
-      },
-      "test_30pct_oos": {
-        "final_equity": 10456.68,
-        "net_pnl": 456.68,
-        "return_pct": 4.57,
-        "cagr_pct": 7.43,
-        "projected_2yr_return_pct": 15.41,
-        "projected_2yr_equity_dkk": 11541.0,
-        "trades": 27,
-        "win_rate": 29.6,
-        "max_dd_dkk": 1186.47,
-        "costs_dkk": 895.09
-      },
-      "evaluation_history": [
-        {
-          "evaluated_at": "2026-12-01T08:31:00.447890+00:00",
-          "data_end_date": "2026-12-01",
-          "robust_score": 2305.3,
-          "net_pnl": 3594.35,
-          "projected_2yr_return_pct": 34.51,
-          "cagr_pct": 15.98,
-          "oos_net_pnl": 456.68,
-          "max_dd_dkk": 1528.7,
-          "costs_dkk": 3294.71
-        }
-      ]
     }
   ],
   "adaptation_notes": [
-    "Hyppigste fejlkilde registreret: HIGH_COST_DRAG (138 forekomster).",
+    "Hyppigste fejlkilde registreret: HIGH_COST_DRAG (164 forekomster).",
     "Førende strategi (geninvesterer 4.0% gevinst/indsats): Donchian 15d | Comp 4.0% | 1x Spot | ATR 1.25 | 2 pladser | Est. 2-års afkast: +48.4% (mål: +100.0%, CAGR: +21.8%/år)."
   ]
 }
