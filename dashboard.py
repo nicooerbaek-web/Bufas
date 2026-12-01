@@ -49,7 +49,7 @@ else:
     c4.metric("Usete data (sidste 30%)", f"{oos.get('net_pnl', 0.0):+,.2f} DKK", f"{oos.get('return_pct', 0.0):+.2f}%")
     c5.metric("Maks. DD / Gebyrer", f"{full.get('max_dd_dkk', 0.0):,.2f} DKK", f"Gebyr: {full.get('costs_dkk', 0.0):,.2f} DKK")
 
-tab1, tab2, tab3, tab4 = st.tabs(["🏆 Vinderarkiv & gendannelse", "📊 Leaderboard", "🧠 Læring & fejl", "?? Paper-trading log"])
+tab1, tab2, tab3, tab4 = st.tabs(["🏆 Vinderarkiv & gendannelse", "📊 Leaderboard", "🧠 Læring & fejl", "📄 Paper-trading log"])
 
 with tab1:
     records = winner_hist.get("records", [])
@@ -149,9 +149,9 @@ with tab4:
     p_state = _load_json("portfolio_state.json", {})
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Kontant (DKK)", f"{p_log.get('cash_dkk', 0.0):,.2f}")
-    c2.metric("Portef?lje (DKK)", f"{p_log.get('portfolio_dkk', 0.0):,.2f}")
+    c2.metric("Portefølje (DKK)", f"{p_log.get('portfolio_dkk', 0.0):,.2f}")
     c3.metric("Samlet kapital (DKK)", f"{p_log.get('total_capital_dkk', 0.0):,.2f}")
-    c4.metric("?bne positioner", str(p_log.get("open_positions_count", 0)))
+    c4.metric("Åbne positioner", str(p_log.get("open_positions_count", 0)))
 
     st.subheader("Aktive paper-positioner")
     open_pos = p_log.get("open_positions") or p_state.get("positions") or []
@@ -160,9 +160,9 @@ with tab4:
     if open_pos:
         st.dataframe(pd.DataFrame(open_pos), use_container_width=True, hide_index=True)
     else:
-        st.info("Ingen ?bne paper-positioner i ?jeblikket.")
+        st.info("Ingen åbne paper-positioner i øjeblikket.")
 
-    st.subheader("Seneste h?ndelser fra controller")
+    st.subheader("Seneste hændelser fra controller")
     for line in p_log.get("cycle_logs", []):
         st.write(f"- {line}")
 
