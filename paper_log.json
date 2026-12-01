@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T20:56:55.034407+00:00",
+  "updated_at": "2026-12-01T22:33:50.979974+00:00",
   "live_trading_enabled": false,
   "cash_dkk": 10000.0,
   "portfolio_dkk": 0.0,
@@ -9,7 +9,9 @@
   "open_positions": [],
   "trades": [],
   "cycle_logs": [
-    "Fakta-låst søgning færdig (807 testet, 427 godkendt på usete data frem til 2026-12-01): Vinder = Donchian 15d | Comp 4.0% | 1x Spot | ATR 1.25 | 2 pladser | Hele perioden: +3256.58 DKK (+32.57%), omkostninger: 3051.77 DKK | Usete sidste 30%: +269.69 DKK.",
-    "[KØBT - PAPER] AMZN (STOCK): 1.0361 stk @ 262.07 USD | Trailing SL: 235.68"
+    "Fakta-låst søgning færdig (852 testet, 445 godkendt på usete data frem til 2026-12-01): Vinder = Donchian 15d | Comp 4.0% | 1x Spot | ATR 1.25 | 2 pladser | Hele perioden: +3256.58 DKK (+32.57%), omkostninger: 3051.77 DKK | Usete sidste 30%: +269.69 DKK.",
+    "[KØBT - PAPER] AMZN (STOCK): 1.0361 stk @ 262.48 USD | Trailing SL: 236.09",
+    "[KØBT - PAPER] V (STOCK): 1.2523 stk @ 424.97 USD | Trailing SL: 403.14",
+    "[RISIKO-STOP] Kan ikke købe COST: Maks. antal åbne positioner nået (2/2)"
   ]
 }
