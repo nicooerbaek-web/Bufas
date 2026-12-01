@@ -577,3 +577,7 @@ def calculate_short_pnl(
     trading_costs = position_size_dkk * cost_rate * 2.0
     borrow_cost = position_size_dkk * borrow_rate_daily * max(days_held, 0.0)
     return gross_pnl - trading_costs - borrow_cost
+
+
+def is_short_allowed_for_candidate(cand: dict, default: bool = True) -> bool:
+    return bool(cand.get("allow_short", default))

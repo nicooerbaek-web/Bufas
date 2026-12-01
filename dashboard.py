@@ -29,7 +29,7 @@ learning_mem = _load_json("learning_memory.json", {})
 report = _load_json("optimization_report.json", {})
 
 st.title("📈 Autonom Trading Bot – 2-Års Fordoblingsmål (+100%)")
-st.caption("10.000 DKK startkapital → 20.000 DKK over 2 år (41,42% CAGR) | Geninvesterer altid gevinst | 1× Spot | Fuld omkostningsmodel | 0 DKK drift")
+st.caption("10.000 DKK startkapital → 20.000 DKK over 2 år (41,42% CAGR) | Geninvesterer altid gevinst | 1× Long & Short tilladt | Fuld omkostningsmodel | 0 DKK drift")
 
 best = best_cfg.get("best_verified_strategy") or report.get("best_verified_strategy")
 
