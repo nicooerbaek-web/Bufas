@@ -138,6 +138,7 @@ def _generate_adaptive_batch(existing_lb: dict, learning_mem: dict, batch_size: 
     )
     for parent in ranked_known[:14]:
         for _ in range(3):
+            p_short = bool(parent.get("allow_short", True))
             mut = _make_candidate(
                 entry_style=parent["entry_style"],
                 comp=parent["compounding_pct"] + random.choice([-0.5, 0.0, 0.5, 1.0]),
@@ -145,6 +146,7 @@ def _generate_adaptive_batch(existing_lb: dict, learning_mem: dict, batch_size: 
                 pos=parent["max_positions"] + random.choice([-1, 0, 1]),
                 rsi_t=parent.get("rsi_thresh", 10.0) + random.choice([-2.0, 0.0, 2.0]),
                 origin="REFINE_2YR_TARGET",
+                allow_short=p_short if random.random() < 0.8 else (not p_short),
             )
             add_cand(mut)
 
@@ -198,6 +200,7 @@ def _run_slice_simulation(datasets: dict, dates_slice: list, cand: dict) -> dict
     atr_mult = float(cand["atr_mult"])
     entry_style = cand["entry_style"]
     rsi_thresh = float(cand.get("rsi_thresh", 10.0))
+    allow_short = bool(cand.get("allow_short", True))
 
     for dt in dates_slice:
         closed_today = set()
@@ -212,25 +215,43 @@ def _run_slice_simulation(datasets: dict, dates_slice: list, cand: dict) -> dict
             fx = config.FX_RATES_TO_DKK[pos["currency"]]
             pos["days"] += 1
 
-            hit_sl = float(row["Low"]) <= pos["sl"]
-            hit_rsi_exit = (entry_style == "RSI2_SWING") and pd.notna(row.get("SMA5")) and ((price_now >= float(row["SMA5"])) or (pos["days"] >= 7))
-
-            if hit_sl or hit_rsi_exit:
-                exit_price = pos["sl"] if hit_sl else price_now
-                gross_exit = pos["qty"] * exit_price * fx
-                exit_cost = risk_manager.calculate_trade_cost_dkk(pos["engine"], gross_exit) * LOCKED_COST_MULTIPLIER
-                total_cost = pos["entry_cost"] + exit_cost
-                pnl_dkk = (gross_exit - pos["gross_entry"]) - total_cost
-                cash_dkk += max(0.0, gross_exit - exit_cost)
-                trades.append({"pnl": pnl_dkk, "cost": total_cost})
-                del open_positions[sym]
-                closed_today.add(sym)
-                continue
-
-            if entry_style != "RSI2_SWING" and pd.notna(row["ATR"]) and float(row["ATR"]) > 0:
-                new_sl = float(row["High"]) - (atr_mult * float(row["ATR"]))
-                if new_sl > pos["sl"]:
-                    pos["sl"] = new_sl
+            side = pos.get("side", 1)
+            if side == 1:
+                hit_sl = float(row["Low"]) <= pos["sl"]
+                hit_rsi_exit = (entry_style == "RSI2_SWING") and pd.notna(row.get("SMA5")) and ((price_now >= float(row["SMA5"])) or (pos["days"] >= 7))
+                if hit_sl or hit_rsi_exit:
+                    exit_price = pos["sl"] if hit_sl else price_now
+                    gross_exit = pos["qty"] * exit_price * fx
+                    exit_cost = risk_manager.calculate_trade_cost_dkk(pos["engine"], gross_exit) * LOCKED_COST_MULTIPLIER
+                    total_cost = pos["entry_cost"] + exit_cost
+                    pnl_dkk = (gross_exit - pos["gross_entry"]) - total_cost
+                    cash_dkk += max(0.0, gross_exit - exit_cost)
+                    trades.append({"pnl": pnl_dkk, "cost": total_cost})
+                    del open_positions[sym]
+                    closed_today.add(sym)
+                    continue
+                if entry_style != "RSI2_SWING" and pd.notna(row["ATR"]) and float(row["ATR"]) > 0:
+                    new_sl = float(row["High"]) - (atr_mult * float(row["ATR"]))
+                    if new_sl > pos["sl"]:
+                        pos["sl"] = new_sl
+            else:
+                hit_sl = float(row["High"]) >= pos["sl"]
+                hit_rsi_exit = (entry_style == "RSI2_SWING") and pd.notna(row.get("SMA5")) and ((price_now <= float(row["SMA5"])) or (pos["days"] >= 7))
+                if hit_sl or hit_rsi_exit:
+                    exit_price = pos["sl"] if hit_sl else price_now
+                    gross_exit_val = pos["qty"] * exit_price * fx
+                    exit_cost = risk_manager.calculate_trade_cost_dkk(pos["engine"], gross_exit_val) * LOCKED_COST_MULTIPLIER
+                    total_cost = pos["entry_cost"] + exit_cost
+                    pnl_dkk = calculate_short_pnl(pos["entry_native"], exit_price, pos["gross_entry"], 0.0, 0.0, 0.0) - total_cost
+                    cash_dkk += max(0.0, pos["gross_entry"] + pnl_dkk)
+                    trades.append({"pnl": pnl_dkk, "cost": total_cost})
+                    del open_positions[sym]
+                    closed_today.add(sym)
+                    continue
+                if entry_style != "RSI2_SWING" and pd.notna(row["ATR"]) and float(row["ATR"]) > 0:
+                    new_sl = float(row["Low"]) + (atr_mult * float(row["ATR"]))
+                    if new_sl < pos["sl"]:
+                        pos["sl"] = new_sl
 
         port_val = 0.0
         for sym, pos in open_positions.items():
@@ -238,7 +259,12 @@ def _run_slice_simulation(datasets: dict, dates_slice: list, cand: dict) -> dict
             if dt in df.index:
                 last_prices[sym] = float(df.loc[dt]["Close"])
             price_n = last_prices.get(sym, pos["entry_native"])
-            port_val += pos["qty"] * price_n * config.FX_RATES_TO_DKK[pos["currency"]]
+            fx_n = config.FX_RATES_TO_DKK[pos["currency"]]
+            if pos.get("side", 1) == 1:
+                port_val += pos["qty"] * price_n * fx_n
+            else:
+                unreal_s = (pos["entry_native"] - price_n) * pos["qty"] * fx_n
+                port_val += max(0.0, pos["gross_entry"] + unreal_s)
 
         equity = cash_dkk + port_val
         peak_equity = max(peak_equity, equity)
@@ -270,24 +296,39 @@ def _run_slice_simulation(datasets: dict, dates_slice: list, cand: dict) -> dict
             rsi = float(row["RSI"]) if pd.notna(row["RSI"]) else 50.0
             atr = float(row["ATR"])
 
-            sig = False
+            sig_dir = 0
             if entry_style == "SMA_TREND":
-                sig = (price > sma50) and (price > sma200) and (sma50 > sma200) and (config.RSI_BUY_MIN <= rsi <= config.RSI_BUY_MAX)
+                if (price > sma50) and (price > sma200) and (sma50 > sma200) and (config.RSI_BUY_MIN <= rsi <= config.RSI_BUY_MAX):
+                    sig_dir = 1
+                elif (price < sma50) and (price < sma200) and (sma50 < sma200):
+                    sig_dir = apply_short_permission(-1, allow_short)
             elif entry_style.startswith("DONCHIAN_"):
+                n_str = entry_style.split("_")[1]
                 d_val = float(row[entry_style]) if pd.notna(row.get(entry_style)) else 0.0
-                sig = (d_val > 0) and (price > d_val) and (price > sma200)
+                d_low = float(row.get(f"DONCHIAN_LOW_{n_str}")) if pd.notna(row.get(f"DONCHIAN_LOW_{n_str}")) else 0.0
+                if (d_val > 0) and (price > d_val) and (price > sma200):
+                    sig_dir = 1
+                elif (d_low > 0) and (price < d_low) and (price < sma200):
+                    sig_dir = apply_short_permission(-1, allow_short)
             elif entry_style == "SQUEEZE_20":
                 sq = bool(df["SQUEEZE"].iloc[idx_pos - 5:idx_pos].any())
                 bb_up = float(row["BB_UP"]) if pd.notna(row.get("BB_UP")) else float("inf")
-                sig = sq and (price > bb_up) and (price > sma200)
+                bb_low = float(row["BB_LOW"]) if pd.notna(row.get("BB_LOW")) else float("-inf")
+                if sq and (price > bb_up) and (price > sma200):
+                    sig_dir = 1
+                elif sq and (price < bb_low) and (price < sma200):
+                    sig_dir = apply_short_permission(-1, allow_short)
             elif entry_style == "RSI2_SWING":
                 rsi2 = float(row["RSI2"]) if pd.notna(row.get("RSI2")) else 50.0
-                sig = (price > sma200) and (rsi2 < rsi_thresh)
+                if (price > sma200) and (rsi2 < rsi_thresh):
+                    sig_dir = 1
+                elif (price < sma200) and (rsi2 > (100.0 - rsi_thresh)):
+                    sig_dir = apply_short_permission(-1, allow_short)
 
-            if not sig:
+            if sig_dir == 0:
                 continue
 
-            sl = price - (atr_mult * atr)
+            sl = (price - (atr_mult * atr)) if sig_dir == 1 else (price + (atr_mult * atr))
             if sl <= 0:
                 continue
             fx = config.FX_RATES_TO_DKK[meta["currency"]]
@@ -308,7 +349,7 @@ def _run_slice_simulation(datasets: dict, dates_slice: list, cand: dict) -> dict
 
             cash_dkk -= (gross_entry + entry_cost)
             open_positions[sym] = {
-                "engine": meta["engine"], "currency": meta["currency"], "qty": qty,
+                "side": sig_dir, "engine": meta["engine"], "currency": meta["currency"], "qty": qty,
                 "entry_native": price, "gross_entry": gross_entry, "entry_cost": entry_cost,
                 "sl": sl, "opened_at": dt, "days": 0
             }
@@ -319,8 +360,13 @@ def _run_slice_simulation(datasets: dict, dates_slice: list, cand: dict) -> dict
         fx = config.FX_RATES_TO_DKK[pos["currency"]]
         gross_end = pos["qty"] * price_end * fx
         cost_end = risk_manager.calculate_trade_cost_dkk(pos["engine"], gross_end) * LOCKED_COST_MULTIPLIER
-        cash_dkk += max(0.0, gross_end - cost_end)
-        trades.append({"pnl": (gross_end - pos["gross_entry"]) - (pos["entry_cost"] + cost_end), "cost": pos["entry_cost"] + cost_end})
+        if pos.get("side", 1) == 1:
+            pnl_end = (gross_end - pos["gross_entry"]) - (pos["entry_cost"] + cost_end)
+            cash_dkk += max(0.0, gross_end - cost_end)
+        else:
+            pnl_end = calculate_short_pnl(pos["entry_native"], price_end, pos["gross_entry"], 0.0, 0.0, 0.0) - (pos["entry_cost"] + cost_end)
+            cash_dkk += max(0.0, pos["gross_entry"] + pnl_end)
+        trades.append({"pnl": pnl_end, "cost": pos["entry_cost"] + cost_end})
 
     tdf = pd.DataFrame(trades)
     net_pnl = round(cash_dkk - LOCKED_INITIAL_CAPITAL_DKK, 2)
