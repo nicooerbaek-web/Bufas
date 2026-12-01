@@ -49,7 +49,7 @@ else:
     c4.metric("Usete data (sidste 30%)", f"{oos.get('net_pnl', 0.0):+,.2f} DKK", f"{oos.get('return_pct', 0.0):+.2f}%")
     c5.metric("Maks. DD / Gebyrer", f"{full.get('max_dd_dkk', 0.0):,.2f} DKK", f"Gebyr: {full.get('costs_dkk', 0.0):,.2f} DKK")
 
-tab1, tab2, tab3 = st.tabs(["🏆 Vinderarkiv & gendannelse", "📊 Leaderboard", "🧠 Læring & fejl"])
+tab1, tab2, tab3, tab4 = st.tabs(["🏆 Vinderarkiv & gendannelse", "📊 Leaderboard", "🧠 Læring & fejl", "?? Paper-trading log"])
 
 with tab1:
     records = winner_hist.get("records", [])
@@ -142,3 +142,33 @@ with tab3:
         st.markdown("### Registrerede fejlkilder")
         df_err = pd.DataFrame([{"Fejltype": k, "Antal": v} for k, v in err_counts.items()]).sort_values(by="Antal", ascending=False)
         st.dataframe(df_err, use_container_width=True, hide_index=True)
+
+
+with tab4:
+    p_log = _load_json("paper_log.json", {})
+    p_state = _load_json("portfolio_state.json", {})
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Kontant (DKK)", f"{p_log.get('cash_dkk', 0.0):,.2f}")
+    c2.metric("Portef?lje (DKK)", f"{p_log.get('portfolio_dkk', 0.0):,.2f}")
+    c3.metric("Samlet kapital (DKK)", f"{p_log.get('total_capital_dkk', 0.0):,.2f}")
+    c4.metric("?bne positioner", str(p_log.get("open_positions_count", 0)))
+
+    st.subheader("Aktive paper-positioner")
+    open_pos = p_log.get("open_positions") or p_state.get("positions") or []
+    if isinstance(open_pos, dict):
+        open_pos = [{"Aktiv": k, **v} if isinstance(v, dict) else {"Aktiv": k, "Info": str(v)} for k, v in open_pos.items()]
+    if open_pos:
+        st.dataframe(pd.DataFrame(open_pos), use_container_width=True, hide_index=True)
+    else:
+        st.info("Ingen ?bne paper-positioner i ?jeblikket.")
+
+    st.subheader("Seneste h?ndelser fra controller")
+    for line in p_log.get("cycle_logs", []):
+        st.write(f"- {line}")
+
+    st.subheader("Afsluttede paper-handler")
+    trades_log = p_log.get("trades") or p_log.get("history") or []
+    if trades_log:
+        st.dataframe(pd.DataFrame(trades_log), use_container_width=True, hide_index=True)
+    else:
+        st.info("Ingen afsluttede paper-handler logget endnu.")
