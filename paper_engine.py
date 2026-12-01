@@ -4,6 +4,26 @@ import market_data
 import strategy
 import risk_manager
 
+
+def _append_paper_event(event_type: str, **fields) -> None:
+    import json
+    from datetime import datetime, timezone
+    log_path = Path("paper_log.json")
+    data = {}
+    if log_path.exists():
+        try:
+            data = json.loads(log_path.read_text(encoding="utf-8"))
+        except Exception:
+            data = {}
+    events = data.get("events", [])
+    if not isinstance(events, list):
+        events = []
+    entry = {"timestamp": datetime.now(timezone.utc).isoformat(), "event": event_type}
+    entry.update(fields)
+    events.append(entry)
+    data["events"] = events[-500:]
+    log_path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+
 def run_trading_cycle() -> list[str]:
     database.init_db()
     logs = []
@@ -43,6 +63,7 @@ def run_trading_cycle() -> list[str]:
             if res:
                 cash_dkk += (res["gross_exit_dkk"] - res["exit_cost_dkk"])
                 logs.append(f"[LUKKET - {exit_reason}] {symbol}: P/L = {res['pnl_dkk']:.2f} DKK")
+                _append_paper_event("CLOSE", symbol=symbol, reason=exit_reason, price_native=price_native, pnl_dkk=round(float(res["pnl_dkk"]), 2))
         elif ev["atr"] and ev["atr"] > 0:
             new_sl = price_native - (config.ATR_STOP_MULTIPLIER * float(ev["atr"]))
             if new_sl > pos["stop_loss_native"]:
