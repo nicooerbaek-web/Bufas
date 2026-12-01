@@ -475,7 +475,7 @@ def run_fact_locked_search(mode: str = "ALLE", selection_mode: str = "FAST_LISTE
         "target_2yr_return_pct": TARGET_2YR_RETURN_PCT,
         "required_cagr_pct": round(REQUIRED_CAGR_PCT, 2),
         "total_winner_snapshots": len(records),
-        "all_time_best": max(records, key=lambda r: (r["robust_score"], r["full_period"]["projected_2yr_return_pct"])),
+        "all_time_best": max(records, key=lambda r: (r.get("robust_score", -999999.0), r.get("full_period", {}).get("projected_2yr_return_pct", -999.0))),
         "records": records,
     }, indent=2, ensure_ascii=False), encoding="utf-8")
 
