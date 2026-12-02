@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-02T00:28:54.765234+00:00",
-  "cycles": 14,
+  "updated_at": "2026-12-02T03:12:01.430769+00:00",
+  "cycles": 15,
   "error_counts": {
-    "OOS_FAIL": 168,
-    "HIGH_COST_DRAG": 314,
-    "DEEP_DRAWDOWN": 241,
+    "OOS_FAIL": 182,
+    "HIGH_COST_DRAG": 334,
+    "DEEP_DRAWDOWN": 259,
     "LOW_WIN_OR_CHOP": 8,
-    "BELOW_2YR_DOUBLE_TARGET": 305
+    "BELOW_2YR_DOUBLE_TARGET": 333
   },
   "style_failures": {
-    "SQUEEZE_20": 104,
-    "DONCHIAN_30": 69,
-    "DONCHIAN_15": 703,
+    "SQUEEZE_20": 108,
+    "DONCHIAN_30": 73,
+    "DONCHIAN_15": 768,
     "DONCHIAN_20": 21,
     "RSI2_SWING": 20,
-    "SMA_TREND": 62,
-    "DONCHIAN_55": 57
+    "SMA_TREND": 67,
+    "DONCHIAN_55": 59
   },
   "top_performers": [
     {
@@ -253,7 +253,7 @@
       "rsi_thresh": 5.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-02T00:28:54.765234+00:00",
+      "last_evaluated_at": "2026-12-02T03:12:01.430769+00:00",
       "data_end_date": "2026-12-02",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
@@ -372,6 +372,17 @@
           "oos_net_pnl": 312.14,
           "max_dd_dkk": 1733.31,
           "costs_dkk": 3570.59
+        },
+        {
+          "evaluated_at": "2026-12-02T03:12:01.430769+00:00",
+          "data_end_date": "2026-12-02",
+          "robust_score": 2784.11,
+          "net_pnl": 4139.05,
+          "projected_2yr_return_pct": 39.71,
+          "cagr_pct": 18.2,
+          "oos_net_pnl": 312.14,
+          "max_dd_dkk": 1733.31,
+          "costs_dkk": 3570.59
         }
       ]
     },
@@ -387,7 +398,7 @@
       "rsi_thresh": 7.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-02T00:28:54.765234+00:00",
+      "last_evaluated_at": "2026-12-02T03:12:01.430769+00:00",
       "data_end_date": "2026-12-02",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
@@ -476,6 +487,17 @@
         },
         {
           "evaluated_at": "2026-12-02T00:28:54.765234+00:00",
+          "data_end_date": "2026-12-02",
+          "robust_score": 2784.11,
+          "net_pnl": 4139.05,
+          "projected_2yr_return_pct": 39.71,
+          "cagr_pct": 18.2,
+          "oos_net_pnl": 312.14,
+          "max_dd_dkk": 1733.31,
+          "costs_dkk": 3570.59
+        },
+        {
+          "evaluated_at": "2026-12-02T03:12:01.430769+00:00",
           "data_end_date": "2026-12-02",
           "robust_score": 2784.11,
           "net_pnl": 4139.05,
@@ -622,7 +644,7 @@
       "rsi_thresh": 9.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-02T00:28:54.765234+00:00",
+      "last_evaluated_at": "2026-12-02T03:12:01.430769+00:00",
       "data_end_date": "2026-12-02",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
@@ -711,6 +733,17 @@
         },
         {
           "evaluated_at": "2026-12-02T00:28:54.765234+00:00",
+          "data_end_date": "2026-12-02",
+          "robust_score": 2784.11,
+          "net_pnl": 4139.05,
+          "projected_2yr_return_pct": 39.71,
+          "cagr_pct": 18.2,
+          "oos_net_pnl": 312.14,
+          "max_dd_dkk": 1733.31,
+          "costs_dkk": 3570.59
+        },
+        {
+          "evaluated_at": "2026-12-02T03:12:01.430769+00:00",
           "data_end_date": "2026-12-02",
           "robust_score": 2784.11,
           "net_pnl": 4139.05,
@@ -846,22 +879,22 @@
       "rsi_thresh": 13.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-01T20:56:32.857380+00:00",
-      "data_end_date": "2026-12-01",
+      "last_evaluated_at": "2026-12-02T03:12:01.430769+00:00",
+      "data_end_date": "2026-12-02",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 2784.1,
+      "robust_score": 2784.11,
       "full_period": {
-        "final_equity": 14139.04,
-        "net_pnl": 4139.04,
+        "final_equity": 14139.05,
+        "net_pnl": 4139.05,
         "return_pct": 41.39,
         "cagr_pct": 18.2,
         "projected_2yr_return_pct": 39.71,
         "projected_2yr_equity_dkk": 13971.0,
         "trades": 97,
         "win_rate": 33.0,
-        "max_dd_dkk": 1733.32,
+        "max_dd_dkk": 1733.31,
         "costs_dkk": 3570.59
       },
       "train_70pct": {
@@ -873,7 +906,7 @@
         "projected_2yr_equity_dkk": 15361.0,
         "trades": 61,
         "win_rate": 34.4,
-        "max_dd_dkk": 1606.05,
+        "max_dd_dkk": 1606.06,
         "costs_dkk": 2318.28
       },
       "test_30pct_oos": {
@@ -910,12 +943,23 @@
           "oos_net_pnl": 312.14,
           "max_dd_dkk": 1733.32,
           "costs_dkk": 3570.59
+        },
+        {
+          "evaluated_at": "2026-12-02T03:12:01.430769+00:00",
+          "data_end_date": "2026-12-02",
+          "robust_score": 2784.11,
+          "net_pnl": 4139.05,
+          "projected_2yr_return_pct": 39.71,
+          "cagr_pct": 18.2,
+          "oos_net_pnl": 312.14,
+          "max_dd_dkk": 1733.31,
+          "costs_dkk": 3570.59
         }
       ]
     }
   ],
   "adaptation_notes": [
-    "Hyppigste fejlkilde registreret: HIGH_COST_DRAG (314 forekomster).",
+    "Hyppigste fejlkilde registreret: HIGH_COST_DRAG (334 forekomster).",
     "Førende strategi (geninvesterer 4.0% gevinst/indsats): Donchian 15d | Geninvest 4.0% | Long Only | ATR 3.25 | 3 pladser | Est. 2-års afkast: +43.6% (mål: +100.0%, CAGR: +19.9%/år)."
   ]
 }
