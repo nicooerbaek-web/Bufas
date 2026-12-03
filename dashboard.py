@@ -26,7 +26,7 @@ st.markdown(
         padding: 14px 16px;
     }
     [data-testid="stMetricValue"] {
-        font-size: 1.5rem;
+        font-size: 1.25rem;
         font-weight: 700;
     }
     .lead-box {
