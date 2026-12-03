@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-03T21:45:59.008254+00:00",
+  "timestamp": "2026-12-03T23:34:22.047056+00:00",
   "fact_locks": {
     "max_initial_capital_dkk": 10000.0,
     "leverage": 1.0,
@@ -15,7 +15,7 @@
   "risk_can_trade": true,
   "best_verified_strategy": "Donchian 15d | Geninvest 4.0% | Long Only | ATR 3.25 | 3 pladser",
   "logs": [
-    "Fakta-låst søgning færdig (1471 testet, 638 godkendt på usete data frem til 2026-12-03): Vinder = Donchian 15d | Geninvest 4.0% | Long Only | ATR 3.25 | 3 pladser | Hele perioden: +4549.86 DKK (+45.50%), omkostninger: 840.25 DKK | Usete sidste 30%: +197.97 DKK.",
+    "Fakta-låst søgning færdig (1500 testet, 642 godkendt på usete data frem til 2026-12-03): Vinder = Donchian 15d | Geninvest 4.0% | Long Only | ATR 3.25 | 3 pladser | Hele perioden: +4549.86 DKK (+45.50%), omkostninger: 840.25 DKK | Usete sidste 30%: +197.97 DKK.",
     "[LOG-SYNC ADVARSEL] name 'Path' is not defined"
   ]
 }
