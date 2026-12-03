@@ -191,50 +191,79 @@ with tab3:
 with tab4:
     p_log = _load_json("paper_log.json", {})
     p_state = _load_json("portfolio_state.json", {})
+    c_stat = _load_json("controller_status.json", {})
+
+    total_cap = p_log.get("total_capital_dkk", c_stat.get("total_capital_dkk", 10000.0))
+    cash_dkk = p_log.get("cash_dkk", p_state.get("cash_dkk", 0.0))
+    port_dkk = p_log.get("portfolio_dkk", p_state.get("portfolio_dkk", 0.0))
+    open_pos = p_log.get("open_positions") or p_state.get("open_positions") or p_state.get("positions") or []
+    if isinstance(open_pos, dict):
+        open_pos = [{"Aktiv": k, **v} if isinstance(v, dict) else {"Aktiv": k, "Info": str(v)} for k, v in open_pos.items()]
+
+    raw_logs = []
+    for src_list in [p_log.get("cycle_logs", []), p_log.get("logs", []), c_stat.get("logs", [])]:
+        if isinstance(src_list, list):
+            for item in src_list:
+                if item and item not in raw_logs:
+                    raw_logs.append(item)
+
+    parsed_paper_rows = []
+    for line in raw_logs:
+        txt_line = str(line)
+        if "[K?BT - PAPER]" in txt_line or "[S?LGT - PAPER]" in txt_line or "PAPER]" in txt_line:
+            parts = txt_line.split("|")
+            parsed_paper_rows.append({
+                "H?ndelse": parts[0].strip() if len(parts) > 0 else txt_line,
+                "Stop / Detalje": parts[1].strip() if len(parts) > 1 else "",
+            })
+
+    open_cnt = p_log.get("open_positions_count")
+    if not open_cnt:
+        open_cnt = len(open_pos) if open_pos else len(parsed_paper_rows)
 
     st.markdown(
         '<div class="lead-box">'
-        '<strong>Paper-trading status &amp; h\u00e6ndelseslog</strong>'
-        '<br><span style="opacity:0.8;font-size:0.88rem;">Live overblik over kapital, \u00e5bne positioner, trailing stop-loss og controller-h\u00e6ndelser</span>'
+        '<strong>Paper-trading status &amp; h?ndelseslog</strong>'
+        '<br><span style="opacity:0.8;font-size:0.88rem;">Live overblik over kapital, paper-positioner, trailing stop-loss og controller-h?ndelser</span>'
         '</div>',
         unsafe_allow_html=True,
     )
 
     k1, k2, k3, k4 = st.columns(4)
-    k1.metric("Kontant", f"{float(p_log.get('cash_dkk', 0.0)):,.2f} DKK")
-    k2.metric("Portef\u00f8lje", f"{float(p_log.get('portfolio_dkk', 0.0)):,.2f} DKK")
-    k3.metric("Samlet kapital", f"{float(p_log.get('total_capital_dkk', 0.0)):,.2f} DKK")
-    k4.metric("\u00c5bne positioner", str(p_log.get("open_positions_count", 0)))
+    k1.metric("Kontant", f"{float(cash_dkk or 0):,.2f} DKK")
+    k2.metric("Portef?lje", f"{float(port_dkk or 0):,.2f} DKK")
+    k3.metric("Samlet kapital", f"{float(total_cap or 0):,.2f} DKK")
+    k4.metric("Paper-poster", str(open_cnt))
 
     st.markdown("#### Aktive paper-positioner")
-    open_pos = p_log.get("open_positions") or p_state.get("positions") or []
-    if isinstance(open_pos, dict):
-        open_pos = [{"Aktiv": k, **v} if isinstance(v, dict) else {"Aktiv": k, "Info": str(v)} for k, v in open_pos.items()]
     if open_pos:
         st.dataframe(pd.DataFrame(open_pos), use_container_width=True, hide_index=True)
+    elif parsed_paper_rows:
+        st.dataframe(pd.DataFrame(parsed_paper_rows), use_container_width=True, hide_index=True)
     else:
-        st.info("Ingen \u00e5bne paper-positioner registreret i tabellen i \u00f8jeblikket.")
+        st.info("Ingen ?bne paper-positioner registreret i tabellen i ?jeblikket.")
 
-    col_left, col_right = st.columns([1.15, 1.0])
+    col_left, col_right = st.columns([1.2, 1.0])
     with col_left:
-        st.markdown("#### Seneste h\u00e6ndelser fra controller")
-        cycle_logs = p_log.get("cycle_logs", [])
-        if cycle_logs:
-            for line in cycle_logs[-8:]:
+        st.markdown("#### Seneste h?ndelser fra controller")
+        if raw_logs:
+            for line in raw_logs[-10:]:
                 st.markdown(f"- {line}")
         else:
             st.caption("Ingen controller-loglinjer endnu.")
 
     with col_right:
-        st.markdown("#### H\u00e6ndelseslog (OPEN / SL / CLOSE)")
-        ev_list = p_log.get("events", [])
+        st.markdown("#### H?ndelseslog (OPEN / SL / CLOSE)")
+        ev_list = p_log.get("events") or p_log.get("event_log") or []
         if ev_list:
             st.dataframe(pd.DataFrame(ev_list[::-1]), use_container_width=True, hide_index=True)
+        elif parsed_paper_rows:
+            st.dataframe(pd.DataFrame(parsed_paper_rows[::-1]), use_container_width=True, hide_index=True)
         else:
-            st.caption("Nye OPEN-, SL_UPDATE- og CLOSE-h\u00e6ndelser vises her efter n\u00e6ste k\u00f8rsel.")
+            st.caption("Nye OPEN-, SL_UPDATE- og CLOSE-h?ndelser vises her efter n?ste k?rsel.")
 
     st.markdown("#### Afsluttede paper-handler")
-    trades_log = p_log.get("trades") or p_log.get("history") or []
+    trades_log = p_log.get("trades") or p_log.get("closed_trades") or p_log.get("history") or []
     if trades_log:
         st.dataframe(pd.DataFrame(trades_log), use_container_width=True, hide_index=True)
     else:
