@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T03:26:08.054223+00:00",
+  "updated_at": "2026-12-03T06:07:08.691333+00:00",
   "live_trading_enabled": false,
   "cash_dkk": 10000.0,
   "portfolio_dkk": 0.0,
@@ -9,7 +9,7 @@
   "open_positions": [],
   "trades": [],
   "cycle_logs": [
-    "Fakta-låst søgning færdig (1272 testet, 604 godkendt på usete data frem til 2026-12-03): Vinder = Donchian 15d | Geninvest 4.0% | Long Only | ATR 3.25 | 3 pladser | Hele perioden: +4549.86 DKK (+45.50%), omkostninger: 840.25 DKK | Usete sidste 30%: +197.97 DKK.",
+    "Fakta-låst søgning færdig (1302 testet, 613 godkendt på usete data frem til 2026-12-03): Vinder = Donchian 15d | Geninvest 4.0% | Long Only | ATR 3.25 | 3 pladser | Hele perioden: +4549.86 DKK (+45.50%), omkostninger: 840.25 DKK | Usete sidste 30%: +197.97 DKK.",
     "[KØBT - PAPER] AMZN (STOCK): 1.0583 stk @ 262.47 USD | Trailing SL: 236.64",
     "[KØBT - PAPER] COST (STOCK): 0.6556 stk @ 1090.29 USD | Trailing SL: 1048.59"
   ]
