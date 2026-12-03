@@ -1,4 +1,4 @@
-﻿import config
+import config
 import database
 import market_data
 import strategy
@@ -73,6 +73,39 @@ def run_trading_cycle() -> list[str]:
     open_positions = database.get_open_positions()
     portfolio_value_dkk = sum(pos["quantity"] * (market_snapshots[pos["symbol"]]["eval"]["price"] * config.FX_RATES_TO_DKK[pos["currency"]] if pos["symbol"] in market_snapshots else pos["entry_price_dkk"]) for _, pos in open_positions.iterrows())
     total_equity_dkk = cash_dkk + portfolio_value_dkk
+    try:
+        import json as _json
+        _log_path = Path("paper_log.json")
+        _p_log = _json.loads(_log_path.read_text(encoding="utf-8-sig")) if _log_path.exists() else {}
+        if not isinstance(_p_log, dict):
+            _p_log = {}
+        _open_rows = open_positions.to_dict(orient="records") if hasattr(open_positions, "to_dict") else []
+        _closed_rows = []
+        for _fn in ["get_closed_trades", "get_trades", "get_trade_history"]:
+            if hasattr(database, _fn):
+                _res = getattr(database, _fn)()
+                if hasattr(_res, "to_dict"):
+                    _closed_rows = _res.to_dict(orient="records")
+                elif isinstance(_res, list):
+                    _closed_rows = _res
+                break
+        _existing_logs = _p_log.get("cycle_logs") or []
+        if not isinstance(_existing_logs, list):
+            _existing_logs = []
+        for _l in logs:
+            if _l not in _existing_logs:
+                _existing_logs.append(_l)
+        _p_log["cash_dkk"] = round(float(cash_dkk), 2)
+        _p_log["portfolio_dkk"] = round(float(portfolio_value_dkk), 2)
+        _p_log["total_capital_dkk"] = round(float(total_equity_dkk), 2)
+        _p_log["open_positions_count"] = len(_open_rows)
+        _p_log["open_positions"] = _open_rows
+        if _closed_rows:
+            _p_log["trades"] = _closed_rows
+        _p_log["cycle_logs"] = _existing_logs
+        _log_path.write_text(_json.dumps(_p_log, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+    except Exception as _exc:
+        logs.append(f"[LOG-SYNC ADVARSEL] {_exc}")
     peak_equity_dkk = max(account["peak_equity_dkk"], total_equity_dkk)
     database.update_account_state(cash_dkk, peak_equity_dkk)
 
