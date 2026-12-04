@@ -1,23 +1,91 @@
 {
-  "updated_at": "2026-12-04T03:35:43.793132+00:00",
-  "cycles": 35,
+  "updated_at": "2026-12-04T05:00:35.838371+00:00",
+  "cycles": 36,
   "error_counts": {
-    "OOS_FAIL": 586,
-    "HIGH_COST_DRAG": 673,
-    "DEEP_DRAWDOWN": 639,
+    "OOS_FAIL": 605,
+    "HIGH_COST_DRAG": 687,
+    "DEEP_DRAWDOWN": 664,
     "LOW_WIN_OR_CHOP": 8,
-    "BELOW_2YR_DOUBLE_TARGET": 810
+    "BELOW_2YR_DOUBLE_TARGET": 832
   },
   "style_failures": {
-    "SQUEEZE_20": 207,
-    "DONCHIAN_30": 145,
-    "DONCHIAN_15": 2055,
+    "SQUEEZE_20": 219,
+    "DONCHIAN_30": 148,
+    "DONCHIAN_15": 2110,
     "DONCHIAN_20": 21,
     "RSI2_SWING": 20,
-    "SMA_TREND": 131,
-    "DONCHIAN_55": 137
+    "SMA_TREND": 135,
+    "DONCHIAN_55": 143
   },
   "top_performers": [
+    {
+      "id": "SQUEEZE_20_S1_C5.0_A2.75_P3_R8.0",
+      "label": "Volatility Squeeze | Geninvest 5.0% | Long+Short | ATR 2.75 | 3 pladser",
+      "entry_style": "SQUEEZE_20",
+      "allow_short": true,
+      "compounding_pct": 5.0,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 2.75,
+      "max_positions": 3,
+      "rsi_thresh": 8.0,
+      "target_2yr_return_pct": 100.0,
+      "origin": "REFINE_2YR_TARGET",
+      "last_evaluated_at": "2026-12-04T05:00:35.838371+00:00",
+      "data_end_date": "2026-12-04",
+      "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
+      "oos_verified": true,
+      "doubles_in_2yr": false,
+      "robust_score": 3379.92,
+      "full_period": {
+        "final_equity": 14118.92,
+        "net_pnl": 4118.92,
+        "return_pct": 41.19,
+        "cagr_pct": 18.12,
+        "projected_2yr_return_pct": 39.52,
+        "projected_2yr_equity_dkk": 13952.0,
+        "trades": 44,
+        "win_rate": 40.9,
+        "max_dd_dkk": 1462.49,
+        "costs_dkk": 1127.44
+      },
+      "train_70pct": {
+        "final_equity": 11642.94,
+        "net_pnl": 1642.94,
+        "return_pct": 16.43,
+        "cagr_pct": 11.07,
+        "projected_2yr_return_pct": 23.37,
+        "projected_2yr_equity_dkk": 12337.0,
+        "trades": 31,
+        "win_rate": 35.5,
+        "max_dd_dkk": 1462.49,
+        "costs_dkk": 767.61
+      },
+      "test_30pct_oos": {
+        "final_equity": 11360.14,
+        "net_pnl": 1360.14,
+        "return_pct": 13.6,
+        "cagr_pct": 22.71,
+        "projected_2yr_return_pct": 50.59,
+        "projected_2yr_equity_dkk": 15059.0,
+        "trades": 15,
+        "win_rate": 40.0,
+        "max_dd_dkk": 1265.93,
+        "costs_dkk": 332.91
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-04T05:00:35.838371+00:00",
+          "data_end_date": "2026-12-04",
+          "robust_score": 3379.92,
+          "net_pnl": 4118.92,
+          "projected_2yr_return_pct": 39.52,
+          "cagr_pct": 18.12,
+          "oos_net_pnl": 1360.14,
+          "max_dd_dkk": 1462.49,
+          "costs_dkk": 1127.44
+        }
+      ]
+    },
     {
       "id": "DONCHIAN_15_S0_C4.0_A3.25_P3_R12.0",
       "label": "Donchian 15d | Geninvest 4.0% | Long Only | ATR 3.25 | 3 pladser",
@@ -657,78 +725,10 @@
           "costs_dkk": 906.65
         }
       ]
-    },
-    {
-      "id": "SQUEEZE_20_S1_C4.5_A2.75_P3_R8.0",
-      "label": "Volatility Squeeze | Geninvest 4.5% | Long+Short | ATR 2.75 | 3 pladser",
-      "entry_style": "SQUEEZE_20",
-      "allow_short": true,
-      "compounding_pct": 4.5,
-      "fixed_risk_dkk": 200.0,
-      "atr_mult": 2.75,
-      "max_positions": 3,
-      "rsi_thresh": 8.0,
-      "target_2yr_return_pct": 100.0,
-      "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-04T03:35:43.793132+00:00",
-      "data_end_date": "2026-12-04",
-      "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
-      "oos_verified": true,
-      "doubles_in_2yr": false,
-      "robust_score": 2567.78,
-      "full_period": {
-        "final_equity": 13581.0,
-        "net_pnl": 3581.0,
-        "return_pct": 35.81,
-        "cagr_pct": 15.92,
-        "projected_2yr_return_pct": 34.38,
-        "projected_2yr_equity_dkk": 13438.0,
-        "trades": 44,
-        "win_rate": 40.9,
-        "max_dd_dkk": 1529.9,
-        "costs_dkk": 1109.59
-      },
-      "train_70pct": {
-        "final_equity": 11530.03,
-        "net_pnl": 1530.03,
-        "return_pct": 15.3,
-        "cagr_pct": 10.33,
-        "projected_2yr_return_pct": 21.72,
-        "projected_2yr_equity_dkk": 12172.0,
-        "trades": 31,
-        "win_rate": 35.5,
-        "max_dd_dkk": 1529.9,
-        "costs_dkk": 763.97
-      },
-      "test_30pct_oos": {
-        "final_equity": 11013.09,
-        "net_pnl": 1013.09,
-        "return_pct": 10.13,
-        "cagr_pct": 16.75,
-        "projected_2yr_return_pct": 36.31,
-        "projected_2yr_equity_dkk": 13631.0,
-        "trades": 15,
-        "win_rate": 46.7,
-        "max_dd_dkk": 1156.87,
-        "costs_dkk": 335.08
-      },
-      "evaluation_history": [
-        {
-          "evaluated_at": "2026-12-04T03:35:43.793132+00:00",
-          "data_end_date": "2026-12-04",
-          "robust_score": 2567.78,
-          "net_pnl": 3581.0,
-          "projected_2yr_return_pct": 34.38,
-          "cagr_pct": 15.92,
-          "oos_net_pnl": 1013.09,
-          "max_dd_dkk": 1529.9,
-          "costs_dkk": 1109.59
-        }
-      ]
     }
   ],
   "adaptation_notes": [
-    "Hyppigste fejlkilde registreret: BELOW_2YR_DOUBLE_TARGET (810 forekomster).",
-    "Førende strategi (geninvesterer 4.0% gevinst/indsats): Donchian 15d | Geninvest 4.0% | Long Only | ATR 3.25 | 3 pladser | Est. 2-års afkast: +43.6% (mål: +100.0%, CAGR: +19.9%/år)."
+    "Hyppigste fejlkilde registreret: BELOW_2YR_DOUBLE_TARGET (832 forekomster).",
+    "Førende strategi (geninvesterer 5.0% gevinst/indsats): Volatility Squeeze | Geninvest 5.0% | Long+Short | ATR 2.75 | 3 pladser | Est. 2-års afkast: +39.5% (mål: +100.0%, CAGR: +18.1%/år)."
   ]
 }
