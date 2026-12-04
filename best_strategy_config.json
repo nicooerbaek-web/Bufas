@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T05:00:35.838371+00:00",
+  "updated_at": "2026-12-04T06:58:21.124339+00:00",
   "fact_locks": {
     "max_initial_capital_dkk": 10000.0,
     "leverage": 1.0,
@@ -22,23 +22,23 @@
     "rsi_thresh": 8.0,
     "target_2yr_return_pct": 100.0,
     "origin": "REFINE_2YR_TARGET",
-    "last_evaluated_at": "2026-12-04T05:00:35.838371+00:00",
+    "last_evaluated_at": "2026-12-04T06:58:21.124339+00:00",
     "data_end_date": "2026-12-04",
     "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
     "oos_verified": true,
     "doubles_in_2yr": false,
-    "robust_score": 3379.92,
+    "robust_score": 3444.64,
     "full_period": {
-      "final_equity": 14118.92,
-      "net_pnl": 4118.92,
-      "return_pct": 41.19,
-      "cagr_pct": 18.12,
-      "projected_2yr_return_pct": 39.52,
-      "projected_2yr_equity_dkk": 13952.0,
+      "final_equity": 14160.8,
+      "net_pnl": 4160.8,
+      "return_pct": 41.61,
+      "cagr_pct": 18.29,
+      "projected_2yr_return_pct": 39.92,
+      "projected_2yr_equity_dkk": 13992.0,
       "trades": 44,
       "win_rate": 40.9,
       "max_dd_dkk": 1462.49,
-      "costs_dkk": 1127.44
+      "costs_dkk": 1127.23
     },
     "train_70pct": {
       "final_equity": 11642.94,
@@ -53,16 +53,16 @@
       "costs_dkk": 767.61
     },
     "test_30pct_oos": {
-      "final_equity": 11360.14,
-      "net_pnl": 1360.14,
-      "return_pct": 13.6,
-      "cagr_pct": 22.71,
-      "projected_2yr_return_pct": 50.59,
-      "projected_2yr_equity_dkk": 15059.0,
+      "final_equity": 11393.82,
+      "net_pnl": 1393.82,
+      "return_pct": 13.94,
+      "cagr_pct": 23.3,
+      "projected_2yr_return_pct": 52.03,
+      "projected_2yr_equity_dkk": 15203.0,
       "trades": 15,
       "win_rate": 40.0,
       "max_dd_dkk": 1265.93,
-      "costs_dkk": 332.91
+      "costs_dkk": 332.74
     },
     "evaluation_history": [
       {
@@ -75,6 +75,17 @@
         "oos_net_pnl": 1360.14,
         "max_dd_dkk": 1462.49,
         "costs_dkk": 1127.44
+      },
+      {
+        "evaluated_at": "2026-12-04T06:58:21.124339+00:00",
+        "data_end_date": "2026-12-04",
+        "robust_score": 3444.64,
+        "net_pnl": 4160.8,
+        "projected_2yr_return_pct": 39.92,
+        "cagr_pct": 18.29,
+        "oos_net_pnl": 1393.82,
+        "max_dd_dkk": 1462.49,
+        "costs_dkk": 1127.23
       }
     ]
   }
