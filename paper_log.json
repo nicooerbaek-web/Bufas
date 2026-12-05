@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T14:46:47.424915+00:00",
+  "updated_at": "2026-12-05T15:38:47.320556+00:00",
   "live_trading_enabled": false,
   "cash_dkk": 10000.0,
   "portfolio_dkk": 0.0,
@@ -9,7 +9,7 @@
   "open_positions": [],
   "trades": [],
   "cycle_logs": [
-    "Fakta-låst søgning færdig (2551 testet, 1186 godkendt på usete data frem til 2026-12-05): Vinder = Volatility Squeeze | Geninvest 5.0% | Long+Short | ATR 2.75 | 3 pladser | Hele perioden: +5302.25 DKK (+53.02%), omkostninger: 1140.12 DKK | Usete sidste 30%: +1746.39 DKK.",
+    "Fakta-låst søgning færdig (2574 testet, 1203 godkendt på usete data frem til 2026-12-05): Vinder = Volatility Squeeze | Geninvest 5.0% | Long+Short | ATR 2.75 | 3 pladser | Hele perioden: +5349.10 DKK (+53.49%), omkostninger: 1139.88 DKK | Usete sidste 30%: +1782.35 DKK.",
     "[LOG-SYNC ADVARSEL] name 'Path' is not defined",
     "[KØBT - PAPER] COST (STOCK): 0.6166 stk @ 1105.04 USD | Trailing SL: 1060.70"
   ]
