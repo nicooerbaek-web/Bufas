@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T02:28:20.479749+00:00",
+  "updated_at": "2026-12-05T03:51:22.555850+00:00",
   "fact_locks": {
     "max_initial_capital_dkk": 10000.0,
     "leverage": 1.0,
@@ -22,15 +22,15 @@
     "rsi_thresh": 8.0,
     "target_2yr_return_pct": 100.0,
     "origin": "REFINE_2YR_TARGET",
-    "last_evaluated_at": "2026-12-05T02:28:20.479749+00:00",
+    "last_evaluated_at": "2026-12-05T03:51:22.555850+00:00",
     "data_end_date": "2026-12-05",
     "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
     "oos_verified": true,
     "doubles_in_2yr": false,
-    "robust_score": 4547.74,
+    "robust_score": 4547.87,
     "full_period": {
-      "final_equity": 15054.79,
-      "net_pnl": 5054.79,
+      "final_equity": 15054.88,
+      "net_pnl": 5054.88,
       "return_pct": 50.55,
       "cagr_pct": 21.84,
       "projected_2yr_return_pct": 48.44,
@@ -41,8 +41,8 @@
       "costs_dkk": 1141.38
     },
     "train_70pct": {
-      "final_equity": 11801.68,
-      "net_pnl": 1801.68,
+      "final_equity": 11801.67,
+      "net_pnl": 1801.67,
       "return_pct": 18.02,
       "cagr_pct": 12.12,
       "projected_2yr_return_pct": 25.7,
@@ -53,12 +53,12 @@
       "costs_dkk": 782.17
     },
     "test_30pct_oos": {
-      "final_equity": 11556.44,
-      "net_pnl": 1556.44,
-      "return_pct": 15.56,
+      "final_equity": 11556.52,
+      "net_pnl": 1556.52,
+      "return_pct": 15.57,
       "cagr_pct": 26.14,
-      "projected_2yr_return_pct": 59.1,
-      "projected_2yr_equity_dkk": 15910.0,
+      "projected_2yr_return_pct": 59.11,
+      "projected_2yr_equity_dkk": 15911.0,
       "trades": 16,
       "win_rate": 50.0,
       "max_dd_dkk": 1039.49,
@@ -139,6 +139,17 @@
         "projected_2yr_return_pct": 48.44,
         "cagr_pct": 21.84,
         "oos_net_pnl": 1556.44,
+        "max_dd_dkk": 1462.49,
+        "costs_dkk": 1141.38
+      },
+      {
+        "evaluated_at": "2026-12-05T03:51:22.555850+00:00",
+        "data_end_date": "2026-12-05",
+        "robust_score": 4547.87,
+        "net_pnl": 5054.88,
+        "projected_2yr_return_pct": 48.44,
+        "cagr_pct": 21.84,
+        "oos_net_pnl": 1556.52,
         "max_dd_dkk": 1462.49,
         "costs_dkk": 1141.38
       }
