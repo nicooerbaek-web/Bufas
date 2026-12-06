@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-06T18:36:44.959036+00:00",
+  "updated_at": "2026-12-06T19:44:08.409883+00:00",
   "data_end_date": "2026-12-06",
   "target_2yr_return_pct": 100.0,
-  "total_evaluated_so_far": 3019,
-  "oos_verified_count": 1377,
+  "total_evaluated_so_far": 3034,
+  "oos_verified_count": 1380,
   "doubles_in_2yr_count": 0,
   "top_20": [
     {
@@ -1307,147 +1307,180 @@
       ]
     },
     {
-      "id": "SQUEEZE_20_S1_C5.0_A2.75_P2_R4.0",
-      "label": "Volatility Squeeze | Geninvest 5.0% | Long+Short | ATR 2.75 | 2 pladser",
+      "id": "SQUEEZE_20_S1_C5.0_A2.75_P3_R4.0",
+      "label": "Volatility Squeeze | Geninvest 5.0% | Long+Short | ATR 2.75 | 3 pladser",
       "entry_style": "SQUEEZE_20",
       "allow_short": true,
       "compounding_pct": 5.0,
       "fixed_risk_dkk": 200.0,
       "atr_mult": 2.75,
-      "max_positions": 2,
+      "max_positions": 3,
       "rsi_thresh": 4.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-05T21:38:14.984472+00:00",
-      "data_end_date": "2026-12-05",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 3836.73,
+      "robust_score": 3821.98,
       "full_period": {
-        "final_equity": 14644.05,
-        "net_pnl": 4644.05,
-        "return_pct": 46.44,
-        "cagr_pct": 20.22,
-        "projected_2yr_return_pct": 44.53,
-        "projected_2yr_equity_dkk": 14453.0,
-        "trades": 30,
-        "win_rate": 50.0,
-        "max_dd_dkk": 1446.73,
-        "costs_dkk": 972.62
+        "final_equity": 14579.4,
+        "net_pnl": 4579.4,
+        "return_pct": 45.79,
+        "cagr_pct": 19.96,
+        "projected_2yr_return_pct": 43.91,
+        "projected_2yr_equity_dkk": 14391.0,
+        "trades": 45,
+        "win_rate": 40.0,
+        "max_dd_dkk": 1462.49,
+        "costs_dkk": 1143.79
       },
       "train_70pct": {
-        "final_equity": 12059.45,
-        "net_pnl": 2059.45,
-        "return_pct": 20.59,
-        "cagr_pct": 13.8,
-        "projected_2yr_return_pct": 29.51,
-        "projected_2yr_equity_dkk": 12951.0,
-        "trades": 22,
-        "win_rate": 45.5,
-        "max_dd_dkk": 1446.73,
-        "costs_dkk": 678.57
+        "final_equity": 11881.74,
+        "net_pnl": 1881.74,
+        "return_pct": 18.82,
+        "cagr_pct": 12.64,
+        "projected_2yr_return_pct": 26.88,
+        "projected_2yr_equity_dkk": 12688.0,
+        "trades": 32,
+        "win_rate": 37.5,
+        "max_dd_dkk": 1462.49,
+        "costs_dkk": 782.45
       },
       "test_30pct_oos": {
-        "final_equity": 11062.17,
-        "net_pnl": 1062.17,
-        "return_pct": 10.62,
-        "cagr_pct": 17.59,
-        "projected_2yr_return_pct": 38.27,
-        "projected_2yr_equity_dkk": 13827.0,
-        "trades": 12,
-        "win_rate": 58.3,
-        "max_dd_dkk": 900.82,
-        "costs_dkk": 367.64
+        "final_equity": 11191.6,
+        "net_pnl": 1191.6,
+        "return_pct": 11.92,
+        "cagr_pct": 19.81,
+        "projected_2yr_return_pct": 43.53,
+        "projected_2yr_equity_dkk": 14353.0,
+        "trades": 16,
+        "win_rate": 43.8,
+        "max_dd_dkk": 1039.49,
+        "costs_dkk": 395.29
       },
       "evaluation_history": [
         {
-          "evaluated_at": "2026-12-04T16:51:19.295863+00:00",
+          "evaluated_at": "2026-12-04T14:56:36.019496+00:00",
           "data_end_date": "2026-12-04",
-          "robust_score": 3381.84,
-          "net_pnl": 4196.84,
-          "projected_2yr_return_pct": 40.26,
-          "cagr_pct": 18.43,
-          "oos_net_pnl": 1174.91,
-          "max_dd_dkk": 1446.73,
-          "costs_dkk": 977.83
-        },
-        {
-          "evaluated_at": "2026-12-04T17:52:36.696864+00:00",
-          "data_end_date": "2026-12-04",
-          "robust_score": 3508.26,
-          "net_pnl": 4286.7,
-          "projected_2yr_return_pct": 41.12,
-          "cagr_pct": 18.79,
-          "oos_net_pnl": 1222.23,
-          "max_dd_dkk": 1446.73,
-          "costs_dkk": 977.41
+          "robust_score": 3535.16,
+          "net_pnl": 4219.39,
+          "projected_2yr_return_pct": 40.48,
+          "cagr_pct": 18.52,
+          "oos_net_pnl": 1440.89,
+          "max_dd_dkk": 1462.49,
+          "costs_dkk": 1145.62
         },
         {
           "evaluated_at": "2026-12-04T20:00:07.387040+00:00",
           "data_end_date": "2026-12-04",
-          "robust_score": 3574.05,
-          "net_pnl": 4333.24,
-          "projected_2yr_return_pct": 41.56,
-          "cagr_pct": 18.98,
-          "oos_net_pnl": 1247.53,
-          "max_dd_dkk": 1446.73,
-          "costs_dkk": 975.14
+          "robust_score": 3882.54,
+          "net_pnl": 4444.24,
+          "projected_2yr_return_pct": 42.62,
+          "cagr_pct": 19.42,
+          "oos_net_pnl": 1621.75,
+          "max_dd_dkk": 1462.49,
+          "costs_dkk": 1144.47
         },
         {
-          "evaluated_at": "2026-12-04T20:50:43.347057+00:00",
-          "data_end_date": "2026-12-04",
-          "robust_score": 3592.87,
-          "net_pnl": 4347.52,
-          "projected_2yr_return_pct": 41.7,
-          "cagr_pct": 19.04,
-          "oos_net_pnl": 1252.41,
-          "max_dd_dkk": 1446.73,
-          "costs_dkk": 981.88
-        },
-        {
-          "evaluated_at": "2026-12-04T21:44:26.342922+00:00",
-          "data_end_date": "2026-12-04",
-          "robust_score": 3581.39,
-          "net_pnl": 4339.24,
-          "projected_2yr_return_pct": 41.62,
-          "cagr_pct": 19.0,
-          "oos_net_pnl": 1248.42,
-          "max_dd_dkk": 1446.73,
-          "costs_dkk": 980.94
-        },
-        {
-          "evaluated_at": "2026-12-04T22:46:21.625988+00:00",
-          "data_end_date": "2026-12-04",
-          "robust_score": 3713.47,
-          "net_pnl": 4432.78,
-          "projected_2yr_return_pct": 42.51,
-          "cagr_pct": 19.38,
-          "oos_net_pnl": 1298.79,
-          "max_dd_dkk": 1446.73,
-          "costs_dkk": 977.62
-        },
-        {
-          "evaluated_at": "2026-12-04T23:47:40.618797+00:00",
-          "data_end_date": "2026-12-04",
-          "robust_score": 3796.32,
-          "net_pnl": 4491.18,
-          "projected_2yr_return_pct": 43.07,
-          "cagr_pct": 19.61,
-          "oos_net_pnl": 1330.9,
-          "max_dd_dkk": 1446.73,
-          "costs_dkk": 973.84
-        },
-        {
-          "evaluated_at": "2026-12-05T21:38:14.984472+00:00",
+          "evaluated_at": "2026-12-05T00:58:00.890814+00:00",
           "data_end_date": "2026-12-05",
-          "robust_score": 3836.73,
-          "net_pnl": 4644.05,
-          "projected_2yr_return_pct": 44.53,
-          "cagr_pct": 20.22,
-          "oos_net_pnl": 1062.17,
-          "max_dd_dkk": 1446.73,
-          "costs_dkk": 972.62
+          "robust_score": 4535.14,
+          "net_pnl": 5046.55,
+          "projected_2yr_return_pct": 48.36,
+          "cagr_pct": 21.8,
+          "oos_net_pnl": 1550.12,
+          "max_dd_dkk": 1462.49,
+          "costs_dkk": 1141.42
+        },
+        {
+          "evaluated_at": "2026-12-05T11:44:28.494927+00:00",
+          "data_end_date": "2026-12-05",
+          "robust_score": 4401.99,
+          "net_pnl": 4959.33,
+          "projected_2yr_return_pct": 47.53,
+          "cagr_pct": 21.46,
+          "oos_net_pnl": 1483.17,
+          "max_dd_dkk": 1462.49,
+          "costs_dkk": 1141.86
+        },
+        {
+          "evaluated_at": "2026-12-05T12:48:40.523434+00:00",
+          "data_end_date": "2026-12-05",
+          "robust_score": 4921.02,
+          "net_pnl": 5299.29,
+          "projected_2yr_return_pct": 50.77,
+          "cagr_pct": 22.79,
+          "oos_net_pnl": 1744.11,
+          "max_dd_dkk": 1462.49,
+          "costs_dkk": 1140.14
+        },
+        {
+          "evaluated_at": "2026-12-05T13:58:33.611316+00:00",
+          "data_end_date": "2026-12-05",
+          "robust_score": 4925.42,
+          "net_pnl": 5302.25,
+          "projected_2yr_return_pct": 50.79,
+          "cagr_pct": 22.8,
+          "oos_net_pnl": 1746.39,
+          "max_dd_dkk": 1462.49,
+          "costs_dkk": 1140.12
+        },
+        {
+          "evaluated_at": "2026-12-05T16:40:40.325716+00:00",
+          "data_end_date": "2026-12-05",
+          "robust_score": 5029.71,
+          "net_pnl": 5370.57,
+          "projected_2yr_return_pct": 51.44,
+          "cagr_pct": 23.06,
+          "oos_net_pnl": 1798.83,
+          "max_dd_dkk": 1462.49,
+          "costs_dkk": 1139.77
+        },
+        {
+          "evaluated_at": "2026-12-06T09:44:25.271744+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 4234.69,
+          "net_pnl": 4849.69,
+          "projected_2yr_return_pct": 46.49,
+          "cagr_pct": 21.03,
+          "oos_net_pnl": 1399.05,
+          "max_dd_dkk": 1462.49,
+          "costs_dkk": 1142.42
+        },
+        {
+          "evaluated_at": "2026-12-06T10:45:22.889460+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 4128.86,
+          "net_pnl": 4780.36,
+          "projected_2yr_return_pct": 45.83,
+          "cagr_pct": 20.76,
+          "oos_net_pnl": 1345.84,
+          "max_dd_dkk": 1462.49,
+          "costs_dkk": 1142.77
+        },
+        {
+          "evaluated_at": "2026-12-06T17:36:44.539886+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 3698.62,
+          "net_pnl": 4498.6,
+          "projected_2yr_return_pct": 43.14,
+          "cagr_pct": 19.64,
+          "oos_net_pnl": 1129.58,
+          "max_dd_dkk": 1462.49,
+          "costs_dkk": 1144.2
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 3821.98,
+          "net_pnl": 4579.4,
+          "projected_2yr_return_pct": 43.91,
+          "cagr_pct": 19.96,
+          "oos_net_pnl": 1191.6,
+          "max_dd_dkk": 1462.49,
+          "costs_dkk": 1143.79
         }
       ]
     },
@@ -21693,23 +21726,23 @@
       "rsi_thresh": 10.0,
       "target_2yr_return_pct": 100.0,
       "origin": "ADAPT_COST_DRAG",
-      "last_evaluated_at": "2026-12-06T11:41:24.558884+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -4019.2,
+      "robust_score": -4085.4,
       "full_period": {
-        "final_equity": 9020.59,
-        "net_pnl": -979.41,
-        "return_pct": -9.79,
-        "cagr_pct": -4.85,
-        "projected_2yr_return_pct": -9.47,
-        "projected_2yr_equity_dkk": 9053.0,
+        "final_equity": 8980.22,
+        "net_pnl": -1019.78,
+        "return_pct": -10.2,
+        "cagr_pct": -5.06,
+        "projected_2yr_return_pct": -9.86,
+        "projected_2yr_equity_dkk": 9014.0,
         "trades": 62,
         "win_rate": 35.5,
         "max_dd_dkk": 2469.62,
-        "costs_dkk": 1571.4
+        "costs_dkk": 1571.6
       },
       "train_70pct": {
         "final_equity": 10040.4,
@@ -21724,16 +21757,16 @@
         "costs_dkk": 1114.46
       },
       "test_30pct_oos": {
-        "final_equity": 8933.26,
-        "net_pnl": -1066.74,
-        "return_pct": -10.67,
-        "cagr_pct": -16.56,
-        "projected_2yr_return_pct": -30.38,
-        "projected_2yr_equity_dkk": 6962.0,
+        "final_equity": 8893.29,
+        "net_pnl": -1106.71,
+        "return_pct": -11.07,
+        "cagr_pct": -17.16,
+        "projected_2yr_return_pct": -31.38,
+        "projected_2yr_equity_dkk": 6862.0,
         "trades": 19,
         "win_rate": 31.6,
         "max_dd_dkk": 1593.25,
-        "costs_dkk": 470.49
+        "costs_dkk": 470.69
       },
       "evaluation_history": [
         {
@@ -21867,6 +21900,17 @@
           "oos_net_pnl": -1066.74,
           "max_dd_dkk": 2469.62,
           "costs_dkk": 1571.4
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -4085.4,
+          "net_pnl": -1019.78,
+          "projected_2yr_return_pct": -9.86,
+          "cagr_pct": -5.06,
+          "oos_net_pnl": -1106.71,
+          "max_dd_dkk": 2469.62,
+          "costs_dkk": 1571.6
         }
       ]
     },
@@ -21882,23 +21926,23 @@
       "rsi_thresh": 10.0,
       "target_2yr_return_pct": 100.0,
       "origin": "ADAPT_COST_DRAG",
-      "last_evaluated_at": "2026-12-06T17:36:44.539886+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 629.12,
+      "robust_score": 673.65,
       "full_period": {
-        "final_equity": 12059.36,
-        "net_pnl": 2059.36,
-        "return_pct": 20.59,
-        "cagr_pct": 9.46,
-        "projected_2yr_return_pct": 19.82,
-        "projected_2yr_equity_dkk": 11982.0,
+        "final_equity": 12087.61,
+        "net_pnl": 2087.61,
+        "return_pct": 20.88,
+        "cagr_pct": 9.58,
+        "projected_2yr_return_pct": 20.09,
+        "projected_2yr_equity_dkk": 12009.0,
         "trades": 30,
         "win_rate": 46.7,
         "max_dd_dkk": 1284.97,
-        "costs_dkk": 683.86
+        "costs_dkk": 683.72
       },
       "train_70pct": {
         "final_equity": 11161.42,
@@ -21913,16 +21957,16 @@
         "costs_dkk": 468.96
       },
       "test_30pct_oos": {
-        "final_equity": 10444.39,
-        "net_pnl": 444.39,
-        "return_pct": 4.44,
-        "cagr_pct": 7.23,
-        "projected_2yr_return_pct": 14.98,
-        "projected_2yr_equity_dkk": 11498.0,
+        "final_equity": 10468.85,
+        "net_pnl": 468.85,
+        "return_pct": 4.69,
+        "cagr_pct": 7.63,
+        "projected_2yr_return_pct": 15.85,
+        "projected_2yr_equity_dkk": 11585.0,
         "trades": 11,
         "win_rate": 45.5,
         "max_dd_dkk": 528.53,
-        "costs_dkk": 219.1
+        "costs_dkk": 218.97
       },
       "evaluation_history": [
         {
@@ -22023,6 +22067,17 @@
           "oos_net_pnl": 444.39,
           "max_dd_dkk": 1284.97,
           "costs_dkk": 683.86
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 673.65,
+          "net_pnl": 2087.61,
+          "projected_2yr_return_pct": 20.09,
+          "cagr_pct": 9.58,
+          "oos_net_pnl": 468.85,
+          "max_dd_dkk": 1284.97,
+          "costs_dkk": 683.72
         }
       ]
     },
@@ -34292,27 +34347,27 @@
       "rsi_thresh": 5.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T14:40:32.590502+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 2257.77,
+      "robust_score": 2249.37,
       "full_period": {
-        "final_equity": 13513.62,
-        "net_pnl": 3513.62,
-        "return_pct": 35.14,
-        "cagr_pct": 15.65,
-        "projected_2yr_return_pct": 33.74,
-        "projected_2yr_equity_dkk": 13374.0,
+        "final_equity": 13508.14,
+        "net_pnl": 3508.14,
+        "return_pct": 35.08,
+        "cagr_pct": 15.62,
+        "projected_2yr_return_pct": 33.69,
+        "projected_2yr_equity_dkk": 13369.0,
         "trades": 44,
         "win_rate": 43.2,
         "max_dd_dkk": 1845.8,
-        "costs_dkk": 1113.66
+        "costs_dkk": 1113.68
       },
       "train_70pct": {
-        "final_equity": 11936.21,
-        "net_pnl": 1936.21,
+        "final_equity": 11936.22,
+        "net_pnl": 1936.22,
         "return_pct": 19.36,
         "cagr_pct": 13.0,
         "projected_2yr_return_pct": 27.68,
@@ -34323,16 +34378,16 @@
         "costs_dkk": 749.68
       },
       "test_30pct_oos": {
-        "final_equity": 10768.16,
-        "net_pnl": 768.16,
-        "return_pct": 7.68,
-        "cagr_pct": 12.61,
-        "projected_2yr_return_pct": 26.82,
-        "projected_2yr_equity_dkk": 12682.0,
+        "final_equity": 10763.82,
+        "net_pnl": 763.82,
+        "return_pct": 7.64,
+        "cagr_pct": 12.54,
+        "projected_2yr_return_pct": 26.65,
+        "projected_2yr_equity_dkk": 12665.0,
         "trades": 14,
         "win_rate": 42.9,
         "max_dd_dkk": 1209.0,
-        "costs_dkk": 355.78
+        "costs_dkk": 355.8
       },
       "evaluation_history": [
         {
@@ -34411,6 +34466,17 @@
           "oos_net_pnl": 768.16,
           "max_dd_dkk": 1845.8,
           "costs_dkk": 1113.66
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 2249.37,
+          "net_pnl": 3508.14,
+          "projected_2yr_return_pct": 33.69,
+          "cagr_pct": 15.62,
+          "oos_net_pnl": 763.82,
+          "max_dd_dkk": 1845.8,
+          "costs_dkk": 1113.68
         }
       ]
     },
@@ -37702,23 +37768,23 @@
       "rsi_thresh": 10.0,
       "target_2yr_return_pct": 100.0,
       "origin": "ADAPT_COST_DRAG",
-      "last_evaluated_at": "2026-12-06T15:37:23.851182+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "OOS_FAIL",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -3314.69,
+      "robust_score": -3285.28,
       "full_period": {
-        "final_equity": 9256.11,
-        "net_pnl": -743.89,
-        "return_pct": -7.44,
-        "cagr_pct": -3.66,
-        "projected_2yr_return_pct": -7.19,
-        "projected_2yr_equity_dkk": 9281.0,
+        "final_equity": 9274.11,
+        "net_pnl": -725.89,
+        "return_pct": -7.26,
+        "cagr_pct": -3.57,
+        "projected_2yr_return_pct": -7.02,
+        "projected_2yr_equity_dkk": 9298.0,
         "trades": 16,
         "win_rate": 43.8,
         "max_dd_dkk": 1474.37,
-        "costs_dkk": 334.93
+        "costs_dkk": 334.84
       },
       "train_70pct": {
         "final_equity": 9383.13,
@@ -37733,16 +37799,16 @@
         "costs_dkk": 249.86
       },
       "test_30pct_oos": {
-        "final_equity": 9106.16,
-        "net_pnl": -893.84,
-        "return_pct": -8.94,
-        "cagr_pct": -13.95,
-        "projected_2yr_return_pct": -25.96,
-        "projected_2yr_equity_dkk": 7404.0,
+        "final_equity": 9123.88,
+        "net_pnl": -876.12,
+        "return_pct": -8.76,
+        "cagr_pct": -13.69,
+        "projected_2yr_return_pct": -25.5,
+        "projected_2yr_equity_dkk": 7450.0,
         "trades": 8,
         "win_rate": 25.0,
         "max_dd_dkk": 1085.04,
-        "costs_dkk": 139.32
+        "costs_dkk": 139.23
       },
       "evaluation_history": [
         {
@@ -37854,6 +37920,17 @@
           "oos_net_pnl": -893.84,
           "max_dd_dkk": 1474.37,
           "costs_dkk": 334.93
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -3285.28,
+          "net_pnl": -725.89,
+          "projected_2yr_return_pct": -7.02,
+          "cagr_pct": -3.57,
+          "oos_net_pnl": -876.12,
+          "max_dd_dkk": 1474.37,
+          "costs_dkk": 334.84
         }
       ]
     },
@@ -37869,23 +37946,23 @@
       "rsi_thresh": 10.0,
       "target_2yr_return_pct": 100.0,
       "origin": "ADAPT_COST_DRAG",
-      "last_evaluated_at": "2026-12-06T16:38:00.275358+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -3974.99,
+      "robust_score": -3878.05,
       "full_period": {
-        "final_equity": 9160.59,
-        "net_pnl": -839.41,
-        "return_pct": -8.39,
-        "cagr_pct": -4.14,
-        "projected_2yr_return_pct": -8.12,
-        "projected_2yr_equity_dkk": 9188.0,
+        "final_equity": 9220.34,
+        "net_pnl": -779.66,
+        "return_pct": -7.8,
+        "cagr_pct": -3.84,
+        "projected_2yr_return_pct": -7.54,
+        "projected_2yr_equity_dkk": 9246.0,
         "trades": 39,
         "win_rate": 38.5,
         "max_dd_dkk": 2517.08,
-        "costs_dkk": 1010.33
+        "costs_dkk": 1010.03
       },
       "train_70pct": {
         "final_equity": 9242.03,
@@ -37900,16 +37977,16 @@
         "costs_dkk": 785.73
       },
       "test_30pct_oos": {
-        "final_equity": 8734.4,
-        "net_pnl": -1265.6,
-        "return_pct": -12.66,
-        "cagr_pct": -19.52,
-        "projected_2yr_return_pct": -35.23,
-        "projected_2yr_equity_dkk": 6477.0,
+        "final_equity": 8791.37,
+        "net_pnl": -1208.63,
+        "return_pct": -12.09,
+        "cagr_pct": -18.68,
+        "projected_2yr_return_pct": -33.87,
+        "projected_2yr_equity_dkk": 6613.0,
         "trades": 14,
         "win_rate": 35.7,
         "max_dd_dkk": 1970.01,
-        "costs_dkk": 292.33
+        "costs_dkk": 292.04
       },
       "evaluation_history": [
         {
@@ -37999,6 +38076,17 @@
           "oos_net_pnl": -1265.6,
           "max_dd_dkk": 2517.08,
           "costs_dkk": 1010.33
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -3878.05,
+          "net_pnl": -779.66,
+          "projected_2yr_return_pct": -7.54,
+          "cagr_pct": -3.84,
+          "oos_net_pnl": -1208.63,
+          "max_dd_dkk": 2517.08,
+          "costs_dkk": 1010.03
         }
       ]
     },
@@ -42178,27 +42266,27 @@
       "rsi_thresh": 3.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T17:36:44.539886+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 2131.45,
+      "robust_score": 2249.37,
       "full_period": {
-        "final_equity": 13431.66,
-        "net_pnl": 3431.66,
-        "return_pct": 34.32,
-        "cagr_pct": 15.31,
-        "projected_2yr_return_pct": 32.96,
-        "projected_2yr_equity_dkk": 13296.0,
+        "final_equity": 13508.14,
+        "net_pnl": 3508.14,
+        "return_pct": 35.08,
+        "cagr_pct": 15.62,
+        "projected_2yr_return_pct": 33.69,
+        "projected_2yr_equity_dkk": 13369.0,
         "trades": 44,
         "win_rate": 43.2,
         "max_dd_dkk": 1845.8,
-        "costs_dkk": 1114.07
+        "costs_dkk": 1113.68
       },
       "train_70pct": {
-        "final_equity": 11936.18,
-        "net_pnl": 1936.18,
+        "final_equity": 11936.22,
+        "net_pnl": 1936.22,
         "return_pct": 19.36,
         "cagr_pct": 13.0,
         "projected_2yr_return_pct": 27.68,
@@ -42209,16 +42297,16 @@
         "costs_dkk": 749.68
       },
       "test_30pct_oos": {
-        "final_equity": 10702.84,
-        "net_pnl": 702.84,
-        "return_pct": 7.03,
-        "cagr_pct": 11.52,
-        "projected_2yr_return_pct": 24.36,
-        "projected_2yr_equity_dkk": 12436.0,
+        "final_equity": 10763.82,
+        "net_pnl": 763.82,
+        "return_pct": 7.64,
+        "cagr_pct": 12.54,
+        "projected_2yr_return_pct": 26.65,
+        "projected_2yr_equity_dkk": 12665.0,
         "trades": 14,
         "win_rate": 42.9,
         "max_dd_dkk": 1209.0,
-        "costs_dkk": 356.11
+        "costs_dkk": 355.8
       },
       "evaluation_history": [
         {
@@ -42341,6 +42429,17 @@
           "oos_net_pnl": 702.84,
           "max_dd_dkk": 1845.8,
           "costs_dkk": 1114.07
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 2249.37,
+          "net_pnl": 3508.14,
+          "projected_2yr_return_pct": 33.69,
+          "cagr_pct": 15.62,
+          "oos_net_pnl": 763.82,
+          "max_dd_dkk": 1845.8,
+          "costs_dkk": 1113.68
         }
       ]
     },
@@ -49565,47 +49664,47 @@
       "rsi_thresh": 7.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T15:37:23.851182+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 1504.0,
+      "robust_score": 1601.66,
       "full_period": {
-        "final_equity": 12991.36,
-        "net_pnl": 2991.36,
-        "return_pct": 29.91,
-        "cagr_pct": 13.47,
-        "projected_2yr_return_pct": 28.75,
-        "projected_2yr_equity_dkk": 12875.0,
+        "final_equity": 13054.58,
+        "net_pnl": 3054.58,
+        "return_pct": 30.55,
+        "cagr_pct": 13.73,
+        "projected_2yr_return_pct": 29.35,
+        "projected_2yr_equity_dkk": 12935.0,
         "trades": 52,
         "win_rate": 38.5,
         "max_dd_dkk": 1845.8,
-        "costs_dkk": 1157.81
+        "costs_dkk": 1157.49
       },
       "train_70pct": {
-        "final_equity": 11797.81,
-        "net_pnl": 1797.81,
+        "final_equity": 11797.82,
+        "net_pnl": 1797.82,
         "return_pct": 17.98,
         "cagr_pct": 12.09,
-        "projected_2yr_return_pct": 25.64,
-        "projected_2yr_equity_dkk": 12564.0,
+        "projected_2yr_return_pct": 25.65,
+        "projected_2yr_equity_dkk": 12565.0,
         "trades": 34,
         "win_rate": 38.2,
         "max_dd_dkk": 1845.8,
         "costs_dkk": 788.04
       },
       "test_30pct_oos": {
-        "final_equity": 10454.84,
-        "net_pnl": 454.84,
-        "return_pct": 4.55,
-        "cagr_pct": 7.4,
-        "projected_2yr_return_pct": 15.35,
-        "projected_2yr_equity_dkk": 11535.0,
+        "final_equity": 10505.72,
+        "net_pnl": 505.72,
+        "return_pct": 5.06,
+        "cagr_pct": 8.24,
+        "projected_2yr_return_pct": 17.16,
+        "projected_2yr_equity_dkk": 11716.0,
         "trades": 18,
         "win_rate": 38.9,
         "max_dd_dkk": 1410.39,
-        "costs_dkk": 365.14
+        "costs_dkk": 364.88
       },
       "evaluation_history": [
         {
@@ -49640,6 +49739,17 @@
           "oos_net_pnl": 454.84,
           "max_dd_dkk": 1845.8,
           "costs_dkk": 1157.81
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 1601.66,
+          "net_pnl": 3054.58,
+          "projected_2yr_return_pct": 29.35,
+          "cagr_pct": 13.73,
+          "oos_net_pnl": 505.72,
+          "max_dd_dkk": 1845.8,
+          "costs_dkk": 1157.49
         }
       ]
     },
@@ -49655,23 +49765,23 @@
       "rsi_thresh": 10.0,
       "target_2yr_return_pct": 100.0,
       "origin": "ADAPT_COST_DRAG",
-      "last_evaluated_at": "2026-12-06T17:36:44.539886+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "DEEP_DRAWDOWN",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -3406.16,
+      "robust_score": -3372.45,
       "full_period": {
-        "final_equity": 9298.96,
-        "net_pnl": -701.04,
-        "return_pct": -7.01,
-        "cagr_pct": -3.45,
-        "projected_2yr_return_pct": -6.78,
-        "projected_2yr_equity_dkk": 9322.0,
+        "final_equity": 9319.18,
+        "net_pnl": -680.82,
+        "return_pct": -6.81,
+        "cagr_pct": -3.35,
+        "projected_2yr_return_pct": -6.58,
+        "projected_2yr_equity_dkk": 9342.0,
         "trades": 19,
         "win_rate": 42.1,
         "max_dd_dkk": 2641.98,
-        "costs_dkk": 496.67
+        "costs_dkk": 496.57
       },
       "train_70pct": {
         "final_equity": 8568.51,
@@ -49686,16 +49796,16 @@
         "costs_dkk": 393.76
       },
       "test_30pct_oos": {
-        "final_equity": 9642.55,
-        "net_pnl": -357.45,
-        "return_pct": -3.57,
-        "cagr_pct": -5.68,
-        "projected_2yr_return_pct": -11.03,
-        "projected_2yr_equity_dkk": 8897.0,
+        "final_equity": 9663.52,
+        "net_pnl": -336.48,
+        "return_pct": -3.36,
+        "cagr_pct": -5.35,
+        "projected_2yr_return_pct": -10.41,
+        "projected_2yr_equity_dkk": 8959.0,
         "trades": 7,
         "win_rate": 28.6,
         "max_dd_dkk": 1402.19,
-        "costs_dkk": 166.24
+        "costs_dkk": 166.13
       },
       "evaluation_history": [
         {
@@ -49851,6 +49961,17 @@
           "oos_net_pnl": -357.45,
           "max_dd_dkk": 2641.98,
           "costs_dkk": 496.67
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -3372.45,
+          "net_pnl": -680.82,
+          "projected_2yr_return_pct": -6.58,
+          "cagr_pct": -3.35,
+          "oos_net_pnl": -336.48,
+          "max_dd_dkk": 2641.98,
+          "costs_dkk": 496.57
         }
       ]
     },
@@ -49989,23 +50110,23 @@
       "rsi_thresh": 10.0,
       "target_2yr_return_pct": 100.0,
       "origin": "ADAPT_COST_DRAG",
-      "last_evaluated_at": "2026-12-06T12:45:47.876870+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "OOS_FAIL",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -3120.12,
+      "robust_score": -3096.38,
       "full_period": {
-        "final_equity": 9411.1,
-        "net_pnl": -588.9,
-        "return_pct": -5.89,
-        "cagr_pct": -2.89,
-        "projected_2yr_return_pct": -5.69,
-        "projected_2yr_equity_dkk": 9431.0,
+        "final_equity": 9425.38,
+        "net_pnl": -574.62,
+        "return_pct": -5.75,
+        "cagr_pct": -2.82,
+        "projected_2yr_return_pct": -5.55,
+        "projected_2yr_equity_dkk": 9445.0,
         "trades": 19,
         "win_rate": 42.1,
         "max_dd_dkk": 2276.8,
-        "costs_dkk": 429.6
+        "costs_dkk": 429.52
       },
       "train_70pct": {
         "final_equity": 8765.01,
@@ -50020,16 +50141,16 @@
         "costs_dkk": 339.35
       },
       "test_30pct_oos": {
-        "final_equity": 9702.01,
-        "net_pnl": -297.99,
-        "return_pct": -2.98,
-        "cagr_pct": -4.74,
-        "projected_2yr_return_pct": -9.25,
-        "projected_2yr_equity_dkk": 9075.0,
+        "final_equity": 9716.74,
+        "net_pnl": -283.26,
+        "return_pct": -2.83,
+        "cagr_pct": -4.51,
+        "projected_2yr_return_pct": -8.81,
+        "projected_2yr_equity_dkk": 9119.0,
         "trades": 7,
         "win_rate": 28.6,
         "max_dd_dkk": 1213.25,
-        "costs_dkk": 145.52
+        "costs_dkk": 145.44
       },
       "evaluation_history": [
         {
@@ -50130,6 +50251,17 @@
           "oos_net_pnl": -297.99,
           "max_dd_dkk": 2276.8,
           "costs_dkk": 429.6
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -3096.38,
+          "net_pnl": -574.62,
+          "projected_2yr_return_pct": -5.55,
+          "cagr_pct": -2.82,
+          "oos_net_pnl": -283.26,
+          "max_dd_dkk": 2276.8,
+          "costs_dkk": 429.52
         }
       ]
     },
@@ -55748,23 +55880,23 @@
       "rsi_thresh": 10.0,
       "target_2yr_return_pct": 100.0,
       "origin": "ADAPT_COST_DRAG",
-      "last_evaluated_at": "2026-12-06T17:36:44.539886+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "DEEP_DRAWDOWN",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -4294.31,
+      "robust_score": -4264.26,
       "full_period": {
-        "final_equity": 8754.19,
-        "net_pnl": -1245.81,
-        "return_pct": -12.46,
-        "cagr_pct": -6.22,
-        "projected_2yr_return_pct": -12.06,
-        "projected_2yr_equity_dkk": 8794.0,
+        "final_equity": 8772.08,
+        "net_pnl": -1227.92,
+        "return_pct": -12.28,
+        "cagr_pct": -6.13,
+        "projected_2yr_return_pct": -11.88,
+        "projected_2yr_equity_dkk": 8812.0,
         "trades": 49,
         "win_rate": 34.7,
         "max_dd_dkk": 2852.69,
-        "costs_dkk": 1131.39
+        "costs_dkk": 1131.3
       },
       "train_70pct": {
         "final_equity": 9789.18,
@@ -55779,16 +55911,16 @@
         "costs_dkk": 795.5
       },
       "test_30pct_oos": {
-        "final_equity": 9261.68,
-        "net_pnl": -738.32,
-        "return_pct": -7.38,
-        "cagr_pct": -11.58,
-        "projected_2yr_return_pct": -21.83,
-        "projected_2yr_equity_dkk": 7817.0,
+        "final_equity": 9280.6,
+        "net_pnl": -719.4,
+        "return_pct": -7.19,
+        "cagr_pct": -11.29,
+        "projected_2yr_return_pct": -21.31,
+        "projected_2yr_equity_dkk": 7869.0,
         "trades": 14,
         "win_rate": 28.6,
         "max_dd_dkk": 1232.58,
-        "costs_dkk": 325.29
+        "costs_dkk": 325.19
       },
       "evaluation_history": [
         {
@@ -55900,6 +56032,17 @@
           "oos_net_pnl": -738.32,
           "max_dd_dkk": 2852.69,
           "costs_dkk": 1131.39
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -4264.26,
+          "net_pnl": -1227.92,
+          "projected_2yr_return_pct": -11.88,
+          "cagr_pct": -6.13,
+          "oos_net_pnl": -719.4,
+          "max_dd_dkk": 2852.69,
+          "costs_dkk": 1131.3
         }
       ]
     },
@@ -56038,23 +56181,23 @@
       "rsi_thresh": 10.0,
       "target_2yr_return_pct": 100.0,
       "origin": "ADAPT_COST_DRAG",
-      "last_evaluated_at": "2026-12-06T17:36:44.539886+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": -1195.35,
+      "robust_score": -1173.41,
       "full_period": {
-        "final_equity": 10405.38,
-        "net_pnl": 405.38,
-        "return_pct": 4.05,
-        "cagr_pct": 1.94,
-        "projected_2yr_return_pct": 3.91,
-        "projected_2yr_equity_dkk": 10391.0,
+        "final_equity": 10418.72,
+        "net_pnl": 418.72,
+        "return_pct": 4.19,
+        "cagr_pct": 2.0,
+        "projected_2yr_return_pct": 4.04,
+        "projected_2yr_equity_dkk": 10404.0,
         "trades": 16,
         "win_rate": 56.2,
         "max_dd_dkk": 983.61,
-        "costs_dkk": 265.58
+        "costs_dkk": 265.52
       },
       "train_70pct": {
         "final_equity": 9698.29,
@@ -56069,16 +56212,16 @@
         "costs_dkk": 220.25
       },
       "test_30pct_oos": {
-        "final_equity": 10369.77,
-        "net_pnl": 369.77,
-        "return_pct": 3.7,
-        "cagr_pct": 6.0,
-        "projected_2yr_return_pct": 12.36,
-        "projected_2yr_equity_dkk": 11236.0,
+        "final_equity": 10383.06,
+        "net_pnl": 383.06,
+        "return_pct": 3.83,
+        "cagr_pct": 6.22,
+        "projected_2yr_return_pct": 12.83,
+        "projected_2yr_equity_dkk": 11283.0,
         "trades": 6,
         "win_rate": 50.0,
         "max_dd_dkk": 552.05,
-        "costs_dkk": 100.97
+        "costs_dkk": 100.9
       },
       "evaluation_history": [
         {
@@ -56234,6 +56377,17 @@
           "oos_net_pnl": 369.77,
           "max_dd_dkk": 983.61,
           "costs_dkk": 265.58
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -1173.41,
+          "net_pnl": 418.72,
+          "projected_2yr_return_pct": 4.04,
+          "cagr_pct": 2.0,
+          "oos_net_pnl": 383.06,
+          "max_dd_dkk": 983.61,
+          "costs_dkk": 265.52
         }
       ]
     },
@@ -56793,24 +56947,24 @@
       "max_positions": 1,
       "rsi_thresh": 10.0,
       "target_2yr_return_pct": 100.0,
-      "origin": "EXPLORE_NEW",
-      "last_evaluated_at": "2026-12-06T18:36:44.959036+00:00",
+      "origin": "ADAPT_COST_DRAG",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -1992.75,
+      "robust_score": -1983.01,
       "full_period": {
-        "final_equity": 9911.4,
-        "net_pnl": -88.6,
-        "return_pct": -0.89,
-        "cagr_pct": -0.43,
-        "projected_2yr_return_pct": -0.86,
-        "projected_2yr_equity_dkk": 9914.0,
+        "final_equity": 9917.31,
+        "net_pnl": -82.69,
+        "return_pct": -0.83,
+        "cagr_pct": -0.4,
+        "projected_2yr_return_pct": -0.8,
+        "projected_2yr_equity_dkk": 9920.0,
         "trades": 20,
         "win_rate": 40.0,
         "max_dd_dkk": 871.51,
-        "costs_dkk": 380.8
+        "costs_dkk": 380.77
       },
       "train_70pct": {
         "final_equity": 9783.94,
@@ -56825,16 +56979,16 @@
         "costs_dkk": 299.53
       },
       "test_30pct_oos": {
-        "final_equity": 9827.56,
-        "net_pnl": -172.44,
-        "return_pct": -1.72,
-        "cagr_pct": -2.75,
-        "projected_2yr_return_pct": -5.43,
-        "projected_2yr_equity_dkk": 9457.0,
+        "final_equity": 9833.42,
+        "net_pnl": -166.58,
+        "return_pct": -1.67,
+        "cagr_pct": -2.66,
+        "projected_2yr_return_pct": -5.25,
+        "projected_2yr_equity_dkk": 9475.0,
         "trades": 9,
         "win_rate": 44.4,
         "max_dd_dkk": 534.0,
-        "costs_dkk": 183.14
+        "costs_dkk": 183.11
       },
       "evaluation_history": [
         {
@@ -57001,6 +57155,17 @@
           "oos_net_pnl": -172.44,
           "max_dd_dkk": 871.51,
           "costs_dkk": 380.8
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -1983.01,
+          "net_pnl": -82.69,
+          "projected_2yr_return_pct": -0.8,
+          "cagr_pct": -0.4,
+          "oos_net_pnl": -166.58,
+          "max_dd_dkk": 871.51,
+          "costs_dkk": 380.77
         }
       ]
     },
@@ -69615,23 +69780,23 @@
       "rsi_thresh": 10.0,
       "target_2yr_return_pct": 100.0,
       "origin": "ADAPT_COST_DRAG",
-      "last_evaluated_at": "2026-12-06T14:40:32.590502+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -2647.17,
+      "robust_score": -2635.0,
       "full_period": {
-        "final_equity": 9583.21,
-        "net_pnl": -416.79,
-        "return_pct": -4.17,
-        "cagr_pct": -2.03,
-        "projected_2yr_return_pct": -4.03,
-        "projected_2yr_equity_dkk": 9597.0,
+        "final_equity": 9590.55,
+        "net_pnl": -409.45,
+        "return_pct": -4.09,
+        "cagr_pct": -2.0,
+        "projected_2yr_return_pct": -3.96,
+        "projected_2yr_equity_dkk": 9604.0,
         "trades": 35,
         "win_rate": 40.0,
-        "max_dd_dkk": 1758.27,
-        "costs_dkk": 571.4
+        "max_dd_dkk": 1758.28,
+        "costs_dkk": 571.36
       },
       "train_70pct": {
         "final_equity": 8975.47,
@@ -69642,20 +69807,20 @@
         "projected_2yr_equity_dkk": 8614.0,
         "trades": 28,
         "win_rate": 39.3,
-        "max_dd_dkk": 1704.75,
+        "max_dd_dkk": 1704.76,
         "costs_dkk": 466.24
       },
       "test_30pct_oos": {
-        "final_equity": 9890.93,
-        "net_pnl": -109.07,
-        "return_pct": -1.09,
-        "cagr_pct": -1.74,
-        "projected_2yr_return_pct": -3.46,
-        "projected_2yr_equity_dkk": 9654.0,
+        "final_equity": 9898.5,
+        "net_pnl": -101.5,
+        "return_pct": -1.01,
+        "cagr_pct": -1.62,
+        "projected_2yr_return_pct": -3.22,
+        "projected_2yr_equity_dkk": 9678.0,
         "trades": 11,
         "win_rate": 36.4,
         "max_dd_dkk": 856.23,
-        "costs_dkk": 166.46
+        "costs_dkk": 166.42
       },
       "evaluation_history": [
         {
@@ -69800,6 +69965,17 @@
           "oos_net_pnl": -109.07,
           "max_dd_dkk": 1758.27,
           "costs_dkk": 571.4
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -2635.0,
+          "net_pnl": -409.45,
+          "projected_2yr_return_pct": -3.96,
+          "cagr_pct": -2.0,
+          "oos_net_pnl": -101.5,
+          "max_dd_dkk": 1758.28,
+          "costs_dkk": 571.36
         }
       ]
     },
@@ -73329,23 +73505,23 @@
       "rsi_thresh": 10.0,
       "target_2yr_return_pct": 100.0,
       "origin": "ADAPT_COST_DRAG",
-      "last_evaluated_at": "2026-12-06T18:36:44.959036+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "OOS_FAIL",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -3246.66,
+      "robust_score": -3244.93,
       "full_period": {
-        "final_equity": 9160.4,
-        "net_pnl": -839.6,
-        "return_pct": -8.4,
-        "cagr_pct": -4.15,
-        "projected_2yr_return_pct": -8.12,
-        "projected_2yr_equity_dkk": 9188.0,
+        "final_equity": 9161.44,
+        "net_pnl": -838.56,
+        "return_pct": -8.39,
+        "cagr_pct": -4.14,
+        "projected_2yr_return_pct": -8.11,
+        "projected_2yr_equity_dkk": 9189.0,
         "trades": 23,
         "win_rate": 34.8,
         "max_dd_dkk": 1511.11,
-        "costs_dkk": 385.01
+        "costs_dkk": 385.0
       },
       "train_70pct": {
         "final_equity": 9188.06,
@@ -73360,16 +73536,16 @@
         "costs_dkk": 307.63
       },
       "test_30pct_oos": {
-        "final_equity": 9487.25,
-        "net_pnl": -512.75,
-        "return_pct": -5.13,
-        "cagr_pct": -8.1,
-        "projected_2yr_return_pct": -15.55,
-        "projected_2yr_equity_dkk": 8445.0,
+        "final_equity": 9488.33,
+        "net_pnl": -511.67,
+        "return_pct": -5.12,
+        "cagr_pct": -8.08,
+        "projected_2yr_return_pct": -15.52,
+        "projected_2yr_equity_dkk": 8448.0,
         "trades": 7,
         "win_rate": 42.9,
         "max_dd_dkk": 754.56,
-        "costs_dkk": 102.71
+        "costs_dkk": 102.7
       },
       "evaluation_history": [
         {
@@ -73503,6 +73679,17 @@
           "oos_net_pnl": -512.75,
           "max_dd_dkk": 1511.11,
           "costs_dkk": 385.01
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -3244.93,
+          "net_pnl": -838.56,
+          "projected_2yr_return_pct": -8.11,
+          "cagr_pct": -4.14,
+          "oos_net_pnl": -511.67,
+          "max_dd_dkk": 1511.11,
+          "costs_dkk": 385.0
         }
       ]
     },
@@ -77111,23 +77298,23 @@
       "rsi_thresh": 10.0,
       "target_2yr_return_pct": 100.0,
       "origin": "ADAPT_COST_DRAG",
-      "last_evaluated_at": "2026-12-06T12:45:47.876870+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 1284.88,
+      "robust_score": 1341.06,
       "full_period": {
-        "final_equity": 12803.54,
-        "net_pnl": 2803.54,
-        "return_pct": 28.04,
-        "cagr_pct": 12.67,
-        "projected_2yr_return_pct": 26.95,
-        "projected_2yr_equity_dkk": 12695.0,
+        "final_equity": 12839.73,
+        "net_pnl": 2839.73,
+        "return_pct": 28.4,
+        "cagr_pct": 12.83,
+        "projected_2yr_return_pct": 27.3,
+        "projected_2yr_equity_dkk": 12730.0,
         "trades": 30,
         "win_rate": 46.7,
         "max_dd_dkk": 1813.64,
-        "costs_dkk": 887.29
+        "costs_dkk": 887.11
       },
       "train_70pct": {
         "final_equity": 11775.4,
@@ -77142,16 +77329,16 @@
         "costs_dkk": 623.56
       },
       "test_30pct_oos": {
-        "final_equity": 10423.73,
-        "net_pnl": 423.73,
-        "return_pct": 4.24,
-        "cagr_pct": 6.89,
-        "projected_2yr_return_pct": 14.25,
-        "projected_2yr_equity_dkk": 11425.0,
+        "final_equity": 10453.2,
+        "net_pnl": 453.2,
+        "return_pct": 4.53,
+        "cagr_pct": 7.37,
+        "projected_2yr_return_pct": 15.29,
+        "projected_2yr_equity_dkk": 11529.0,
         "trades": 11,
         "win_rate": 45.5,
         "max_dd_dkk": 814.54,
-        "costs_dkk": 287.07
+        "costs_dkk": 286.92
       },
       "evaluation_history": [
         {
@@ -77340,6 +77527,17 @@
           "oos_net_pnl": 423.73,
           "max_dd_dkk": 1813.64,
           "costs_dkk": 887.29
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 1341.06,
+          "net_pnl": 2839.73,
+          "projected_2yr_return_pct": 27.3,
+          "cagr_pct": 12.83,
+          "oos_net_pnl": 453.2,
+          "max_dd_dkk": 1813.64,
+          "costs_dkk": 887.11
         }
       ]
     },
@@ -86406,23 +86604,23 @@
       "rsi_thresh": 10.0,
       "target_2yr_return_pct": 100.0,
       "origin": "ADAPT_COST_DRAG",
-      "last_evaluated_at": "2026-12-06T13:55:46.500628+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "OOS_FAIL",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -429.23,
+      "robust_score": -416.73,
       "full_period": {
-        "final_equity": 11243.91,
-        "net_pnl": 1243.91,
-        "return_pct": 12.44,
-        "cagr_pct": 5.82,
-        "projected_2yr_return_pct": 11.99,
-        "projected_2yr_equity_dkk": 11199.0,
+        "final_equity": 11251.86,
+        "net_pnl": 1251.86,
+        "return_pct": 12.52,
+        "cagr_pct": 5.86,
+        "projected_2yr_return_pct": 12.06,
+        "projected_2yr_equity_dkk": 11206.0,
         "trades": 16,
         "win_rate": 56.2,
         "max_dd_dkk": 894.98,
-        "costs_dkk": 455.13
+        "costs_dkk": 455.09
       },
       "train_70pct": {
         "final_equity": 10984.15,
@@ -86437,16 +86635,16 @@
         "costs_dkk": 308.43
       },
       "test_30pct_oos": {
-        "final_equity": 9920.5,
-        "net_pnl": -79.5,
-        "return_pct": -0.8,
-        "cagr_pct": -1.27,
-        "projected_2yr_return_pct": -2.53,
-        "projected_2yr_equity_dkk": 9747.0,
+        "final_equity": 9927.51,
+        "net_pnl": -72.49,
+        "return_pct": -0.72,
+        "cagr_pct": -1.16,
+        "projected_2yr_return_pct": -2.31,
+        "projected_2yr_equity_dkk": 9769.0,
         "trades": 7,
         "win_rate": 57.1,
         "max_dd_dkk": 587.55,
-        "costs_dkk": 182.78
+        "costs_dkk": 182.74
       },
       "evaluation_history": [
         {
@@ -86635,6 +86833,17 @@
           "oos_net_pnl": -79.5,
           "max_dd_dkk": 894.98,
           "costs_dkk": 455.13
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -416.73,
+          "net_pnl": 1251.86,
+          "projected_2yr_return_pct": 12.06,
+          "cagr_pct": 5.86,
+          "oos_net_pnl": -72.49,
+          "max_dd_dkk": 894.98,
+          "costs_dkk": 455.09
         }
       ]
     },
@@ -89714,23 +89923,23 @@
       "rsi_thresh": 10.0,
       "target_2yr_return_pct": 100.0,
       "origin": "ADAPT_COST_DRAG",
-      "last_evaluated_at": "2026-12-06T11:41:24.558884+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "OOS_FAIL",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -2189.1,
+      "robust_score": -2223.53,
       "full_period": {
-        "final_equity": 10057.88,
-        "net_pnl": 57.88,
-        "return_pct": 0.58,
-        "cagr_pct": 0.28,
-        "projected_2yr_return_pct": 0.56,
-        "projected_2yr_equity_dkk": 10056.0,
+        "final_equity": 10036.59,
+        "net_pnl": 36.59,
+        "return_pct": 0.37,
+        "cagr_pct": 0.18,
+        "projected_2yr_return_pct": 0.35,
+        "projected_2yr_equity_dkk": 10035.0,
         "trades": 23,
         "win_rate": 43.5,
         "max_dd_dkk": 1350.39,
-        "costs_dkk": 420.51
+        "costs_dkk": 420.62
       },
       "train_70pct": {
         "final_equity": 9444.96,
@@ -89745,16 +89954,16 @@
         "costs_dkk": 317.13
       },
       "test_30pct_oos": {
-        "final_equity": 9434.52,
-        "net_pnl": -565.48,
-        "return_pct": -5.65,
-        "cagr_pct": -8.92,
-        "projected_2yr_return_pct": -17.04,
-        "projected_2yr_equity_dkk": 8296.0,
+        "final_equity": 9414.54,
+        "net_pnl": -585.46,
+        "return_pct": -5.85,
+        "cagr_pct": -9.23,
+        "projected_2yr_return_pct": -17.61,
+        "projected_2yr_equity_dkk": 8239.0,
         "trades": 10,
         "win_rate": 40.0,
         "max_dd_dkk": 823.04,
-        "costs_dkk": 182.03
+        "costs_dkk": 182.13
       },
       "evaluation_history": [
         {
@@ -89877,6 +90086,17 @@
           "oos_net_pnl": -565.48,
           "max_dd_dkk": 1350.39,
           "costs_dkk": 420.51
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -2223.53,
+          "net_pnl": 36.59,
+          "projected_2yr_return_pct": 0.35,
+          "cagr_pct": 0.18,
+          "oos_net_pnl": -585.46,
+          "max_dd_dkk": 1350.39,
+          "costs_dkk": 420.62
         }
       ]
     },
@@ -103902,7 +104122,7 @@
       "rsi_thresh": 10.0,
       "target_2yr_return_pct": 100.0,
       "origin": "ADAPT_COST_DRAG",
-      "last_evaluated_at": "2026-12-06T16:38:00.275358+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "OOS_FAIL",
       "oos_verified": false,
@@ -104046,6 +104266,17 @@
         },
         {
           "evaluated_at": "2026-12-06T16:38:00.275358+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -1584.43,
+          "net_pnl": 464.28,
+          "projected_2yr_return_pct": 4.48,
+          "cagr_pct": 2.22,
+          "oos_net_pnl": -478.12,
+          "max_dd_dkk": 1076.71,
+          "costs_dkk": 595.14
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
           "data_end_date": "2026-12-06",
           "robust_score": -1584.43,
           "net_pnl": 464.28,
@@ -134705,24 +134936,24 @@
       "max_positions": 4,
       "rsi_thresh": 10.0,
       "target_2yr_return_pct": 100.0,
-      "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T06:53:28.460114+00:00",
+      "origin": "EXPLORE_NEW",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -3489.84,
+      "robust_score": -4083.61,
       "full_period": {
-        "final_equity": 9198.7,
-        "net_pnl": -801.3,
-        "return_pct": -8.01,
-        "cagr_pct": -3.95,
-        "projected_2yr_return_pct": -7.75,
-        "projected_2yr_equity_dkk": 9225.0,
+        "final_equity": 8840.86,
+        "net_pnl": -1159.14,
+        "return_pct": -11.59,
+        "cagr_pct": -5.77,
+        "projected_2yr_return_pct": -11.21,
+        "projected_2yr_equity_dkk": 8879.0,
         "trades": 65,
-        "win_rate": 35.4,
+        "win_rate": 33.8,
         "max_dd_dkk": 2294.1,
-        "costs_dkk": 1391.17
+        "costs_dkk": 1392.99
       },
       "train_70pct": {
         "final_equity": 9172.08,
@@ -134733,20 +134964,20 @@
         "projected_2yr_equity_dkk": 8875.0,
         "trades": 39,
         "win_rate": 35.9,
-        "max_dd_dkk": 2147.47,
+        "max_dd_dkk": 2147.46,
         "costs_dkk": 984.65
       },
       "test_30pct_oos": {
-        "final_equity": 9461.3,
-        "net_pnl": -538.7,
-        "return_pct": -5.39,
-        "cagr_pct": -8.5,
-        "projected_2yr_return_pct": -16.29,
-        "projected_2yr_equity_dkk": 8371.0,
+        "final_equity": 9093.24,
+        "net_pnl": -906.76,
+        "return_pct": -9.07,
+        "cagr_pct": -14.15,
+        "projected_2yr_return_pct": -26.3,
+        "projected_2yr_equity_dkk": 7370.0,
         "trades": 28,
-        "win_rate": 35.7,
+        "win_rate": 32.1,
         "max_dd_dkk": 1084.67,
-        "costs_dkk": 579.2
+        "costs_dkk": 581.07
       },
       "evaluation_history": [
         {
@@ -134880,6 +135111,17 @@
           "oos_net_pnl": -538.7,
           "max_dd_dkk": 2294.1,
           "costs_dkk": 1391.17
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -4083.61,
+          "net_pnl": -1159.14,
+          "projected_2yr_return_pct": -11.21,
+          "cagr_pct": -5.77,
+          "oos_net_pnl": -906.76,
+          "max_dd_dkk": 2294.1,
+          "costs_dkk": 1392.99
         }
       ]
     },
@@ -139033,8 +139275,8 @@
       "rsi_thresh": 8.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-05T21:38:14.984472+00:00",
-      "data_end_date": "2026-12-05",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
       "failure_reason": "OOS_FAIL",
       "oos_verified": false,
       "doubles_in_2yr": false,
@@ -139052,16 +139294,16 @@
         "costs_dkk": 839.21
       },
       "train_70pct": {
-        "final_equity": 11561.43,
-        "net_pnl": 1561.43,
-        "return_pct": 15.61,
-        "cagr_pct": 10.54,
-        "projected_2yr_return_pct": 22.18,
-        "projected_2yr_equity_dkk": 12218.0,
+        "final_equity": 11605.05,
+        "net_pnl": 1605.05,
+        "return_pct": 16.05,
+        "cagr_pct": 10.82,
+        "projected_2yr_return_pct": 22.82,
+        "projected_2yr_equity_dkk": 12282.0,
         "trades": 16,
         "win_rate": 43.8,
         "max_dd_dkk": 1435.31,
-        "costs_dkk": 564.91
+        "costs_dkk": 564.94
       },
       "test_30pct_oos": {
         "final_equity": 9607.93,
@@ -139101,6 +139343,17 @@
         {
           "evaluated_at": "2026-12-05T21:38:14.984472+00:00",
           "data_end_date": "2026-12-05",
+          "robust_score": -145.7,
+          "net_pnl": 1793.64,
+          "projected_2yr_return_pct": 17.27,
+          "cagr_pct": 8.29,
+          "oos_net_pnl": -392.07,
+          "max_dd_dkk": 1435.31,
+          "costs_dkk": 839.21
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
           "robust_score": -145.7,
           "net_pnl": 1793.64,
           "projected_2yr_return_pct": 17.27,
@@ -147080,47 +147333,47 @@
       "rsi_thresh": 8.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T17:36:44.539886+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -3606.3,
+      "robust_score": -3490.84,
       "full_period": {
-        "final_equity": 9142.8,
-        "net_pnl": -857.2,
-        "return_pct": -8.57,
-        "cagr_pct": -4.23,
-        "projected_2yr_return_pct": -8.29,
-        "projected_2yr_equity_dkk": 9171.0,
+        "final_equity": 9212.75,
+        "net_pnl": -787.25,
+        "return_pct": -7.87,
+        "cagr_pct": -3.88,
+        "projected_2yr_return_pct": -7.61,
+        "projected_2yr_equity_dkk": 9239.0,
         "trades": 54,
         "win_rate": 37.0,
         "max_dd_dkk": 2115.28,
-        "costs_dkk": 1301.56
+        "costs_dkk": 1301.21
       },
       "train_70pct": {
-        "final_equity": 9280.25,
-        "net_pnl": -719.75,
+        "final_equity": 9280.26,
+        "net_pnl": -719.74,
         "return_pct": -7.2,
         "cagr_pct": -5.03,
         "projected_2yr_return_pct": -9.8,
         "projected_2yr_equity_dkk": 9020.0,
         "trades": 35,
         "win_rate": 37.1,
-        "max_dd_dkk": 2043.33,
+        "max_dd_dkk": 2043.32,
         "costs_dkk": 946.23
       },
       "test_30pct_oos": {
-        "final_equity": 9231.2,
-        "net_pnl": -768.8,
-        "return_pct": -7.69,
-        "cagr_pct": -12.05,
-        "projected_2yr_return_pct": -22.65,
-        "projected_2yr_equity_dkk": 7735.0,
+        "final_equity": 9301.82,
+        "net_pnl": -698.18,
+        "return_pct": -6.98,
+        "cagr_pct": -10.97,
+        "projected_2yr_return_pct": -20.73,
+        "projected_2yr_equity_dkk": 7927.0,
         "trades": 22,
         "win_rate": 36.4,
         "max_dd_dkk": 1070.71,
-        "costs_dkk": 545.24
+        "costs_dkk": 544.88
       },
       "evaluation_history": [
         {
@@ -147254,6 +147507,17 @@
           "oos_net_pnl": -768.8,
           "max_dd_dkk": 2115.28,
           "costs_dkk": 1301.56
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -3490.84,
+          "net_pnl": -787.25,
+          "projected_2yr_return_pct": -7.61,
+          "cagr_pct": -3.88,
+          "oos_net_pnl": -698.18,
+          "max_dd_dkk": 2115.28,
+          "costs_dkk": 1301.21
         }
       ]
     },
@@ -154494,47 +154758,47 @@
       "rsi_thresh": 4.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-05T17:39:10.907946+00:00",
-      "data_end_date": "2026-12-05",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
       "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -2844.43,
+      "robust_score": -3490.84,
       "full_period": {
-        "final_equity": 9604.52,
-        "net_pnl": -395.48,
-        "return_pct": -3.95,
-        "cagr_pct": -1.93,
-        "projected_2yr_return_pct": -3.82,
-        "projected_2yr_equity_dkk": 9618.0,
+        "final_equity": 9212.75,
+        "net_pnl": -787.25,
+        "return_pct": -7.87,
+        "cagr_pct": -3.88,
+        "projected_2yr_return_pct": -7.61,
+        "projected_2yr_equity_dkk": 9239.0,
         "trades": 54,
-        "win_rate": 40.7,
+        "win_rate": 37.0,
         "max_dd_dkk": 2115.28,
-        "costs_dkk": 1299.22
+        "costs_dkk": 1301.21
       },
       "train_70pct": {
-        "final_equity": 9080.41,
-        "net_pnl": -919.59,
-        "return_pct": -9.2,
-        "cagr_pct": -6.44,
-        "projected_2yr_return_pct": -12.47,
-        "projected_2yr_equity_dkk": 8753.0,
+        "final_equity": 9280.26,
+        "net_pnl": -719.74,
+        "return_pct": -7.2,
+        "cagr_pct": -5.03,
+        "projected_2yr_return_pct": -9.8,
+        "projected_2yr_equity_dkk": 9020.0,
         "trades": 35,
         "win_rate": 37.1,
-        "max_dd_dkk": 2043.33,
-        "costs_dkk": 945.63
+        "max_dd_dkk": 2043.32,
+        "costs_dkk": 946.23
       },
       "test_30pct_oos": {
-        "final_equity": 9697.39,
-        "net_pnl": -302.61,
-        "return_pct": -3.03,
-        "cagr_pct": -4.81,
-        "projected_2yr_return_pct": -9.39,
-        "projected_2yr_equity_dkk": 9061.0,
+        "final_equity": 9301.82,
+        "net_pnl": -698.18,
+        "return_pct": -6.98,
+        "cagr_pct": -10.97,
+        "projected_2yr_return_pct": -20.73,
+        "projected_2yr_equity_dkk": 7927.0,
         "trades": 22,
-        "win_rate": 45.5,
+        "win_rate": 36.4,
         "max_dd_dkk": 1070.71,
-        "costs_dkk": 542.87
+        "costs_dkk": 544.88
       },
       "evaluation_history": [
         {
@@ -154613,6 +154877,17 @@
           "oos_net_pnl": -302.61,
           "max_dd_dkk": 2115.28,
           "costs_dkk": 1299.22
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -3490.84,
+          "net_pnl": -787.25,
+          "projected_2yr_return_pct": -7.61,
+          "cagr_pct": -3.88,
+          "oos_net_pnl": -698.18,
+          "max_dd_dkk": 2115.28,
+          "costs_dkk": 1301.21
         }
       ]
     },
@@ -154628,27 +154903,27 @@
       "rsi_thresh": 4.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T17:36:44.539886+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 3698.62,
+      "robust_score": 3821.98,
       "full_period": {
-        "final_equity": 14498.6,
-        "net_pnl": 4498.6,
-        "return_pct": 44.99,
-        "cagr_pct": 19.64,
-        "projected_2yr_return_pct": 43.14,
-        "projected_2yr_equity_dkk": 14314.0,
+        "final_equity": 14579.4,
+        "net_pnl": 4579.4,
+        "return_pct": 45.79,
+        "cagr_pct": 19.96,
+        "projected_2yr_return_pct": 43.91,
+        "projected_2yr_equity_dkk": 14391.0,
         "trades": 45,
         "win_rate": 40.0,
         "max_dd_dkk": 1462.49,
-        "costs_dkk": 1144.2
+        "costs_dkk": 1143.79
       },
       "train_70pct": {
-        "final_equity": 11881.73,
-        "net_pnl": 1881.73,
+        "final_equity": 11881.74,
+        "net_pnl": 1881.74,
         "return_pct": 18.82,
         "cagr_pct": 12.64,
         "projected_2yr_return_pct": 26.88,
@@ -154659,16 +154934,16 @@
         "costs_dkk": 782.45
       },
       "test_30pct_oos": {
-        "final_equity": 11129.58,
-        "net_pnl": 1129.58,
-        "return_pct": 11.3,
-        "cagr_pct": 18.74,
-        "projected_2yr_return_pct": 41.0,
-        "projected_2yr_equity_dkk": 14100.0,
+        "final_equity": 11191.6,
+        "net_pnl": 1191.6,
+        "return_pct": 11.92,
+        "cagr_pct": 19.81,
+        "projected_2yr_return_pct": 43.53,
+        "projected_2yr_equity_dkk": 14353.0,
         "trades": 16,
         "win_rate": 43.8,
         "max_dd_dkk": 1039.49,
-        "costs_dkk": 395.61
+        "costs_dkk": 395.29
       },
       "evaluation_history": [
         {
@@ -154780,6 +155055,17 @@
           "oos_net_pnl": 1129.58,
           "max_dd_dkk": 1462.49,
           "costs_dkk": 1144.2
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 3821.98,
+          "net_pnl": 4579.4,
+          "projected_2yr_return_pct": 43.91,
+          "cagr_pct": 19.96,
+          "oos_net_pnl": 1191.6,
+          "max_dd_dkk": 1462.49,
+          "costs_dkk": 1143.79
         }
       ]
     },
@@ -154940,47 +155226,47 @@
       "rsi_thresh": 16.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T18:36:44.959036+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -3535.24,
+      "robust_score": -3490.84,
       "full_period": {
-        "final_equity": 9185.83,
-        "net_pnl": -814.17,
-        "return_pct": -8.14,
-        "cagr_pct": -4.02,
-        "projected_2yr_return_pct": -7.87,
-        "projected_2yr_equity_dkk": 9213.0,
+        "final_equity": 9212.75,
+        "net_pnl": -787.25,
+        "return_pct": -7.87,
+        "cagr_pct": -3.88,
+        "projected_2yr_return_pct": -7.61,
+        "projected_2yr_equity_dkk": 9239.0,
         "trades": 54,
         "win_rate": 37.0,
         "max_dd_dkk": 2115.28,
-        "costs_dkk": 1301.34
+        "costs_dkk": 1301.21
       },
       "train_70pct": {
-        "final_equity": 9280.25,
-        "net_pnl": -719.75,
+        "final_equity": 9280.26,
+        "net_pnl": -719.74,
         "return_pct": -7.2,
         "cagr_pct": -5.03,
         "projected_2yr_return_pct": -9.8,
         "projected_2yr_equity_dkk": 9020.0,
         "trades": 35,
         "win_rate": 37.1,
-        "max_dd_dkk": 2043.33,
+        "max_dd_dkk": 2043.32,
         "costs_dkk": 946.23
       },
       "test_30pct_oos": {
-        "final_equity": 9274.65,
-        "net_pnl": -725.35,
-        "return_pct": -7.25,
-        "cagr_pct": -11.38,
-        "projected_2yr_return_pct": -21.47,
-        "projected_2yr_equity_dkk": 7853.0,
+        "final_equity": 9301.82,
+        "net_pnl": -698.18,
+        "return_pct": -6.98,
+        "cagr_pct": -10.97,
+        "projected_2yr_return_pct": -20.73,
+        "projected_2yr_equity_dkk": 7927.0,
         "trades": 22,
         "win_rate": 36.4,
         "max_dd_dkk": 1070.71,
-        "costs_dkk": 545.02
+        "costs_dkk": 544.88
       },
       "evaluation_history": [
         {
@@ -155070,6 +155356,17 @@
           "oos_net_pnl": -725.35,
           "max_dd_dkk": 2115.28,
           "costs_dkk": 1301.34
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -3490.84,
+          "net_pnl": -787.25,
+          "projected_2yr_return_pct": -7.61,
+          "cagr_pct": -3.88,
+          "oos_net_pnl": -698.18,
+          "max_dd_dkk": 2115.28,
+          "costs_dkk": 1301.21
         }
       ]
     },
@@ -156885,23 +157182,23 @@
       "rsi_thresh": 5.0,
       "target_2yr_return_pct": 100.0,
       "origin": "EXPLORE_NEW",
-      "last_evaluated_at": "2026-12-06T09:44:25.271744+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
-      "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
-      "oos_verified": true,
+      "failure_reason": "OOS_FAIL",
+      "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -1266.36,
+      "robust_score": -1417.29,
       "full_period": {
-        "final_equity": 10564.93,
-        "net_pnl": 564.93,
-        "return_pct": 5.65,
-        "cagr_pct": 2.69,
-        "projected_2yr_return_pct": 5.45,
-        "projected_2yr_equity_dkk": 10545.0,
+        "final_equity": 10471.84,
+        "net_pnl": 471.84,
+        "return_pct": 4.72,
+        "cagr_pct": 2.25,
+        "projected_2yr_return_pct": 4.55,
+        "projected_2yr_equity_dkk": 10455.0,
         "trades": 28,
         "win_rate": 42.9,
         "max_dd_dkk": 1274.88,
-        "costs_dkk": 1035.67
+        "costs_dkk": 1036.15
       },
       "train_70pct": {
         "final_equity": 10796.38,
@@ -156912,20 +157209,20 @@
         "projected_2yr_equity_dkk": 11116.0,
         "trades": 18,
         "win_rate": 44.4,
-        "max_dd_dkk": 1173.61,
+        "max_dd_dkk": 1173.62,
         "costs_dkk": 636.7
       },
       "test_30pct_oos": {
-        "final_equity": 10066.34,
-        "net_pnl": 66.34,
-        "return_pct": 0.66,
-        "cagr_pct": 1.07,
-        "projected_2yr_return_pct": 2.15,
-        "projected_2yr_equity_dkk": 10215.0,
+        "final_equity": 9977.65,
+        "net_pnl": -22.35,
+        "return_pct": -0.22,
+        "cagr_pct": -0.36,
+        "projected_2yr_return_pct": -0.72,
+        "projected_2yr_equity_dkk": 9928.0,
         "trades": 10,
         "win_rate": 40.0,
         "max_dd_dkk": 792.75,
-        "costs_dkk": 380.87
+        "costs_dkk": 381.32
       },
       "evaluation_history": [
         {
@@ -156949,6 +157246,17 @@
           "oos_net_pnl": 66.34,
           "max_dd_dkk": 1274.88,
           "costs_dkk": 1035.67
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -1417.29,
+          "net_pnl": 471.84,
+          "projected_2yr_return_pct": 4.55,
+          "cagr_pct": 2.25,
+          "oos_net_pnl": -22.35,
+          "max_dd_dkk": 1274.88,
+          "costs_dkk": 1036.15
         }
       ]
     },
@@ -157778,23 +158086,23 @@
       "rsi_thresh": 8.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T06:53:28.460114+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 3655.78,
+      "robust_score": 3297.57,
       "full_period": {
-        "final_equity": 14525.12,
-        "net_pnl": 4525.12,
-        "return_pct": 45.25,
-        "cagr_pct": 19.75,
-        "projected_2yr_return_pct": 43.39,
-        "projected_2yr_equity_dkk": 14339.0,
+        "final_equity": 14289.42,
+        "net_pnl": 4289.42,
+        "return_pct": 42.89,
+        "cagr_pct": 18.8,
+        "projected_2yr_return_pct": 41.15,
+        "projected_2yr_equity_dkk": 14115.0,
         "trades": 30,
-        "win_rate": 50.0,
+        "win_rate": 46.7,
         "max_dd_dkk": 1446.73,
-        "costs_dkk": 973.23
+        "costs_dkk": 974.42
       },
       "train_70pct": {
         "final_equity": 12193.37,
@@ -157809,16 +158117,16 @@
         "costs_dkk": 678.9
       },
       "test_30pct_oos": {
-        "final_equity": 10972.33,
-        "net_pnl": 972.33,
-        "return_pct": 9.72,
-        "cagr_pct": 16.06,
-        "projected_2yr_return_pct": 34.7,
-        "projected_2yr_equity_dkk": 13470.0,
+        "final_equity": 10794.51,
+        "net_pnl": 794.51,
+        "return_pct": 7.95,
+        "cagr_pct": 13.06,
+        "projected_2yr_return_pct": 27.82,
+        "projected_2yr_equity_dkk": 12782.0,
         "trades": 12,
-        "win_rate": 58.3,
+        "win_rate": 50.0,
         "max_dd_dkk": 900.82,
-        "costs_dkk": 368.09
+        "costs_dkk": 368.99
       },
       "evaluation_history": [
         {
@@ -157974,6 +158282,17 @@
           "oos_net_pnl": 972.33,
           "max_dd_dkk": 1446.73,
           "costs_dkk": 973.23
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 3297.57,
+          "net_pnl": 4289.42,
+          "projected_2yr_return_pct": 41.15,
+          "cagr_pct": 18.8,
+          "oos_net_pnl": 794.51,
+          "max_dd_dkk": 1446.73,
+          "costs_dkk": 974.42
         }
       ]
     },
@@ -158503,47 +158822,47 @@
       "rsi_thresh": 4.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-05T16:40:40.325716+00:00",
-      "data_end_date": "2026-12-05",
-      "failure_reason": "OOS_FAIL",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
+      "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -1814.03,
+      "robust_score": -2570.72,
       "full_period": {
-        "final_equity": 10295.15,
-        "net_pnl": 295.15,
-        "return_pct": 2.95,
-        "cagr_pct": 1.41,
-        "projected_2yr_return_pct": 2.85,
-        "projected_2yr_equity_dkk": 10285.0,
+        "final_equity": 9830.45,
+        "net_pnl": -169.55,
+        "return_pct": -1.7,
+        "cagr_pct": -0.82,
+        "projected_2yr_return_pct": -1.64,
+        "projected_2yr_equity_dkk": 9836.0,
         "trades": 39,
-        "win_rate": 43.6,
+        "win_rate": 41.0,
         "max_dd_dkk": 1795.73,
-        "costs_dkk": 1152.76
+        "costs_dkk": 1155.11
       },
       "train_70pct": {
-        "final_equity": 9426.71,
-        "net_pnl": -573.29,
-        "return_pct": -5.73,
-        "cagr_pct": -3.99,
-        "projected_2yr_return_pct": -7.83,
-        "projected_2yr_equity_dkk": 9217.0,
+        "final_equity": 9671.8,
+        "net_pnl": -328.2,
+        "return_pct": -3.28,
+        "cagr_pct": -2.28,
+        "projected_2yr_return_pct": -4.5,
+        "projected_2yr_equity_dkk": 9550.0,
         "trades": 25,
         "win_rate": 40.0,
         "max_dd_dkk": 1795.73,
-        "costs_dkk": 847.11
+        "costs_dkk": 847.79
       },
       "test_30pct_oos": {
-        "final_equity": 9953.15,
-        "net_pnl": -46.85,
-        "return_pct": -0.47,
-        "cagr_pct": -0.75,
-        "projected_2yr_return_pct": -1.5,
-        "projected_2yr_equity_dkk": 9850.0,
+        "final_equity": 9503.88,
+        "net_pnl": -496.12,
+        "return_pct": -4.96,
+        "cagr_pct": -7.84,
+        "projected_2yr_return_pct": -15.07,
+        "projected_2yr_equity_dkk": 8493.0,
         "trades": 16,
-        "win_rate": 50.0,
+        "win_rate": 43.8,
         "max_dd_dkk": 1130.37,
-        "costs_dkk": 523.44
+        "costs_dkk": 525.72
       },
       "evaluation_history": [
         {
@@ -158611,6 +158930,17 @@
           "oos_net_pnl": -46.85,
           "max_dd_dkk": 1795.73,
           "costs_dkk": 1152.76
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -2570.72,
+          "net_pnl": -169.55,
+          "projected_2yr_return_pct": -1.64,
+          "cagr_pct": -0.82,
+          "oos_net_pnl": -496.12,
+          "max_dd_dkk": 1795.73,
+          "costs_dkk": 1155.11
         }
       ]
     },
@@ -162202,47 +162532,47 @@
       "rsi_thresh": 4.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-05T21:38:14.984472+00:00",
-      "data_end_date": "2026-12-05",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 3836.73,
+      "robust_score": 3297.57,
       "full_period": {
-        "final_equity": 14644.05,
-        "net_pnl": 4644.05,
-        "return_pct": 46.44,
-        "cagr_pct": 20.22,
-        "projected_2yr_return_pct": 44.53,
-        "projected_2yr_equity_dkk": 14453.0,
+        "final_equity": 14289.42,
+        "net_pnl": 4289.42,
+        "return_pct": 42.89,
+        "cagr_pct": 18.8,
+        "projected_2yr_return_pct": 41.15,
+        "projected_2yr_equity_dkk": 14115.0,
         "trades": 30,
-        "win_rate": 50.0,
+        "win_rate": 46.7,
         "max_dd_dkk": 1446.73,
-        "costs_dkk": 972.62
+        "costs_dkk": 974.42
       },
       "train_70pct": {
-        "final_equity": 12059.45,
-        "net_pnl": 2059.45,
-        "return_pct": 20.59,
-        "cagr_pct": 13.8,
-        "projected_2yr_return_pct": 29.51,
-        "projected_2yr_equity_dkk": 12951.0,
+        "final_equity": 12193.37,
+        "net_pnl": 2193.37,
+        "return_pct": 21.93,
+        "cagr_pct": 14.67,
+        "projected_2yr_return_pct": 31.5,
+        "projected_2yr_equity_dkk": 13150.0,
         "trades": 22,
         "win_rate": 45.5,
         "max_dd_dkk": 1446.73,
-        "costs_dkk": 678.57
+        "costs_dkk": 678.9
       },
       "test_30pct_oos": {
-        "final_equity": 11062.17,
-        "net_pnl": 1062.17,
-        "return_pct": 10.62,
-        "cagr_pct": 17.59,
-        "projected_2yr_return_pct": 38.27,
-        "projected_2yr_equity_dkk": 13827.0,
+        "final_equity": 10794.51,
+        "net_pnl": 794.51,
+        "return_pct": 7.95,
+        "cagr_pct": 13.06,
+        "projected_2yr_return_pct": 27.82,
+        "projected_2yr_equity_dkk": 12782.0,
         "trades": 12,
-        "win_rate": 58.3,
+        "win_rate": 50.0,
         "max_dd_dkk": 900.82,
-        "costs_dkk": 367.64
+        "costs_dkk": 368.99
       },
       "evaluation_history": [
         {
@@ -162332,6 +162662,17 @@
           "oos_net_pnl": 1062.17,
           "max_dd_dkk": 1446.73,
           "costs_dkk": 972.62
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 3297.57,
+          "net_pnl": 4289.42,
+          "projected_2yr_return_pct": 41.15,
+          "cagr_pct": 18.8,
+          "oos_net_pnl": 794.51,
+          "max_dd_dkk": 1446.73,
+          "costs_dkk": 974.42
         }
       ]
     },
@@ -162437,8 +162778,8 @@
       "rsi_thresh": 16.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-05T09:44:37.856241+00:00",
-      "data_end_date": "2026-12-05",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
       "failure_reason": "OOS_FAIL",
       "oos_verified": false,
       "doubles_in_2yr": false,
@@ -162456,16 +162797,16 @@
         "costs_dkk": 867.48
       },
       "train_70pct": {
-        "final_equity": 11588.14,
-        "net_pnl": 1588.14,
-        "return_pct": 15.88,
-        "cagr_pct": 10.71,
-        "projected_2yr_return_pct": 22.57,
-        "projected_2yr_equity_dkk": 12257.0,
+        "final_equity": 11637.75,
+        "net_pnl": 1637.75,
+        "return_pct": 16.38,
+        "cagr_pct": 11.04,
+        "projected_2yr_return_pct": 23.3,
+        "projected_2yr_equity_dkk": 12330.0,
         "trades": 18,
         "win_rate": 50.0,
-        "max_dd_dkk": 1451.05,
-        "costs_dkk": 578.49
+        "max_dd_dkk": 1451.06,
+        "costs_dkk": 578.52
       },
       "test_30pct_oos": {
         "final_equity": 9553.52,
@@ -162494,6 +162835,17 @@
         {
           "evaluated_at": "2026-12-05T09:44:37.856241+00:00",
           "data_end_date": "2026-12-05",
+          "robust_score": -790.58,
+          "net_pnl": 1337.26,
+          "projected_2yr_return_pct": 12.88,
+          "cagr_pct": 6.25,
+          "oos_net_pnl": -446.48,
+          "max_dd_dkk": 1707.99,
+          "costs_dkk": 867.48
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
           "robust_score": -790.58,
           "net_pnl": 1337.26,
           "projected_2yr_return_pct": 12.88,
@@ -166893,23 +167245,23 @@
       "rsi_thresh": 3.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T09:44:25.271744+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -2899.49,
+      "robust_score": -3266.9,
       "full_period": {
-        "final_equity": 9594.13,
-        "net_pnl": -405.87,
-        "return_pct": -4.06,
-        "cagr_pct": -1.98,
-        "projected_2yr_return_pct": -3.92,
-        "projected_2yr_equity_dkk": 9608.0,
+        "final_equity": 9370.66,
+        "net_pnl": -629.34,
+        "return_pct": -6.29,
+        "cagr_pct": -3.09,
+        "projected_2yr_return_pct": -6.08,
+        "projected_2yr_equity_dkk": 9392.0,
         "trades": 54,
         "win_rate": 37.0,
         "max_dd_dkk": 2066.45,
-        "costs_dkk": 1285.39
+        "costs_dkk": 1286.52
       },
       "train_70pct": {
         "final_equity": 9441.32,
@@ -166924,16 +167276,16 @@
         "costs_dkk": 931.02
       },
       "test_30pct_oos": {
-        "final_equity": 9576.87,
-        "net_pnl": -423.13,
-        "return_pct": -4.23,
-        "cagr_pct": -6.7,
-        "projected_2yr_return_pct": -12.96,
-        "projected_2yr_equity_dkk": 8704.0,
+        "final_equity": 9353.8,
+        "net_pnl": -646.2,
+        "return_pct": -6.46,
+        "cagr_pct": -10.17,
+        "projected_2yr_return_pct": -19.3,
+        "projected_2yr_equity_dkk": 8070.0,
         "trades": 22,
         "win_rate": 36.4,
         "max_dd_dkk": 960.58,
-        "costs_dkk": 527.3
+        "costs_dkk": 528.43
       },
       "evaluation_history": [
         {
@@ -166968,6 +167320,17 @@
           "oos_net_pnl": -423.13,
           "max_dd_dkk": 2066.45,
           "costs_dkk": 1285.39
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -3266.9,
+          "net_pnl": -629.34,
+          "projected_2yr_return_pct": -6.08,
+          "cagr_pct": -3.09,
+          "oos_net_pnl": -646.2,
+          "max_dd_dkk": 2066.45,
+          "costs_dkk": 1286.52
         }
       ]
     },
@@ -167593,47 +167956,47 @@
       "rsi_thresh": 12.5,
       "target_2yr_return_pct": 100.0,
       "origin": "EXPLORE_NEW",
-      "last_evaluated_at": "2026-12-04T17:52:36.696864+00:00",
-      "data_end_date": "2026-12-04",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": -1022.64,
+      "robust_score": -1137.14,
       "full_period": {
-        "final_equity": 10922.03,
-        "net_pnl": 922.03,
-        "return_pct": 9.22,
-        "cagr_pct": 4.35,
-        "projected_2yr_return_pct": 8.89,
-        "projected_2yr_equity_dkk": 10889.0,
+        "final_equity": 10933.35,
+        "net_pnl": 933.35,
+        "return_pct": 9.33,
+        "cagr_pct": 4.4,
+        "projected_2yr_return_pct": 9.0,
+        "projected_2yr_equity_dkk": 10900.0,
         "trades": 35,
         "win_rate": 34.3,
         "max_dd_dkk": 2284.85,
-        "costs_dkk": 849.65
+        "costs_dkk": 847.81
       },
       "train_70pct": {
-        "final_equity": 11454.3,
-        "net_pnl": 1454.3,
-        "return_pct": 14.54,
-        "cagr_pct": 9.83,
-        "projected_2yr_return_pct": 20.62,
-        "projected_2yr_equity_dkk": 12062.0,
-        "trades": 24,
-        "win_rate": 33.3,
+        "final_equity": 11257.24,
+        "net_pnl": 1257.24,
+        "return_pct": 12.57,
+        "cagr_pct": 8.52,
+        "projected_2yr_return_pct": 17.77,
+        "projected_2yr_equity_dkk": 11777.0,
+        "trades": 25,
+        "win_rate": 32.0,
         "max_dd_dkk": 1732.29,
-        "costs_dkk": 598.06
+        "costs_dkk": 622.76
       },
       "test_30pct_oos": {
-        "final_equity": 10443.36,
-        "net_pnl": 443.36,
-        "return_pct": 4.43,
-        "cagr_pct": 7.21,
-        "projected_2yr_return_pct": 14.94,
-        "projected_2yr_equity_dkk": 11494.0,
-        "trades": 14,
-        "win_rate": 35.7,
-        "max_dd_dkk": 850.51,
-        "costs_dkk": 251.46
+        "final_equity": 10188.42,
+        "net_pnl": 188.42,
+        "return_pct": 1.88,
+        "cagr_pct": 3.04,
+        "projected_2yr_return_pct": 6.18,
+        "projected_2yr_equity_dkk": 10618.0,
+        "trades": 13,
+        "win_rate": 38.5,
+        "max_dd_dkk": 932.92,
+        "costs_dkk": 274.45
       },
       "evaluation_history": [
         {
@@ -167646,6 +168009,17 @@
           "oos_net_pnl": 443.36,
           "max_dd_dkk": 2284.85,
           "costs_dkk": 849.65
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -1137.14,
+          "net_pnl": 933.35,
+          "projected_2yr_return_pct": 9.0,
+          "cagr_pct": 4.4,
+          "oos_net_pnl": 188.42,
+          "max_dd_dkk": 2284.85,
+          "costs_dkk": 847.81
         }
       ]
     },
@@ -173089,23 +173463,23 @@
       "rsi_thresh": 14.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T13:55:46.500628+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 3326.97,
+      "robust_score": 3297.57,
       "full_period": {
-        "final_equity": 14308.79,
-        "net_pnl": 4308.79,
-        "return_pct": 43.09,
-        "cagr_pct": 18.88,
-        "projected_2yr_return_pct": 41.33,
-        "projected_2yr_equity_dkk": 14133.0,
+        "final_equity": 14289.42,
+        "net_pnl": 4289.42,
+        "return_pct": 42.89,
+        "cagr_pct": 18.8,
+        "projected_2yr_return_pct": 41.15,
+        "projected_2yr_equity_dkk": 14115.0,
         "trades": 30,
         "win_rate": 46.7,
         "max_dd_dkk": 1446.73,
-        "costs_dkk": 974.33
+        "costs_dkk": 974.42
       },
       "train_70pct": {
         "final_equity": 12193.37,
@@ -173120,16 +173494,16 @@
         "costs_dkk": 678.9
       },
       "test_30pct_oos": {
-        "final_equity": 10809.17,
-        "net_pnl": 809.17,
-        "return_pct": 8.09,
-        "cagr_pct": 13.3,
-        "projected_2yr_return_pct": 28.37,
-        "projected_2yr_equity_dkk": 12837.0,
+        "final_equity": 10794.51,
+        "net_pnl": 794.51,
+        "return_pct": 7.95,
+        "cagr_pct": 13.06,
+        "projected_2yr_return_pct": 27.82,
+        "projected_2yr_equity_dkk": 12782.0,
         "trades": 12,
         "win_rate": 50.0,
         "max_dd_dkk": 900.82,
-        "costs_dkk": 368.92
+        "costs_dkk": 368.99
       },
       "evaluation_history": [
         {
@@ -173241,6 +173615,17 @@
           "oos_net_pnl": 809.17,
           "max_dd_dkk": 1446.73,
           "costs_dkk": 974.33
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 3297.57,
+          "net_pnl": 4289.42,
+          "projected_2yr_return_pct": 41.15,
+          "cagr_pct": 18.8,
+          "oos_net_pnl": 794.51,
+          "max_dd_dkk": 1446.73,
+          "costs_dkk": 974.42
         }
       ]
     },
@@ -173482,47 +173867,47 @@
       "rsi_thresh": 6.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T06:53:28.460114+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 3247.2,
+      "robust_score": 2927.99,
       "full_period": {
-        "final_equity": 14236.17,
-        "net_pnl": 4236.17,
-        "return_pct": 42.36,
-        "cagr_pct": 18.59,
-        "projected_2yr_return_pct": 40.64,
-        "projected_2yr_equity_dkk": 14064.0,
+        "final_equity": 14026.72,
+        "net_pnl": 4026.72,
+        "return_pct": 40.27,
+        "cagr_pct": 17.75,
+        "projected_2yr_return_pct": 38.64,
+        "projected_2yr_equity_dkk": 13864.0,
         "trades": 30,
-        "win_rate": 50.0,
-        "max_dd_dkk": 1501.97,
-        "costs_dkk": 956.47
+        "win_rate": 46.7,
+        "max_dd_dkk": 1501.98,
+        "costs_dkk": 957.54
       },
       "train_70pct": {
-        "final_equity": 12125.43,
-        "net_pnl": 2125.43,
+        "final_equity": 12125.44,
+        "net_pnl": 2125.44,
         "return_pct": 21.25,
         "cagr_pct": 14.23,
         "projected_2yr_return_pct": 30.49,
         "projected_2yr_equity_dkk": 13049.0,
         "trades": 22,
         "win_rate": 45.5,
-        "max_dd_dkk": 1501.97,
+        "max_dd_dkk": 1501.98,
         "costs_dkk": 675.97
       },
       "test_30pct_oos": {
-        "final_equity": 10854.24,
-        "net_pnl": 854.24,
-        "return_pct": 8.54,
-        "cagr_pct": 14.06,
-        "projected_2yr_return_pct": 30.1,
-        "projected_2yr_equity_dkk": 13010.0,
+        "final_equity": 10694.72,
+        "net_pnl": 694.72,
+        "return_pct": 6.95,
+        "cagr_pct": 11.38,
+        "projected_2yr_return_pct": 24.06,
+        "projected_2yr_equity_dkk": 12406.0,
         "trades": 12,
-        "win_rate": 58.3,
+        "win_rate": 50.0,
         "max_dd_dkk": 803.0,
-        "costs_dkk": 353.94
+        "costs_dkk": 354.75
       },
       "evaluation_history": [
         {
@@ -173557,6 +173942,17 @@
           "oos_net_pnl": 854.24,
           "max_dd_dkk": 1501.97,
           "costs_dkk": 956.47
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 2927.99,
+          "net_pnl": 4026.72,
+          "projected_2yr_return_pct": 38.64,
+          "cagr_pct": 17.75,
+          "oos_net_pnl": 694.72,
+          "max_dd_dkk": 1501.98,
+          "costs_dkk": 957.54
         }
       ]
     },
@@ -178344,12 +178740,12 @@
       "rsi_thresh": 12.5,
       "target_2yr_return_pct": 100.0,
       "origin": "EXPLORE_NEW",
-      "last_evaluated_at": "2026-12-06T06:53:28.460114+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "DEEP_DRAWDOWN",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": -3856.19,
+      "robust_score": -3993.16,
       "full_period": {
         "final_equity": 8316.83,
         "net_pnl": -1683.17,
@@ -178375,16 +178771,16 @@
         "costs_dkk": 1457.82
       },
       "test_30pct_oos": {
-        "final_equity": 11352.69,
-        "net_pnl": 1352.69,
-        "return_pct": 13.53,
-        "cagr_pct": 22.59,
-        "projected_2yr_return_pct": 50.27,
-        "projected_2yr_equity_dkk": 15027.0,
+        "final_equity": 11078.76,
+        "net_pnl": 1078.76,
+        "return_pct": 10.79,
+        "cagr_pct": 17.87,
+        "projected_2yr_return_pct": 38.94,
+        "projected_2yr_equity_dkk": 13894.0,
         "trades": 26,
-        "win_rate": 38.5,
+        "win_rate": 34.6,
         "max_dd_dkk": 1252.48,
-        "costs_dkk": 1014.87
+        "costs_dkk": 1016.26
       },
       "evaluation_history": [
         {
@@ -178417,6 +178813,17 @@
           "projected_2yr_return_pct": -16.3,
           "cagr_pct": -8.51,
           "oos_net_pnl": 1352.69,
+          "max_dd_dkk": 3156.76,
+          "costs_dkk": 1675.48
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -3993.16,
+          "net_pnl": -1683.17,
+          "projected_2yr_return_pct": -16.3,
+          "cagr_pct": -8.51,
+          "oos_net_pnl": 1078.76,
           "max_dd_dkk": 3156.76,
           "costs_dkk": 1675.48
         }
@@ -191526,47 +191933,47 @@
       "rsi_thresh": 15.0,
       "target_2yr_return_pct": 100.0,
       "origin": "EXPLORE_NEW",
-      "last_evaluated_at": "2026-12-05T02:28:20.479749+00:00",
-      "data_end_date": "2026-12-05",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
       "failure_reason": "DEEP_DRAWDOWN",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": -935.93,
+      "robust_score": -1627.85,
       "full_period": {
-        "final_equity": 10791.55,
-        "net_pnl": 791.55,
-        "return_pct": 7.92,
-        "cagr_pct": 3.75,
-        "projected_2yr_return_pct": 7.63,
-        "projected_2yr_equity_dkk": 10763.0,
+        "final_equity": 10375.0,
+        "net_pnl": 375.0,
+        "return_pct": 3.75,
+        "cagr_pct": 1.79,
+        "projected_2yr_return_pct": 3.62,
+        "projected_2yr_equity_dkk": 10362.0,
         "trades": 78,
-        "win_rate": 42.3,
+        "win_rate": 38.5,
         "max_dd_dkk": 2622.05,
-        "costs_dkk": 2077.85
+        "costs_dkk": 2079.96
       },
       "train_70pct": {
-        "final_equity": 9749.25,
-        "net_pnl": -250.75,
-        "return_pct": -2.51,
-        "cagr_pct": -1.74,
-        "projected_2yr_return_pct": -3.45,
-        "projected_2yr_equity_dkk": 9655.0,
+        "final_equity": 9937.38,
+        "net_pnl": -62.62,
+        "return_pct": -0.63,
+        "cagr_pct": -0.43,
+        "projected_2yr_return_pct": -0.86,
+        "projected_2yr_equity_dkk": 9914.0,
         "trades": 46,
         "win_rate": 41.3,
         "max_dd_dkk": 2062.82,
-        "costs_dkk": 1226.36
+        "costs_dkk": 1226.97
       },
       "test_30pct_oos": {
-        "final_equity": 11151.57,
-        "net_pnl": 1151.57,
-        "return_pct": 11.52,
-        "cagr_pct": 19.12,
-        "projected_2yr_return_pct": 41.89,
-        "projected_2yr_equity_dkk": 14189.0,
+        "final_equity": 10721.13,
+        "net_pnl": 721.13,
+        "return_pct": 7.21,
+        "cagr_pct": 11.82,
+        "projected_2yr_return_pct": 25.05,
+        "projected_2yr_equity_dkk": 12505.0,
         "trades": 32,
-        "win_rate": 43.8,
+        "win_rate": 34.4,
         "max_dd_dkk": 1045.8,
-        "costs_dkk": 877.43
+        "costs_dkk": 879.62
       },
       "evaluation_history": [
         {
@@ -191579,6 +191986,17 @@
           "oos_net_pnl": 1151.57,
           "max_dd_dkk": 2622.05,
           "costs_dkk": 2077.85
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -1627.85,
+          "net_pnl": 375.0,
+          "projected_2yr_return_pct": 3.62,
+          "cagr_pct": 1.79,
+          "oos_net_pnl": 721.13,
+          "max_dd_dkk": 2622.05,
+          "costs_dkk": 2079.96
         }
       ]
     },
@@ -192281,47 +192699,47 @@
       "rsi_thresh": 15.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T06:53:28.460114+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 2757.98,
+      "robust_score": 2249.37,
       "full_period": {
-        "final_equity": 13838.09,
-        "net_pnl": 3838.09,
-        "return_pct": 38.38,
-        "cagr_pct": 16.98,
-        "projected_2yr_return_pct": 36.84,
-        "projected_2yr_equity_dkk": 13684.0,
+        "final_equity": 13508.14,
+        "net_pnl": 3508.14,
+        "return_pct": 35.08,
+        "cagr_pct": 15.62,
+        "projected_2yr_return_pct": 33.69,
+        "projected_2yr_equity_dkk": 13369.0,
         "trades": 44,
         "win_rate": 43.2,
-        "max_dd_dkk": 1845.79,
-        "costs_dkk": 1112.01
+        "max_dd_dkk": 1845.8,
+        "costs_dkk": 1113.68
       },
       "train_70pct": {
-        "final_equity": 11936.21,
-        "net_pnl": 1936.21,
+        "final_equity": 11936.22,
+        "net_pnl": 1936.22,
         "return_pct": 19.36,
         "cagr_pct": 13.0,
         "projected_2yr_return_pct": 27.68,
         "projected_2yr_equity_dkk": 12768.0,
         "trades": 30,
         "win_rate": 43.3,
-        "max_dd_dkk": 1845.79,
+        "max_dd_dkk": 1845.8,
         "costs_dkk": 749.68
       },
       "test_30pct_oos": {
-        "final_equity": 11026.64,
-        "net_pnl": 1026.64,
-        "return_pct": 10.27,
-        "cagr_pct": 16.98,
-        "projected_2yr_return_pct": 36.85,
-        "projected_2yr_equity_dkk": 13685.0,
+        "final_equity": 10763.82,
+        "net_pnl": 763.82,
+        "return_pct": 7.64,
+        "cagr_pct": 12.54,
+        "projected_2yr_return_pct": 26.65,
+        "projected_2yr_equity_dkk": 12665.0,
         "trades": 14,
         "win_rate": 42.9,
         "max_dd_dkk": 1209.0,
-        "costs_dkk": 354.47
+        "costs_dkk": 355.8
       },
       "evaluation_history": [
         {
@@ -192378,6 +192796,17 @@
           "oos_net_pnl": 1026.64,
           "max_dd_dkk": 1845.79,
           "costs_dkk": 1112.01
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 2249.37,
+          "net_pnl": 3508.14,
+          "projected_2yr_return_pct": 33.69,
+          "cagr_pct": 15.62,
+          "oos_net_pnl": 763.82,
+          "max_dd_dkk": 1845.8,
+          "costs_dkk": 1113.68
         }
       ]
     },
@@ -197717,47 +198146,47 @@
       "rsi_thresh": 15.0,
       "target_2yr_return_pct": 100.0,
       "origin": "EXPLORE_NEW",
-      "last_evaluated_at": "2026-12-05T05:51:45.529910+00:00",
-      "data_end_date": "2026-12-05",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": -322.63,
+      "robust_score": -943.21,
       "full_period": {
-        "final_equity": 11448.91,
-        "net_pnl": 1448.91,
-        "return_pct": 14.49,
-        "cagr_pct": 6.75,
-        "projected_2yr_return_pct": 13.96,
-        "projected_2yr_equity_dkk": 11396.0,
+        "final_equity": 11060.81,
+        "net_pnl": 1060.81,
+        "return_pct": 10.61,
+        "cagr_pct": 4.99,
+        "projected_2yr_return_pct": 10.22,
+        "projected_2yr_equity_dkk": 11022.0,
         "trades": 71,
         "win_rate": 40.8,
         "max_dd_dkk": 1954.62,
-        "costs_dkk": 2002.51
+        "costs_dkk": 2004.48
       },
       "train_70pct": {
-        "final_equity": 11062.74,
-        "net_pnl": 1062.74,
-        "return_pct": 10.63,
-        "cagr_pct": 7.22,
-        "projected_2yr_return_pct": 14.97,
-        "projected_2yr_equity_dkk": 11497.0,
+        "final_equity": 11350.26,
+        "net_pnl": 1350.26,
+        "return_pct": 13.5,
+        "cagr_pct": 9.14,
+        "projected_2yr_return_pct": 19.11,
+        "projected_2yr_equity_dkk": 11911.0,
         "trades": 43,
         "win_rate": 41.9,
         "max_dd_dkk": 1798.52,
-        "costs_dkk": 1207.21
+        "costs_dkk": 1208.0
       },
       "test_30pct_oos": {
-        "final_equity": 10406.36,
-        "net_pnl": 406.36,
-        "return_pct": 4.06,
-        "cagr_pct": 6.6,
-        "projected_2yr_return_pct": 13.64,
-        "projected_2yr_equity_dkk": 11364.0,
+        "final_equity": 10053.6,
+        "net_pnl": 53.6,
+        "return_pct": 0.54,
+        "cagr_pct": 0.86,
+        "projected_2yr_return_pct": 1.73,
+        "projected_2yr_equity_dkk": 10173.0,
         "trades": 28,
         "win_rate": 39.3,
         "max_dd_dkk": 1368.75,
-        "costs_dkk": 731.02
+        "costs_dkk": 732.81
       },
       "evaluation_history": [
         {
@@ -197770,6 +198199,17 @@
           "oos_net_pnl": 406.36,
           "max_dd_dkk": 1954.62,
           "costs_dkk": 2002.51
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -943.21,
+          "net_pnl": 1060.81,
+          "projected_2yr_return_pct": 10.22,
+          "cagr_pct": 4.99,
+          "oos_net_pnl": 53.6,
+          "max_dd_dkk": 1954.62,
+          "costs_dkk": 2004.48
         }
       ]
     },
@@ -198922,23 +199362,23 @@
       "rsi_thresh": 11.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T03:48:52.232861+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 3174.9,
+      "robust_score": 2866.77,
       "full_period": {
-        "final_equity": 14015.33,
-        "net_pnl": 4015.33,
-        "return_pct": 40.15,
-        "cagr_pct": 17.7,
-        "projected_2yr_return_pct": 38.53,
-        "projected_2yr_equity_dkk": 13853.0,
+        "final_equity": 13817.79,
+        "net_pnl": 3817.79,
+        "return_pct": 38.18,
+        "cagr_pct": 16.9,
+        "projected_2yr_return_pct": 36.65,
+        "projected_2yr_equity_dkk": 13665.0,
         "trades": 53,
         "win_rate": 35.8,
         "max_dd_dkk": 1575.14,
-        "costs_dkk": 1189.62
+        "costs_dkk": 1190.63
       },
       "train_70pct": {
         "final_equity": 11835.2,
@@ -198953,16 +199393,16 @@
         "costs_dkk": 813.16
       },
       "test_30pct_oos": {
-        "final_equity": 11265.83,
-        "net_pnl": 1265.83,
-        "return_pct": 12.66,
-        "cagr_pct": 21.08,
-        "projected_2yr_return_pct": 46.61,
-        "projected_2yr_equity_dkk": 14661.0,
+        "final_equity": 11101.06,
+        "net_pnl": 1101.06,
+        "return_pct": 11.01,
+        "cagr_pct": 18.25,
+        "projected_2yr_return_pct": 39.84,
+        "projected_2yr_equity_dkk": 13984.0,
         "trades": 21,
         "win_rate": 38.1,
         "max_dd_dkk": 1143.88,
-        "costs_dkk": 425.29
+        "costs_dkk": 426.12
       },
       "evaluation_history": [
         {
@@ -198997,6 +199437,17 @@
           "oos_net_pnl": 1265.83,
           "max_dd_dkk": 1575.14,
           "costs_dkk": 1189.62
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 2866.77,
+          "net_pnl": 3817.79,
+          "projected_2yr_return_pct": 36.65,
+          "cagr_pct": 16.9,
+          "oos_net_pnl": 1101.06,
+          "max_dd_dkk": 1575.14,
+          "costs_dkk": 1190.63
         }
       ]
     },
@@ -202997,23 +203448,23 @@
       "rsi_thresh": 17.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T16:38:00.275358+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -4352.01,
+      "robust_score": -4083.61,
       "full_period": {
-        "final_equity": 8679.16,
-        "net_pnl": -1320.84,
-        "return_pct": -13.21,
-        "cagr_pct": -6.61,
-        "projected_2yr_return_pct": -12.78,
-        "projected_2yr_equity_dkk": 8722.0,
+        "final_equity": 8840.86,
+        "net_pnl": -1159.14,
+        "return_pct": -11.59,
+        "cagr_pct": -5.77,
+        "projected_2yr_return_pct": -11.21,
+        "projected_2yr_equity_dkk": 8879.0,
         "trades": 65,
         "win_rate": 33.8,
         "max_dd_dkk": 2294.1,
-        "costs_dkk": 1393.81
+        "costs_dkk": 1392.99
       },
       "train_70pct": {
         "final_equity": 9172.08,
@@ -203028,16 +203479,16 @@
         "costs_dkk": 984.65
       },
       "test_30pct_oos": {
-        "final_equity": 8926.92,
-        "net_pnl": -1073.08,
-        "return_pct": -10.73,
-        "cagr_pct": -16.66,
-        "projected_2yr_return_pct": -30.54,
-        "projected_2yr_equity_dkk": 6946.0,
+        "final_equity": 9093.24,
+        "net_pnl": -906.76,
+        "return_pct": -9.07,
+        "cagr_pct": -14.15,
+        "projected_2yr_return_pct": -26.3,
+        "projected_2yr_equity_dkk": 7370.0,
         "trades": 28,
         "win_rate": 32.1,
-        "max_dd_dkk": 1119.39,
-        "costs_dkk": 581.92
+        "max_dd_dkk": 1084.67,
+        "costs_dkk": 581.07
       },
       "evaluation_history": [
         {
@@ -203105,6 +203556,17 @@
           "oos_net_pnl": -1073.08,
           "max_dd_dkk": 2294.1,
           "costs_dkk": 1393.81
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -4083.61,
+          "net_pnl": -1159.14,
+          "projected_2yr_return_pct": -11.21,
+          "cagr_pct": -5.77,
+          "oos_net_pnl": -906.76,
+          "max_dd_dkk": 2294.1,
+          "costs_dkk": 1392.99
         }
       ]
     },
@@ -204601,47 +205063,47 @@
       "rsi_thresh": 15.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T18:36:44.959036+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -3535.24,
+      "robust_score": -3490.84,
       "full_period": {
-        "final_equity": 9185.83,
-        "net_pnl": -814.17,
-        "return_pct": -8.14,
-        "cagr_pct": -4.02,
-        "projected_2yr_return_pct": -7.87,
-        "projected_2yr_equity_dkk": 9213.0,
+        "final_equity": 9212.75,
+        "net_pnl": -787.25,
+        "return_pct": -7.87,
+        "cagr_pct": -3.88,
+        "projected_2yr_return_pct": -7.61,
+        "projected_2yr_equity_dkk": 9239.0,
         "trades": 54,
         "win_rate": 37.0,
         "max_dd_dkk": 2115.28,
-        "costs_dkk": 1301.34
+        "costs_dkk": 1301.21
       },
       "train_70pct": {
-        "final_equity": 9280.25,
-        "net_pnl": -719.75,
+        "final_equity": 9280.26,
+        "net_pnl": -719.74,
         "return_pct": -7.2,
         "cagr_pct": -5.03,
         "projected_2yr_return_pct": -9.8,
         "projected_2yr_equity_dkk": 9020.0,
         "trades": 35,
         "win_rate": 37.1,
-        "max_dd_dkk": 2043.33,
+        "max_dd_dkk": 2043.32,
         "costs_dkk": 946.23
       },
       "test_30pct_oos": {
-        "final_equity": 9274.65,
-        "net_pnl": -725.35,
-        "return_pct": -7.25,
-        "cagr_pct": -11.38,
-        "projected_2yr_return_pct": -21.47,
-        "projected_2yr_equity_dkk": 7853.0,
+        "final_equity": 9301.82,
+        "net_pnl": -698.18,
+        "return_pct": -6.98,
+        "cagr_pct": -10.97,
+        "projected_2yr_return_pct": -20.73,
+        "projected_2yr_equity_dkk": 7927.0,
         "trades": 22,
         "win_rate": 36.4,
         "max_dd_dkk": 1070.71,
-        "costs_dkk": 545.02
+        "costs_dkk": 544.88
       },
       "evaluation_history": [
         {
@@ -204731,6 +205193,17 @@
           "oos_net_pnl": -725.35,
           "max_dd_dkk": 2115.28,
           "costs_dkk": 1301.34
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -3490.84,
+          "net_pnl": -787.25,
+          "projected_2yr_return_pct": -7.61,
+          "cagr_pct": -3.88,
+          "oos_net_pnl": -698.18,
+          "max_dd_dkk": 2115.28,
+          "costs_dkk": 1301.21
         }
       ]
     },
@@ -204746,27 +205219,27 @@
       "rsi_thresh": 17.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T17:36:44.539886+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -2661.89,
+      "robust_score": -2570.72,
       "full_period": {
-        "final_equity": 9774.45,
-        "net_pnl": -225.55,
-        "return_pct": -2.26,
-        "cagr_pct": -1.1,
-        "projected_2yr_return_pct": -2.18,
-        "projected_2yr_equity_dkk": 9782.0,
+        "final_equity": 9830.45,
+        "net_pnl": -169.55,
+        "return_pct": -1.7,
+        "cagr_pct": -0.82,
+        "projected_2yr_return_pct": -1.64,
+        "projected_2yr_equity_dkk": 9836.0,
         "trades": 39,
         "win_rate": 41.0,
         "max_dd_dkk": 1795.73,
-        "costs_dkk": 1155.4
+        "costs_dkk": 1155.11
       },
       "train_70pct": {
-        "final_equity": 9671.79,
-        "net_pnl": -328.21,
+        "final_equity": 9671.8,
+        "net_pnl": -328.2,
         "return_pct": -3.28,
         "cagr_pct": -2.28,
         "projected_2yr_return_pct": -4.5,
@@ -204777,16 +205250,16 @@
         "costs_dkk": 847.79
       },
       "test_30pct_oos": {
-        "final_equity": 9449.74,
-        "net_pnl": -550.26,
-        "return_pct": -5.5,
-        "cagr_pct": -8.68,
-        "projected_2yr_return_pct": -16.61,
-        "projected_2yr_equity_dkk": 8339.0,
+        "final_equity": 9503.88,
+        "net_pnl": -496.12,
+        "return_pct": -4.96,
+        "cagr_pct": -7.84,
+        "projected_2yr_return_pct": -15.07,
+        "projected_2yr_equity_dkk": 8493.0,
         "trades": 16,
         "win_rate": 43.8,
         "max_dd_dkk": 1130.37,
-        "costs_dkk": 525.99
+        "costs_dkk": 525.72
       },
       "evaluation_history": [
         {
@@ -204865,6 +205338,17 @@
           "oos_net_pnl": -550.26,
           "max_dd_dkk": 1795.73,
           "costs_dkk": 1155.4
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -2570.72,
+          "net_pnl": -169.55,
+          "projected_2yr_return_pct": -1.64,
+          "cagr_pct": -0.82,
+          "oos_net_pnl": -496.12,
+          "max_dd_dkk": 1795.73,
+          "costs_dkk": 1155.11
         }
       ]
     },
@@ -205297,23 +205781,23 @@
       "rsi_thresh": 11.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T16:38:00.275358+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -4352.01,
+      "robust_score": -4083.61,
       "full_period": {
-        "final_equity": 8679.16,
-        "net_pnl": -1320.84,
-        "return_pct": -13.21,
-        "cagr_pct": -6.61,
-        "projected_2yr_return_pct": -12.78,
-        "projected_2yr_equity_dkk": 8722.0,
+        "final_equity": 8840.86,
+        "net_pnl": -1159.14,
+        "return_pct": -11.59,
+        "cagr_pct": -5.77,
+        "projected_2yr_return_pct": -11.21,
+        "projected_2yr_equity_dkk": 8879.0,
         "trades": 65,
         "win_rate": 33.8,
         "max_dd_dkk": 2294.1,
-        "costs_dkk": 1393.81
+        "costs_dkk": 1392.99
       },
       "train_70pct": {
         "final_equity": 9172.08,
@@ -205328,16 +205812,16 @@
         "costs_dkk": 984.65
       },
       "test_30pct_oos": {
-        "final_equity": 8926.92,
-        "net_pnl": -1073.08,
-        "return_pct": -10.73,
-        "cagr_pct": -16.66,
-        "projected_2yr_return_pct": -30.54,
-        "projected_2yr_equity_dkk": 6946.0,
+        "final_equity": 9093.24,
+        "net_pnl": -906.76,
+        "return_pct": -9.07,
+        "cagr_pct": -14.15,
+        "projected_2yr_return_pct": -26.3,
+        "projected_2yr_equity_dkk": 7370.0,
         "trades": 28,
         "win_rate": 32.1,
-        "max_dd_dkk": 1119.39,
-        "costs_dkk": 581.92
+        "max_dd_dkk": 1084.67,
+        "costs_dkk": 581.07
       },
       "evaluation_history": [
         {
@@ -205383,6 +205867,17 @@
           "oos_net_pnl": -1073.08,
           "max_dd_dkk": 2294.1,
           "costs_dkk": 1393.81
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -4083.61,
+          "net_pnl": -1159.14,
+          "projected_2yr_return_pct": -11.21,
+          "cagr_pct": -5.77,
+          "oos_net_pnl": -906.76,
+          "max_dd_dkk": 2294.1,
+          "costs_dkk": 1392.99
         }
       ]
     },
@@ -209802,47 +210297,47 @@
       "rsi_thresh": 12.5,
       "target_2yr_return_pct": 100.0,
       "origin": "EXPLORE_NEW",
-      "last_evaluated_at": "2026-12-05T14:45:20.999721+00:00",
-      "data_end_date": "2026-12-05",
-      "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
-      "oos_verified": true,
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
+      "failure_reason": "OOS_FAIL",
+      "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -583.98,
+      "robust_score": -1024.55,
       "full_period": {
-        "final_equity": 11214.5,
-        "net_pnl": 1214.5,
-        "return_pct": 12.14,
-        "cagr_pct": 5.69,
-        "projected_2yr_return_pct": 11.7,
-        "projected_2yr_equity_dkk": 11170.0,
+        "final_equity": 10937.69,
+        "net_pnl": 937.69,
+        "return_pct": 9.38,
+        "cagr_pct": 4.42,
+        "projected_2yr_return_pct": 9.04,
+        "projected_2yr_equity_dkk": 10904.0,
         "trades": 71,
-        "win_rate": 45.1,
+        "win_rate": 42.3,
         "max_dd_dkk": 1406.2,
-        "costs_dkk": 1493.68
+        "costs_dkk": 1495.09
       },
       "train_70pct": {
-        "final_equity": 11359.47,
-        "net_pnl": 1359.47,
-        "return_pct": 13.59,
-        "cagr_pct": 9.2,
-        "projected_2yr_return_pct": 19.24,
-        "projected_2yr_equity_dkk": 11924.0,
+        "final_equity": 11362.36,
+        "net_pnl": 1362.36,
+        "return_pct": 13.62,
+        "cagr_pct": 9.22,
+        "projected_2yr_return_pct": 19.29,
+        "projected_2yr_equity_dkk": 11929.0,
         "trades": 43,
         "win_rate": 44.2,
         "max_dd_dkk": 1406.2,
-        "costs_dkk": 867.33
+        "costs_dkk": 868.04
       },
       "test_30pct_oos": {
-        "final_equity": 10036.38,
-        "net_pnl": 36.38,
-        "return_pct": 0.36,
-        "cagr_pct": 0.58,
-        "projected_2yr_return_pct": 1.17,
-        "projected_2yr_equity_dkk": 10117.0,
+        "final_equity": 9788.65,
+        "net_pnl": -211.35,
+        "return_pct": -2.11,
+        "cagr_pct": -3.37,
+        "projected_2yr_return_pct": -6.63,
+        "projected_2yr_equity_dkk": 9337.0,
         "trades": 28,
-        "win_rate": 46.4,
+        "win_rate": 39.3,
         "max_dd_dkk": 786.91,
-        "costs_dkk": 562.04
+        "costs_dkk": 563.3
       },
       "evaluation_history": [
         {
@@ -209866,6 +210361,17 @@
           "oos_net_pnl": 36.38,
           "max_dd_dkk": 1406.2,
           "costs_dkk": 1493.68
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -1024.55,
+          "net_pnl": 937.69,
+          "projected_2yr_return_pct": 9.04,
+          "cagr_pct": 4.42,
+          "oos_net_pnl": -211.35,
+          "max_dd_dkk": 1406.2,
+          "costs_dkk": 1495.09
         }
       ]
     },
@@ -212339,47 +212845,47 @@
       "rsi_thresh": 7.5,
       "target_2yr_return_pct": 100.0,
       "origin": "EXPLORE_NEW",
-      "last_evaluated_at": "2026-12-06T17:36:44.539886+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "OOS_FAIL",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -1521.38,
+      "robust_score": -1449.78,
       "full_period": {
-        "final_equity": 10590.37,
-        "net_pnl": 590.37,
-        "return_pct": 5.9,
-        "cagr_pct": 2.81,
-        "projected_2yr_return_pct": 5.69,
-        "projected_2yr_equity_dkk": 10569.0,
+        "final_equity": 10634.77,
+        "net_pnl": 634.77,
+        "return_pct": 6.35,
+        "cagr_pct": 3.02,
+        "projected_2yr_return_pct": 6.12,
+        "projected_2yr_equity_dkk": 10612.0,
         "trades": 68,
         "win_rate": 41.2,
-        "max_dd_dkk": 1832.95,
-        "costs_dkk": 1507.01
+        "max_dd_dkk": 1832.92,
+        "costs_dkk": 1506.79
       },
       "train_70pct": {
-        "final_equity": 11045.93,
-        "net_pnl": 1045.93,
+        "final_equity": 11045.91,
+        "net_pnl": 1045.91,
         "return_pct": 10.46,
         "cagr_pct": 7.11,
         "projected_2yr_return_pct": 14.72,
         "projected_2yr_equity_dkk": 11472.0,
         "trades": 40,
         "win_rate": 40.0,
-        "max_dd_dkk": 1832.95,
+        "max_dd_dkk": 1832.92,
         "costs_dkk": 904.85
       },
       "test_30pct_oos": {
-        "final_equity": 9888.87,
-        "net_pnl": -111.13,
-        "return_pct": -1.11,
-        "cagr_pct": -1.78,
-        "projected_2yr_return_pct": -3.52,
-        "projected_2yr_equity_dkk": 9648.0,
+        "final_equity": 9930.34,
+        "net_pnl": -69.66,
+        "return_pct": -0.7,
+        "cagr_pct": -1.12,
+        "projected_2yr_return_pct": -2.22,
+        "projected_2yr_equity_dkk": 9778.0,
         "trades": 28,
         "win_rate": 42.9,
-        "max_dd_dkk": 712.05,
-        "costs_dkk": 567.51
+        "max_dd_dkk": 702.4,
+        "costs_dkk": 567.3
       },
       "evaluation_history": [
         {
@@ -212403,6 +212909,17 @@
           "oos_net_pnl": -111.13,
           "max_dd_dkk": 1832.95,
           "costs_dkk": 1507.01
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -1449.78,
+          "net_pnl": 634.77,
+          "projected_2yr_return_pct": 6.12,
+          "cagr_pct": 3.02,
+          "oos_net_pnl": -69.66,
+          "max_dd_dkk": 1832.92,
+          "costs_dkk": 1506.79
         }
       ]
     },
@@ -212734,23 +213251,23 @@
       "rsi_thresh": 11.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T16:38:00.275358+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 1284.57,
+      "robust_score": 1430.44,
       "full_period": {
-        "final_equity": 12949.05,
-        "net_pnl": 2949.05,
-        "return_pct": 29.49,
-        "cagr_pct": 13.29,
-        "projected_2yr_return_pct": 28.34,
-        "projected_2yr_equity_dkk": 12834.0,
+        "final_equity": 13044.15,
+        "net_pnl": 3044.15,
+        "return_pct": 30.44,
+        "cagr_pct": 13.69,
+        "projected_2yr_return_pct": 29.25,
+        "projected_2yr_equity_dkk": 12925.0,
         "trades": 30,
         "win_rate": 46.7,
         "max_dd_dkk": 1843.23,
-        "costs_dkk": 991.08
+        "costs_dkk": 990.6
       },
       "train_70pct": {
         "final_equity": 12010.62,
@@ -212765,16 +213282,16 @@
         "costs_dkk": 674.44
       },
       "test_30pct_oos": {
-        "final_equity": 10111.11,
-        "net_pnl": 111.11,
-        "return_pct": 1.11,
-        "cagr_pct": 1.79,
-        "projected_2yr_return_pct": 3.61,
-        "projected_2yr_equity_dkk": 10361.0,
+        "final_equity": 10185.35,
+        "net_pnl": 185.35,
+        "return_pct": 1.85,
+        "cagr_pct": 2.99,
+        "projected_2yr_return_pct": 6.07,
+        "projected_2yr_equity_dkk": 10607.0,
         "trades": 11,
         "win_rate": 45.5,
         "max_dd_dkk": 1176.65,
-        "costs_dkk": 347.28
+        "costs_dkk": 346.9
       },
       "evaluation_history": [
         {
@@ -212831,6 +213348,17 @@
           "oos_net_pnl": 111.11,
           "max_dd_dkk": 1843.23,
           "costs_dkk": 991.08
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 1430.44,
+          "net_pnl": 3044.15,
+          "projected_2yr_return_pct": 29.25,
+          "cagr_pct": 13.69,
+          "oos_net_pnl": 185.35,
+          "max_dd_dkk": 1843.23,
+          "costs_dkk": 990.6
         }
       ]
     },
@@ -213151,47 +213679,47 @@
       "rsi_thresh": 17.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T18:36:44.959036+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 1557.47,
+      "robust_score": 1601.66,
       "full_period": {
-        "final_equity": 13025.96,
-        "net_pnl": 3025.96,
-        "return_pct": 30.26,
-        "cagr_pct": 13.61,
-        "projected_2yr_return_pct": 29.08,
-        "projected_2yr_equity_dkk": 12908.0,
+        "final_equity": 13054.58,
+        "net_pnl": 3054.58,
+        "return_pct": 30.55,
+        "cagr_pct": 13.73,
+        "projected_2yr_return_pct": 29.35,
+        "projected_2yr_equity_dkk": 12935.0,
         "trades": 52,
         "win_rate": 38.5,
         "max_dd_dkk": 1845.8,
-        "costs_dkk": 1157.64
+        "costs_dkk": 1157.49
       },
       "train_70pct": {
-        "final_equity": 11797.81,
-        "net_pnl": 1797.81,
+        "final_equity": 11797.82,
+        "net_pnl": 1797.82,
         "return_pct": 17.98,
         "cagr_pct": 12.09,
-        "projected_2yr_return_pct": 25.64,
-        "projected_2yr_equity_dkk": 12564.0,
+        "projected_2yr_return_pct": 25.65,
+        "projected_2yr_equity_dkk": 12565.0,
         "trades": 34,
         "win_rate": 38.2,
         "max_dd_dkk": 1845.8,
         "costs_dkk": 788.04
       },
       "test_30pct_oos": {
-        "final_equity": 10482.68,
-        "net_pnl": 482.68,
-        "return_pct": 4.83,
-        "cagr_pct": 7.86,
-        "projected_2yr_return_pct": 16.34,
-        "projected_2yr_equity_dkk": 11634.0,
+        "final_equity": 10505.72,
+        "net_pnl": 505.72,
+        "return_pct": 5.06,
+        "cagr_pct": 8.24,
+        "projected_2yr_return_pct": 17.16,
+        "projected_2yr_equity_dkk": 11716.0,
         "trades": 18,
         "win_rate": 38.9,
         "max_dd_dkk": 1410.39,
-        "costs_dkk": 365.0
+        "costs_dkk": 364.88
       },
       "evaluation_history": [
         {
@@ -213248,6 +213776,17 @@
           "oos_net_pnl": 482.68,
           "max_dd_dkk": 1845.8,
           "costs_dkk": 1157.64
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 1601.66,
+          "net_pnl": 3054.58,
+          "projected_2yr_return_pct": 29.35,
+          "cagr_pct": 13.73,
+          "oos_net_pnl": 505.72,
+          "max_dd_dkk": 1845.8,
+          "costs_dkk": 1157.49
         }
       ]
     },
@@ -214959,27 +215498,27 @@
       "rsi_thresh": 17.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T18:36:44.959036+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 2204.12,
+      "robust_score": 2249.37,
       "full_period": {
-        "final_equity": 13478.79,
-        "net_pnl": 3478.79,
-        "return_pct": 34.79,
-        "cagr_pct": 15.5,
-        "projected_2yr_return_pct": 33.41,
-        "projected_2yr_equity_dkk": 13341.0,
+        "final_equity": 13508.14,
+        "net_pnl": 3508.14,
+        "return_pct": 35.08,
+        "cagr_pct": 15.62,
+        "projected_2yr_return_pct": 33.69,
+        "projected_2yr_equity_dkk": 13369.0,
         "trades": 44,
         "win_rate": 43.2,
         "max_dd_dkk": 1845.8,
-        "costs_dkk": 1113.83
+        "costs_dkk": 1113.68
       },
       "train_70pct": {
-        "final_equity": 11936.21,
-        "net_pnl": 1936.21,
+        "final_equity": 11936.22,
+        "net_pnl": 1936.22,
         "return_pct": 19.36,
         "cagr_pct": 13.0,
         "projected_2yr_return_pct": 27.68,
@@ -214990,16 +215529,16 @@
         "costs_dkk": 749.68
       },
       "test_30pct_oos": {
-        "final_equity": 10740.43,
-        "net_pnl": 740.43,
-        "return_pct": 7.4,
-        "cagr_pct": 12.15,
-        "projected_2yr_return_pct": 25.77,
-        "projected_2yr_equity_dkk": 12577.0,
+        "final_equity": 10763.82,
+        "net_pnl": 763.82,
+        "return_pct": 7.64,
+        "cagr_pct": 12.54,
+        "projected_2yr_return_pct": 26.65,
+        "projected_2yr_equity_dkk": 12665.0,
         "trades": 14,
         "win_rate": 42.9,
         "max_dd_dkk": 1209.0,
-        "costs_dkk": 355.92
+        "costs_dkk": 355.8
       },
       "evaluation_history": [
         {
@@ -215067,6 +215606,17 @@
           "oos_net_pnl": 740.43,
           "max_dd_dkk": 1845.8,
           "costs_dkk": 1113.83
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 2249.37,
+          "net_pnl": 3508.14,
+          "projected_2yr_return_pct": 33.69,
+          "cagr_pct": 15.62,
+          "oos_net_pnl": 763.82,
+          "max_dd_dkk": 1845.8,
+          "costs_dkk": 1113.68
         }
       ]
     },
@@ -216541,8 +217091,8 @@
       "rsi_thresh": 17.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-05T18:39:53.888966+00:00",
-      "data_end_date": "2026-12-05",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
       "failure_reason": "OOS_FAIL",
       "oos_verified": false,
       "doubles_in_2yr": false,
@@ -216560,16 +217110,16 @@
         "costs_dkk": 957.52
       },
       "train_70pct": {
-        "final_equity": 10274.91,
-        "net_pnl": 274.91,
-        "return_pct": 2.75,
-        "cagr_pct": 1.89,
-        "projected_2yr_return_pct": 3.82,
-        "projected_2yr_equity_dkk": 10382.0,
+        "final_equity": 10316.96,
+        "net_pnl": 316.96,
+        "return_pct": 3.17,
+        "cagr_pct": 2.18,
+        "projected_2yr_return_pct": 4.4,
+        "projected_2yr_equity_dkk": 10440.0,
         "trades": 20,
         "win_rate": 55.0,
         "max_dd_dkk": 1424.03,
-        "costs_dkk": 625.74
+        "costs_dkk": 625.77
       },
       "test_30pct_oos": {
         "final_equity": 9663.16,
@@ -216598,6 +217148,17 @@
         {
           "evaluated_at": "2026-12-05T18:39:53.888966+00:00",
           "data_end_date": "2026-12-05",
+          "robust_score": -2154.05,
+          "net_pnl": 11.13,
+          "projected_2yr_return_pct": 0.11,
+          "cagr_pct": 0.05,
+          "oos_net_pnl": -336.84,
+          "max_dd_dkk": 1424.03,
+          "costs_dkk": 957.52
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
           "robust_score": -2154.05,
           "net_pnl": 11.13,
           "projected_2yr_return_pct": 0.11,
@@ -218415,47 +218976,47 @@
       "rsi_thresh": 20.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-05T17:39:10.907946+00:00",
-      "data_end_date": "2026-12-05",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
       "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -2844.43,
+      "robust_score": -3490.84,
       "full_period": {
-        "final_equity": 9604.52,
-        "net_pnl": -395.48,
-        "return_pct": -3.95,
-        "cagr_pct": -1.93,
-        "projected_2yr_return_pct": -3.82,
-        "projected_2yr_equity_dkk": 9618.0,
+        "final_equity": 9212.75,
+        "net_pnl": -787.25,
+        "return_pct": -7.87,
+        "cagr_pct": -3.88,
+        "projected_2yr_return_pct": -7.61,
+        "projected_2yr_equity_dkk": 9239.0,
         "trades": 54,
-        "win_rate": 40.7,
+        "win_rate": 37.0,
         "max_dd_dkk": 2115.28,
-        "costs_dkk": 1299.22
+        "costs_dkk": 1301.21
       },
       "train_70pct": {
-        "final_equity": 9080.41,
-        "net_pnl": -919.59,
-        "return_pct": -9.2,
-        "cagr_pct": -6.44,
-        "projected_2yr_return_pct": -12.47,
-        "projected_2yr_equity_dkk": 8753.0,
+        "final_equity": 9280.26,
+        "net_pnl": -719.74,
+        "return_pct": -7.2,
+        "cagr_pct": -5.03,
+        "projected_2yr_return_pct": -9.8,
+        "projected_2yr_equity_dkk": 9020.0,
         "trades": 35,
         "win_rate": 37.1,
-        "max_dd_dkk": 2043.33,
-        "costs_dkk": 945.63
+        "max_dd_dkk": 2043.32,
+        "costs_dkk": 946.23
       },
       "test_30pct_oos": {
-        "final_equity": 9697.39,
-        "net_pnl": -302.61,
-        "return_pct": -3.03,
-        "cagr_pct": -4.81,
-        "projected_2yr_return_pct": -9.39,
-        "projected_2yr_equity_dkk": 9061.0,
+        "final_equity": 9301.82,
+        "net_pnl": -698.18,
+        "return_pct": -6.98,
+        "cagr_pct": -10.97,
+        "projected_2yr_return_pct": -20.73,
+        "projected_2yr_equity_dkk": 7927.0,
         "trades": 22,
-        "win_rate": 45.5,
+        "win_rate": 36.4,
         "max_dd_dkk": 1070.71,
-        "costs_dkk": 542.87
+        "costs_dkk": 544.88
       },
       "evaluation_history": [
         {
@@ -218468,6 +219029,17 @@
           "oos_net_pnl": -302.61,
           "max_dd_dkk": 2115.28,
           "costs_dkk": 1299.22
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -3490.84,
+          "net_pnl": -787.25,
+          "projected_2yr_return_pct": -7.61,
+          "cagr_pct": -3.88,
+          "oos_net_pnl": -698.18,
+          "max_dd_dkk": 2115.28,
+          "costs_dkk": 1301.21
         }
       ]
     },
@@ -219633,23 +220205,23 @@
       "rsi_thresh": 20.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T12:45:47.876870+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 1525.23,
+      "robust_score": 1601.66,
       "full_period": {
-        "final_equity": 13005.11,
-        "net_pnl": 3005.11,
-        "return_pct": 30.05,
-        "cagr_pct": 13.52,
-        "projected_2yr_return_pct": 28.88,
-        "projected_2yr_equity_dkk": 12888.0,
+        "final_equity": 13054.58,
+        "net_pnl": 3054.58,
+        "return_pct": 30.55,
+        "cagr_pct": 13.73,
+        "projected_2yr_return_pct": 29.35,
+        "projected_2yr_equity_dkk": 12935.0,
         "trades": 52,
         "win_rate": 38.5,
-        "max_dd_dkk": 1845.79,
-        "costs_dkk": 1157.74
+        "max_dd_dkk": 1845.8,
+        "costs_dkk": 1157.49
       },
       "train_70pct": {
         "final_equity": 11797.82,
@@ -219660,20 +220232,20 @@
         "projected_2yr_equity_dkk": 12565.0,
         "trades": 34,
         "win_rate": 38.2,
-        "max_dd_dkk": 1845.79,
+        "max_dd_dkk": 1845.8,
         "costs_dkk": 788.04
       },
       "test_30pct_oos": {
-        "final_equity": 10465.9,
-        "net_pnl": 465.9,
-        "return_pct": 4.66,
-        "cagr_pct": 7.58,
-        "projected_2yr_return_pct": 15.74,
-        "projected_2yr_equity_dkk": 11574.0,
+        "final_equity": 10505.72,
+        "net_pnl": 505.72,
+        "return_pct": 5.06,
+        "cagr_pct": 8.24,
+        "projected_2yr_return_pct": 17.16,
+        "projected_2yr_equity_dkk": 11716.0,
         "trades": 18,
         "win_rate": 38.9,
         "max_dd_dkk": 1410.39,
-        "costs_dkk": 365.08
+        "costs_dkk": 364.88
       },
       "evaluation_history": [
         {
@@ -219719,6 +220291,17 @@
           "oos_net_pnl": 465.9,
           "max_dd_dkk": 1845.79,
           "costs_dkk": 1157.74
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 1601.66,
+          "net_pnl": 3054.58,
+          "projected_2yr_return_pct": 29.35,
+          "cagr_pct": 13.73,
+          "oos_net_pnl": 505.72,
+          "max_dd_dkk": 1845.8,
+          "costs_dkk": 1157.49
         }
       ]
     },
@@ -220759,47 +221342,47 @@
       "rsi_thresh": 12.5,
       "target_2yr_return_pct": 100.0,
       "origin": "EXPLORE_NEW",
-      "last_evaluated_at": "2026-12-05T18:39:53.888966+00:00",
-      "data_end_date": "2026-12-05",
-      "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
-      "oos_verified": true,
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
+      "failure_reason": "OOS_FAIL",
+      "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": 167.5,
+      "robust_score": -1088.74,
       "full_period": {
-        "final_equity": 11769.74,
-        "net_pnl": 1769.74,
-        "return_pct": 17.7,
-        "cagr_pct": 8.18,
-        "projected_2yr_return_pct": 17.04,
-        "projected_2yr_equity_dkk": 11704.0,
+        "final_equity": 10983.06,
+        "net_pnl": 983.06,
+        "return_pct": 9.83,
+        "cagr_pct": 4.63,
+        "projected_2yr_return_pct": 9.48,
+        "projected_2yr_equity_dkk": 10948.0,
         "trades": 74,
-        "win_rate": 43.2,
+        "win_rate": 40.5,
         "max_dd_dkk": 1961.22,
-        "costs_dkk": 2001.54
+        "costs_dkk": 2005.53
       },
       "train_70pct": {
-        "final_equity": 11104.71,
-        "net_pnl": 1104.71,
-        "return_pct": 11.05,
-        "cagr_pct": 7.5,
-        "projected_2yr_return_pct": 15.57,
-        "projected_2yr_equity_dkk": 11557.0,
+        "final_equity": 11393.31,
+        "net_pnl": 1393.31,
+        "return_pct": 13.93,
+        "cagr_pct": 9.42,
+        "projected_2yr_return_pct": 19.74,
+        "projected_2yr_equity_dkk": 11974.0,
         "trades": 44,
         "win_rate": 40.9,
         "max_dd_dkk": 1763.42,
-        "costs_dkk": 1184.15
+        "costs_dkk": 1184.95
       },
       "test_30pct_oos": {
-        "final_equity": 10657.17,
-        "net_pnl": 657.17,
-        "return_pct": 6.57,
-        "cagr_pct": 10.76,
-        "projected_2yr_return_pct": 22.67,
-        "projected_2yr_equity_dkk": 12267.0,
+        "final_equity": 9944.85,
+        "net_pnl": -55.15,
+        "return_pct": -0.55,
+        "cagr_pct": -0.88,
+        "projected_2yr_return_pct": -1.76,
+        "projected_2yr_equity_dkk": 9824.0,
         "trades": 30,
-        "win_rate": 46.7,
+        "win_rate": 40.0,
         "max_dd_dkk": 1368.29,
-        "costs_dkk": 748.56
+        "costs_dkk": 752.18
       },
       "evaluation_history": [
         {
@@ -220812,6 +221395,17 @@
           "oos_net_pnl": 657.17,
           "max_dd_dkk": 1961.22,
           "costs_dkk": 2001.54
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -1088.74,
+          "net_pnl": 983.06,
+          "projected_2yr_return_pct": 9.48,
+          "cagr_pct": 4.63,
+          "oos_net_pnl": -55.15,
+          "max_dd_dkk": 1961.22,
+          "costs_dkk": 2005.53
         }
       ]
     },
@@ -225832,47 +226426,47 @@
       "rsi_thresh": 19.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-05T22:37:25.122130+00:00",
-      "data_end_date": "2026-12-05",
-      "failure_reason": "OOS_FAIL",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
+      "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -2064.97,
+      "robust_score": -2570.72,
       "full_period": {
-        "final_equity": 10141.05,
-        "net_pnl": 141.05,
-        "return_pct": 1.41,
-        "cagr_pct": 0.68,
-        "projected_2yr_return_pct": 1.36,
-        "projected_2yr_equity_dkk": 10136.0,
+        "final_equity": 9830.45,
+        "net_pnl": -169.55,
+        "return_pct": -1.7,
+        "cagr_pct": -0.82,
+        "projected_2yr_return_pct": -1.64,
+        "projected_2yr_equity_dkk": 9836.0,
         "trades": 39,
-        "win_rate": 43.6,
+        "win_rate": 41.0,
         "max_dd_dkk": 1795.73,
-        "costs_dkk": 1153.54
+        "costs_dkk": 1155.11
       },
       "train_70pct": {
-        "final_equity": 9426.71,
-        "net_pnl": -573.29,
-        "return_pct": -5.73,
-        "cagr_pct": -3.99,
-        "projected_2yr_return_pct": -7.83,
-        "projected_2yr_equity_dkk": 9217.0,
+        "final_equity": 9671.8,
+        "net_pnl": -328.2,
+        "return_pct": -3.28,
+        "cagr_pct": -2.28,
+        "projected_2yr_return_pct": -4.5,
+        "projected_2yr_equity_dkk": 9550.0,
         "trades": 25,
         "win_rate": 40.0,
         "max_dd_dkk": 1795.73,
-        "costs_dkk": 847.11
+        "costs_dkk": 847.79
       },
       "test_30pct_oos": {
-        "final_equity": 9804.17,
-        "net_pnl": -195.83,
-        "return_pct": -1.96,
-        "cagr_pct": -3.12,
-        "projected_2yr_return_pct": -6.15,
-        "projected_2yr_equity_dkk": 9385.0,
+        "final_equity": 9503.88,
+        "net_pnl": -496.12,
+        "return_pct": -4.96,
+        "cagr_pct": -7.84,
+        "projected_2yr_return_pct": -15.07,
+        "projected_2yr_equity_dkk": 8493.0,
         "trades": 16,
-        "win_rate": 50.0,
+        "win_rate": 43.8,
         "max_dd_dkk": 1130.37,
-        "costs_dkk": 524.19
+        "costs_dkk": 525.72
       },
       "evaluation_history": [
         {
@@ -225885,6 +226479,17 @@
           "oos_net_pnl": -195.83,
           "max_dd_dkk": 1795.73,
           "costs_dkk": 1153.54
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -2570.72,
+          "net_pnl": -169.55,
+          "projected_2yr_return_pct": -1.64,
+          "cagr_pct": -0.82,
+          "oos_net_pnl": -496.12,
+          "max_dd_dkk": 1795.73,
+          "costs_dkk": 1155.11
         }
       ]
     },
@@ -225900,23 +226505,23 @@
       "rsi_thresh": 9.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T17:36:44.539886+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 1347.44,
+      "robust_score": 1430.44,
       "full_period": {
-        "final_equity": 12990.06,
-        "net_pnl": 2990.06,
-        "return_pct": 29.9,
-        "cagr_pct": 13.46,
-        "projected_2yr_return_pct": 28.73,
-        "projected_2yr_equity_dkk": 12873.0,
+        "final_equity": 13044.15,
+        "net_pnl": 3044.15,
+        "return_pct": 30.44,
+        "cagr_pct": 13.69,
+        "projected_2yr_return_pct": 29.25,
+        "projected_2yr_equity_dkk": 12925.0,
         "trades": 30,
         "win_rate": 46.7,
-        "max_dd_dkk": 1843.24,
-        "costs_dkk": 990.88
+        "max_dd_dkk": 1843.23,
+        "costs_dkk": 990.6
       },
       "train_70pct": {
         "final_equity": 12010.62,
@@ -225927,20 +226532,20 @@
         "projected_2yr_equity_dkk": 12879.0,
         "trades": 21,
         "win_rate": 47.6,
-        "max_dd_dkk": 1843.24,
+        "max_dd_dkk": 1843.23,
         "costs_dkk": 674.44
       },
       "test_30pct_oos": {
-        "final_equity": 10143.13,
-        "net_pnl": 143.13,
-        "return_pct": 1.43,
-        "cagr_pct": 2.31,
-        "projected_2yr_return_pct": 4.67,
-        "projected_2yr_equity_dkk": 10467.0,
+        "final_equity": 10185.35,
+        "net_pnl": 185.35,
+        "return_pct": 1.85,
+        "cagr_pct": 2.99,
+        "projected_2yr_return_pct": 6.07,
+        "projected_2yr_equity_dkk": 10607.0,
         "trades": 11,
         "win_rate": 45.5,
         "max_dd_dkk": 1176.65,
-        "costs_dkk": 347.12
+        "costs_dkk": 346.9
       },
       "evaluation_history": [
         {
@@ -226030,6 +226635,17 @@
           "oos_net_pnl": 143.13,
           "max_dd_dkk": 1843.24,
           "costs_dkk": 990.88
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 1430.44,
+          "net_pnl": 3044.15,
+          "projected_2yr_return_pct": 29.25,
+          "cagr_pct": 13.69,
+          "oos_net_pnl": 185.35,
+          "max_dd_dkk": 1843.23,
+          "costs_dkk": 990.6
         }
       ]
     },
@@ -227287,27 +227903,27 @@
       "rsi_thresh": 12.5,
       "target_2yr_return_pct": 100.0,
       "origin": "EXPLORE_NEW",
-      "last_evaluated_at": "2026-12-06T18:36:44.959036+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -3008.24,
+      "robust_score": -2972.6,
       "full_period": {
-        "final_equity": 9534.66,
-        "net_pnl": -465.34,
-        "return_pct": -4.65,
-        "cagr_pct": -2.27,
-        "projected_2yr_return_pct": -4.5,
-        "projected_2yr_equity_dkk": 9550.0,
+        "final_equity": 9556.26,
+        "net_pnl": -443.74,
+        "return_pct": -4.44,
+        "cagr_pct": -2.17,
+        "projected_2yr_return_pct": -4.29,
+        "projected_2yr_equity_dkk": 9571.0,
         "trades": 63,
         "win_rate": 38.1,
-        "max_dd_dkk": 2232.83,
-        "costs_dkk": 1553.73
+        "max_dd_dkk": 2232.82,
+        "costs_dkk": 1553.62
       },
       "train_70pct": {
-        "final_equity": 10302.27,
-        "net_pnl": 302.27,
+        "final_equity": 10302.3,
+        "net_pnl": 302.3,
         "return_pct": 3.02,
         "cagr_pct": 2.08,
         "projected_2yr_return_pct": 4.2,
@@ -227318,16 +227934,16 @@
         "costs_dkk": 961.95
       },
       "test_30pct_oos": {
-        "final_equity": 9612.19,
-        "net_pnl": -387.81,
-        "return_pct": -3.88,
-        "cagr_pct": -6.15,
-        "projected_2yr_return_pct": -11.92,
-        "projected_2yr_equity_dkk": 8808.0,
+        "final_equity": 9633.96,
+        "net_pnl": -366.04,
+        "return_pct": -3.66,
+        "cagr_pct": -5.81,
+        "projected_2yr_return_pct": -11.28,
+        "projected_2yr_equity_dkk": 8872.0,
         "trades": 26,
         "win_rate": 42.3,
         "max_dd_dkk": 877.74,
-        "costs_dkk": 597.0
+        "costs_dkk": 596.89
       },
       "evaluation_history": [
         {
@@ -227351,6 +227967,17 @@
           "oos_net_pnl": -387.81,
           "max_dd_dkk": 2232.83,
           "costs_dkk": 1553.73
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -2972.6,
+          "net_pnl": -443.74,
+          "projected_2yr_return_pct": -4.29,
+          "cagr_pct": -2.17,
+          "oos_net_pnl": -366.04,
+          "max_dd_dkk": 2232.82,
+          "costs_dkk": 1553.62
         }
       ]
     },
@@ -227864,27 +228491,27 @@
       "rsi_thresh": 19.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T04:54:23.999145+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 1781.05,
+      "robust_score": 1525.81,
       "full_period": {
-        "final_equity": 13238.79,
-        "net_pnl": 3238.79,
-        "return_pct": 32.39,
-        "cagr_pct": 14.5,
-        "projected_2yr_return_pct": 31.11,
-        "projected_2yr_equity_dkk": 13111.0,
+        "final_equity": 13073.0,
+        "net_pnl": 3073.0,
+        "return_pct": 30.73,
+        "cagr_pct": 13.81,
+        "projected_2yr_return_pct": 29.53,
+        "projected_2yr_equity_dkk": 12953.0,
         "trades": 30,
         "win_rate": 46.7,
         "max_dd_dkk": 1927.29,
-        "costs_dkk": 971.74
+        "costs_dkk": 972.58
       },
       "train_70pct": {
-        "final_equity": 11868.77,
-        "net_pnl": 1868.77,
+        "final_equity": 11868.78,
+        "net_pnl": 1868.78,
         "return_pct": 18.69,
         "cagr_pct": 12.56,
         "projected_2yr_return_pct": 26.69,
@@ -227895,16 +228522,16 @@
         "costs_dkk": 669.31
       },
       "test_30pct_oos": {
-        "final_equity": 10500.32,
-        "net_pnl": 500.32,
-        "return_pct": 5.0,
-        "cagr_pct": 8.15,
-        "projected_2yr_return_pct": 16.97,
-        "projected_2yr_equity_dkk": 11697.0,
+        "final_equity": 10368.83,
+        "net_pnl": 368.83,
+        "return_pct": 3.69,
+        "cagr_pct": 5.99,
+        "projected_2yr_return_pct": 12.33,
+        "projected_2yr_equity_dkk": 11233.0,
         "trades": 11,
         "win_rate": 45.5,
         "max_dd_dkk": 1098.64,
-        "costs_dkk": 332.86
+        "costs_dkk": 333.53
       },
       "evaluation_history": [
         {
@@ -227928,6 +228555,17 @@
           "oos_net_pnl": 500.32,
           "max_dd_dkk": 1927.29,
           "costs_dkk": 971.74
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 1525.81,
+          "net_pnl": 3073.0,
+          "projected_2yr_return_pct": 29.53,
+          "cagr_pct": 13.81,
+          "oos_net_pnl": 368.83,
+          "max_dd_dkk": 1927.29,
+          "costs_dkk": 972.58
         }
       ]
     },
@@ -235370,23 +236008,23 @@
       "rsi_thresh": 5.0,
       "target_2yr_return_pct": 100.0,
       "origin": "EXPLORE_NEW",
-      "last_evaluated_at": "2026-12-06T05:50:19.503115+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
-      "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
-      "oos_verified": true,
+      "failure_reason": "OOS_FAIL",
+      "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -1273.05,
+      "robust_score": -1411.47,
       "full_period": {
-        "final_equity": 10492.12,
-        "net_pnl": 492.12,
-        "return_pct": 4.92,
-        "cagr_pct": 2.35,
-        "projected_2yr_return_pct": 4.75,
-        "projected_2yr_equity_dkk": 10475.0,
+        "final_equity": 10406.89,
+        "net_pnl": 406.89,
+        "return_pct": 4.07,
+        "cagr_pct": 1.94,
+        "projected_2yr_return_pct": 3.93,
+        "projected_2yr_equity_dkk": 10393.0,
         "trades": 28,
         "win_rate": 42.9,
         "max_dd_dkk": 1059.87,
-        "costs_dkk": 863.28
+        "costs_dkk": 863.72
       },
       "train_70pct": {
         "final_equity": 10669.61,
@@ -235401,16 +236039,16 @@
         "costs_dkk": 530.35
       },
       "test_30pct_oos": {
-        "final_equity": 10069.07,
-        "net_pnl": 69.07,
-        "return_pct": 0.69,
-        "cagr_pct": 1.11,
-        "projected_2yr_return_pct": 2.23,
-        "projected_2yr_equity_dkk": 10223.0,
+        "final_equity": 9987.28,
+        "net_pnl": -12.72,
+        "return_pct": -0.13,
+        "cagr_pct": -0.2,
+        "projected_2yr_return_pct": -0.41,
+        "projected_2yr_equity_dkk": 9959.0,
         "trades": 10,
         "win_rate": 40.0,
         "max_dd_dkk": 663.64,
-        "costs_dkk": 320.11
+        "costs_dkk": 320.52
       },
       "evaluation_history": [
         {
@@ -235423,6 +236061,17 @@
           "oos_net_pnl": 69.07,
           "max_dd_dkk": 1059.87,
           "costs_dkk": 863.28
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -1411.47,
+          "net_pnl": 406.89,
+          "projected_2yr_return_pct": 3.93,
+          "cagr_pct": 1.94,
+          "oos_net_pnl": -12.72,
+          "max_dd_dkk": 1059.87,
+          "costs_dkk": 863.72
         }
       ]
     },
@@ -236649,23 +237298,23 @@
       "rsi_thresh": 15.0,
       "target_2yr_return_pct": 100.0,
       "origin": "EXPLORE_NEW",
-      "last_evaluated_at": "2026-12-06T06:53:28.460114+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -3870.59,
+      "robust_score": -4339.57,
       "full_period": {
-        "final_equity": 9032.11,
-        "net_pnl": -967.89,
-        "return_pct": -9.68,
-        "cagr_pct": -4.8,
-        "projected_2yr_return_pct": -9.36,
-        "projected_2yr_equity_dkk": 9064.0,
+        "final_equity": 8751.52,
+        "net_pnl": -1248.48,
+        "return_pct": -12.48,
+        "cagr_pct": -6.24,
+        "projected_2yr_return_pct": -12.08,
+        "projected_2yr_equity_dkk": 8792.0,
         "trades": 63,
-        "win_rate": 39.7,
-        "max_dd_dkk": 2894.98,
-        "costs_dkk": 1598.81
+        "win_rate": 38.1,
+        "max_dd_dkk": 2894.97,
+        "costs_dkk": 1600.23
       },
       "train_70pct": {
         "final_equity": 9925.8,
@@ -236680,16 +237329,16 @@
         "costs_dkk": 1004.5
       },
       "test_30pct_oos": {
-        "final_equity": 9501.89,
-        "net_pnl": -498.11,
-        "return_pct": -4.98,
-        "cagr_pct": -7.87,
-        "projected_2yr_return_pct": -15.13,
-        "projected_2yr_equity_dkk": 8487.0,
+        "final_equity": 9206.7,
+        "net_pnl": -793.3,
+        "return_pct": -7.93,
+        "cagr_pct": -12.42,
+        "projected_2yr_return_pct": -23.31,
+        "projected_2yr_equity_dkk": 7669.0,
         "trades": 26,
-        "win_rate": 46.2,
+        "win_rate": 42.3,
         "max_dd_dkk": 1237.43,
-        "costs_dkk": 623.13
+        "costs_dkk": 624.63
       },
       "evaluation_history": [
         {
@@ -236702,6 +237351,17 @@
           "oos_net_pnl": -498.11,
           "max_dd_dkk": 2894.98,
           "costs_dkk": 1598.81
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -4339.57,
+          "net_pnl": -1248.48,
+          "projected_2yr_return_pct": -12.08,
+          "cagr_pct": -6.24,
+          "oos_net_pnl": -793.3,
+          "max_dd_dkk": 2894.97,
+          "costs_dkk": 1600.23
         }
       ]
     },
@@ -241697,7 +242357,7 @@
       "rsi_thresh": 17.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T12:45:47.876870+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
@@ -241742,6 +242402,17 @@
       "evaluation_history": [
         {
           "evaluated_at": "2026-12-06T12:45:47.876870+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -2238.54,
+          "net_pnl": -70.74,
+          "projected_2yr_return_pct": -0.68,
+          "cagr_pct": -0.34,
+          "oos_net_pnl": -318.37,
+          "max_dd_dkk": 1424.03,
+          "costs_dkk": 1005.25
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
           "data_end_date": "2026-12-06",
           "robust_score": -2238.54,
           "net_pnl": -70.74,
@@ -242807,23 +243478,23 @@
       "rsi_thresh": 10.0,
       "target_2yr_return_pct": 100.0,
       "origin": "EXPLORE_NEW",
-      "last_evaluated_at": "2026-12-06T12:45:47.876870+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -3984.62,
+      "robust_score": -3922.64,
       "full_period": {
-        "final_equity": 8920.94,
-        "net_pnl": -1079.06,
-        "return_pct": -10.79,
-        "cagr_pct": -5.36,
-        "projected_2yr_return_pct": -10.44,
-        "projected_2yr_equity_dkk": 8956.0,
+        "final_equity": 8958.28,
+        "net_pnl": -1041.72,
+        "return_pct": -10.42,
+        "cagr_pct": -5.17,
+        "projected_2yr_return_pct": -10.08,
+        "projected_2yr_equity_dkk": 8992.0,
         "trades": 69,
         "win_rate": 37.7,
-        "max_dd_dkk": 2414.24,
-        "costs_dkk": 1646.49
+        "max_dd_dkk": 2414.23,
+        "costs_dkk": 1646.31
       },
       "train_70pct": {
         "final_equity": 10114.21,
@@ -242838,16 +243509,16 @@
         "costs_dkk": 1013.07
       },
       "test_30pct_oos": {
-        "final_equity": 9192.05,
-        "net_pnl": -807.95,
-        "return_pct": -8.08,
-        "cagr_pct": -12.65,
-        "projected_2yr_return_pct": -23.7,
-        "projected_2yr_equity_dkk": 7630.0,
+        "final_equity": 9230.52,
+        "net_pnl": -769.48,
+        "return_pct": -7.69,
+        "cagr_pct": -12.06,
+        "projected_2yr_return_pct": -22.67,
+        "projected_2yr_equity_dkk": 7733.0,
         "trades": 29,
         "win_rate": 41.4,
         "max_dd_dkk": 1056.74,
-        "costs_dkk": 651.46
+        "costs_dkk": 651.26
       },
       "evaluation_history": [
         {
@@ -242860,6 +243531,17 @@
           "oos_net_pnl": -807.95,
           "max_dd_dkk": 2414.24,
           "costs_dkk": 1646.49
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -3922.64,
+          "net_pnl": -1041.72,
+          "projected_2yr_return_pct": -10.08,
+          "cagr_pct": -5.17,
+          "oos_net_pnl": -769.48,
+          "max_dd_dkk": 2414.23,
+          "costs_dkk": 1646.31
         }
       ]
     },
@@ -243022,23 +243704,23 @@
       "rsi_thresh": 12.5,
       "target_2yr_return_pct": 100.0,
       "origin": "EXPLORE_NEW",
-      "last_evaluated_at": "2026-12-06T14:40:32.590502+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "OOS_FAIL",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -2057.5,
+      "robust_score": -2140.86,
       "full_period": {
-        "final_equity": 10196.01,
-        "net_pnl": 196.01,
-        "return_pct": 1.96,
-        "cagr_pct": 0.94,
-        "projected_2yr_return_pct": 1.89,
-        "projected_2yr_equity_dkk": 10189.0,
+        "final_equity": 10144.35,
+        "net_pnl": 144.35,
+        "return_pct": 1.44,
+        "cagr_pct": 0.69,
+        "projected_2yr_return_pct": 1.39,
+        "projected_2yr_equity_dkk": 10139.0,
         "trades": 73,
         "win_rate": 38.4,
         "max_dd_dkk": 1597.65,
-        "costs_dkk": 1327.17
+        "costs_dkk": 1327.44
       },
       "train_70pct": {
         "final_equity": 10866.62,
@@ -243053,16 +243735,16 @@
         "costs_dkk": 757.95
       },
       "test_30pct_oos": {
-        "final_equity": 9554.64,
-        "net_pnl": -445.36,
-        "return_pct": -4.45,
-        "cagr_pct": -7.05,
-        "projected_2yr_return_pct": -13.61,
-        "projected_2yr_equity_dkk": 8639.0,
+        "final_equity": 9506.24,
+        "net_pnl": -493.76,
+        "return_pct": -4.94,
+        "cagr_pct": -7.81,
+        "projected_2yr_return_pct": -15.0,
+        "projected_2yr_equity_dkk": 8500.0,
         "trades": 30,
         "win_rate": 36.7,
         "max_dd_dkk": 793.59,
-        "costs_dkk": 537.21
+        "costs_dkk": 537.46
       },
       "evaluation_history": [
         {
@@ -243086,6 +243768,17 @@
           "oos_net_pnl": -445.36,
           "max_dd_dkk": 1597.65,
           "costs_dkk": 1327.17
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -2140.86,
+          "net_pnl": 144.35,
+          "projected_2yr_return_pct": 1.39,
+          "cagr_pct": 0.69,
+          "oos_net_pnl": -493.76,
+          "max_dd_dkk": 1597.65,
+          "costs_dkk": 1327.44
         }
       ]
     },
@@ -243440,24 +244133,24 @@
       "max_positions": 3,
       "rsi_thresh": 10.0,
       "target_2yr_return_pct": 100.0,
-      "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T13:55:46.500628+00:00",
+      "origin": "EXPLORE_NEW",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": 2577.35,
+      "robust_score": 2512.96,
       "full_period": {
-        "final_equity": 13688.45,
-        "net_pnl": 3688.45,
-        "return_pct": 36.88,
-        "cagr_pct": 16.37,
-        "projected_2yr_return_pct": 35.41,
-        "projected_2yr_equity_dkk": 13541.0,
+        "final_equity": 13646.62,
+        "net_pnl": 3646.62,
+        "return_pct": 36.47,
+        "cagr_pct": 16.19,
+        "projected_2yr_return_pct": 35.01,
+        "projected_2yr_equity_dkk": 13501.0,
         "trades": 45,
         "win_rate": 40.0,
         "max_dd_dkk": 1601.09,
-        "costs_dkk": 1122.81
+        "costs_dkk": 1123.03
       },
       "train_70pct": {
         "final_equity": 11761.52,
@@ -243469,19 +244162,19 @@
         "trades": 32,
         "win_rate": 37.5,
         "max_dd_dkk": 1601.09,
-        "costs_dkk": 783.32
+        "costs_dkk": 783.33
       },
       "test_30pct_oos": {
-        "final_equity": 10836.26,
-        "net_pnl": 836.26,
-        "return_pct": 8.36,
-        "cagr_pct": 13.76,
-        "projected_2yr_return_pct": 29.41,
-        "projected_2yr_equity_dkk": 12941.0,
+        "final_equity": 10803.14,
+        "net_pnl": 803.14,
+        "return_pct": 8.03,
+        "cagr_pct": 13.2,
+        "projected_2yr_return_pct": 28.14,
+        "projected_2yr_equity_dkk": 12814.0,
         "trades": 16,
         "win_rate": 43.8,
         "max_dd_dkk": 956.57,
-        "costs_dkk": 381.07
+        "costs_dkk": 381.24
       },
       "evaluation_history": [
         {
@@ -243494,6 +244187,17 @@
           "oos_net_pnl": 836.26,
           "max_dd_dkk": 1601.09,
           "costs_dkk": 1122.81
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 2512.96,
+          "net_pnl": 3646.62,
+          "projected_2yr_return_pct": 35.01,
+          "cagr_pct": 16.19,
+          "oos_net_pnl": 803.14,
+          "max_dd_dkk": 1601.09,
+          "costs_dkk": 1123.03
         }
       ]
     },
@@ -243645,23 +244349,23 @@
       "rsi_thresh": 5.0,
       "target_2yr_return_pct": 100.0,
       "origin": "EXPLORE_NEW",
-      "last_evaluated_at": "2026-12-06T13:55:46.500628+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "HIGH_COST_DRAG",
       "oos_verified": false,
       "doubles_in_2yr": false,
-      "robust_score": -2507.82,
+      "robust_score": -2487.14,
       "full_period": {
-        "final_equity": 9939.59,
-        "net_pnl": -60.41,
-        "return_pct": -0.6,
-        "cagr_pct": -0.29,
-        "projected_2yr_return_pct": -0.58,
-        "projected_2yr_equity_dkk": 9942.0,
+        "final_equity": 9952.34,
+        "net_pnl": -47.66,
+        "return_pct": -0.48,
+        "cagr_pct": -0.23,
+        "projected_2yr_return_pct": -0.46,
+        "projected_2yr_equity_dkk": 9954.0,
         "trades": 20,
         "win_rate": 40.0,
         "max_dd_dkk": 2046.95,
-        "costs_dkk": 874.66
+        "costs_dkk": 874.59
       },
       "train_70pct": {
         "final_equity": 9590.82,
@@ -243676,16 +244380,16 @@
         "costs_dkk": 693.25
       },
       "test_30pct_oos": {
-        "final_equity": 9555.45,
-        "net_pnl": -444.55,
-        "return_pct": -4.45,
-        "cagr_pct": -7.04,
-        "projected_2yr_return_pct": -13.58,
-        "projected_2yr_equity_dkk": 8642.0,
+        "final_equity": 9567.7,
+        "net_pnl": -432.3,
+        "return_pct": -4.32,
+        "cagr_pct": -6.85,
+        "projected_2yr_return_pct": -13.23,
+        "projected_2yr_equity_dkk": 8677.0,
         "trades": 9,
         "win_rate": 44.4,
         "max_dd_dkk": 1296.95,
-        "costs_dkk": 424.08
+        "costs_dkk": 424.02
       },
       "evaluation_history": [
         {
@@ -243698,6 +244402,17 @@
           "oos_net_pnl": -444.55,
           "max_dd_dkk": 2046.95,
           "costs_dkk": 874.66
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -2487.14,
+          "net_pnl": -47.66,
+          "projected_2yr_return_pct": -0.46,
+          "cagr_pct": -0.23,
+          "oos_net_pnl": -432.3,
+          "max_dd_dkk": 2046.95,
+          "costs_dkk": 874.59
         }
       ]
     },
@@ -243985,23 +244700,23 @@
       "rsi_thresh": 10.0,
       "target_2yr_return_pct": 100.0,
       "origin": "EXPLORE_NEW",
-      "last_evaluated_at": "2026-12-06T13:55:46.500628+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
       "oos_verified": true,
       "doubles_in_2yr": false,
-      "robust_score": -583.33,
+      "robust_score": -602.29,
       "full_period": {
-        "final_equity": 10736.52,
-        "net_pnl": 736.52,
-        "return_pct": 7.37,
-        "cagr_pct": 3.49,
-        "projected_2yr_return_pct": 7.1,
-        "projected_2yr_equity_dkk": 10710.0,
+        "final_equity": 10725.09,
+        "net_pnl": 725.09,
+        "return_pct": 7.25,
+        "cagr_pct": 3.44,
+        "projected_2yr_return_pct": 6.99,
+        "projected_2yr_equity_dkk": 10699.0,
         "trades": 52,
         "win_rate": 36.5,
         "max_dd_dkk": 1303.74,
-        "costs_dkk": 721.88
+        "costs_dkk": 721.93
       },
       "train_70pct": {
         "final_equity": 10328.3,
@@ -244016,16 +244731,16 @@
         "costs_dkk": 480.22
       },
       "test_30pct_oos": {
-        "final_equity": 11059.92,
-        "net_pnl": 1059.92,
-        "return_pct": 10.6,
-        "cagr_pct": 17.55,
-        "projected_2yr_return_pct": 38.18,
-        "projected_2yr_equity_dkk": 13818.0,
+        "final_equity": 11048.15,
+        "net_pnl": 1048.15,
+        "return_pct": 10.48,
+        "cagr_pct": 17.35,
+        "projected_2yr_return_pct": 37.71,
+        "projected_2yr_equity_dkk": 13771.0,
         "trades": 18,
         "win_rate": 38.9,
         "max_dd_dkk": 721.23,
-        "costs_dkk": 256.45
+        "costs_dkk": 256.51
       },
       "evaluation_history": [
         {
@@ -244038,6 +244753,17 @@
           "oos_net_pnl": 1059.92,
           "max_dd_dkk": 1303.74,
           "costs_dkk": 721.88
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -602.29,
+          "net_pnl": 725.09,
+          "projected_2yr_return_pct": 6.99,
+          "cagr_pct": 3.44,
+          "oos_net_pnl": 1048.15,
+          "max_dd_dkk": 1303.74,
+          "costs_dkk": 721.93
         }
       ]
     },
@@ -244755,7 +245481,7 @@
       "rsi_thresh": 7.5,
       "target_2yr_return_pct": 100.0,
       "origin": "EXPLORE_NEW",
-      "last_evaluated_at": "2026-12-06T14:40:32.590502+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "OOS_FAIL",
       "oos_verified": false,
@@ -244774,8 +245500,8 @@
         "costs_dkk": 1495.09
       },
       "train_70pct": {
-        "final_equity": 11362.35,
-        "net_pnl": 1362.35,
+        "final_equity": 11362.36,
+        "net_pnl": 1362.36,
         "return_pct": 13.62,
         "cagr_pct": 9.22,
         "projected_2yr_return_pct": 19.29,
@@ -244800,6 +245526,17 @@
       "evaluation_history": [
         {
           "evaluated_at": "2026-12-06T14:40:32.590502+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -1024.55,
+          "net_pnl": 937.69,
+          "projected_2yr_return_pct": 9.04,
+          "cagr_pct": 4.42,
+          "oos_net_pnl": -211.35,
+          "max_dd_dkk": 1406.2,
+          "costs_dkk": 1495.09
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
           "data_end_date": "2026-12-06",
           "robust_score": -1024.55,
           "net_pnl": 937.69,
@@ -247225,7 +247962,7 @@
       "rsi_thresh": 20.0,
       "target_2yr_return_pct": 100.0,
       "origin": "REFINE_2YR_TARGET",
-      "last_evaluated_at": "2026-12-06T17:36:44.539886+00:00",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
       "data_end_date": "2026-12-06",
       "failure_reason": "OOS_FAIL",
       "oos_verified": false,
@@ -247270,6 +248007,17 @@
       "evaluation_history": [
         {
           "evaluated_at": "2026-12-06T17:36:44.539886+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -2105.88,
+          "net_pnl": 100.06,
+          "projected_2yr_return_pct": 0.97,
+          "cagr_pct": 0.48,
+          "oos_net_pnl": -351.02,
+          "max_dd_dkk": 1557.09,
+          "costs_dkk": 929.75
+        },
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
           "data_end_date": "2026-12-06",
           "robust_score": -2105.88,
           "net_pnl": 100.06,
@@ -248921,6 +249669,1026 @@
           "oos_net_pnl": -605.69,
           "max_dd_dkk": 2119.53,
           "costs_dkk": 1708.66
+        }
+      ]
+    },
+    {
+      "id": "SQUEEZE_20_S1_C4.0_A3.0_P4_R18.0",
+      "label": "Volatility Squeeze | Geninvest 4.0% | Long+Short | ATR 3.0 | 4 pladser",
+      "entry_style": "SQUEEZE_20",
+      "allow_short": true,
+      "compounding_pct": 4.0,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 3.0,
+      "max_positions": 4,
+      "rsi_thresh": 18.0,
+      "target_2yr_return_pct": 100.0,
+      "origin": "REFINE_2YR_TARGET",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
+      "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
+      "oos_verified": true,
+      "doubles_in_2yr": false,
+      "robust_score": 852.79,
+      "full_period": {
+        "final_equity": 12451.7,
+        "net_pnl": 2451.7,
+        "return_pct": 24.52,
+        "cagr_pct": 11.17,
+        "projected_2yr_return_pct": 23.58,
+        "projected_2yr_equity_dkk": 12358.0,
+        "trades": 52,
+        "win_rate": 38.5,
+        "max_dd_dkk": 1987.19,
+        "costs_dkk": 1121.53
+      },
+      "train_70pct": {
+        "final_equity": 11498.95,
+        "net_pnl": 1498.95,
+        "return_pct": 14.99,
+        "cagr_pct": 10.12,
+        "projected_2yr_return_pct": 21.27,
+        "projected_2yr_equity_dkk": 12127.0,
+        "trades": 34,
+        "win_rate": 38.2,
+        "max_dd_dkk": 1987.19,
+        "costs_dkk": 776.95
+      },
+      "test_30pct_oos": {
+        "final_equity": 10485.82,
+        "net_pnl": 485.82,
+        "return_pct": 4.86,
+        "cagr_pct": 7.91,
+        "projected_2yr_return_pct": 16.45,
+        "projected_2yr_equity_dkk": 11645.0,
+        "trades": 18,
+        "win_rate": 38.9,
+        "max_dd_dkk": 1052.94,
+        "costs_dkk": 328.13
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 852.79,
+          "net_pnl": 2451.7,
+          "projected_2yr_return_pct": 23.58,
+          "cagr_pct": 11.17,
+          "oos_net_pnl": 485.82,
+          "max_dd_dkk": 1987.19,
+          "costs_dkk": 1121.53
+        }
+      ]
+    },
+    {
+      "id": "SQUEEZE_20_S0_C4.0_A2.75_P4_R22.0",
+      "label": "Volatility Squeeze | Geninvest 4.0% | Long Only | ATR 2.75 | 4 pladser",
+      "entry_style": "SQUEEZE_20",
+      "allow_short": false,
+      "compounding_pct": 4.0,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 2.75,
+      "max_positions": 4,
+      "rsi_thresh": 22.0,
+      "target_2yr_return_pct": 100.0,
+      "origin": "REFINE_2YR_TARGET",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
+      "failure_reason": "OOS_FAIL",
+      "oos_verified": false,
+      "doubles_in_2yr": false,
+      "robust_score": -733.37,
+      "full_period": {
+        "final_equity": 11349.86,
+        "net_pnl": 1349.86,
+        "return_pct": 13.5,
+        "cagr_pct": 6.3,
+        "projected_2yr_return_pct": 13.0,
+        "projected_2yr_equity_dkk": 11300.0,
+        "trades": 29,
+        "win_rate": 41.4,
+        "max_dd_dkk": 1636.87,
+        "costs_dkk": 824.05
+      },
+      "train_70pct": {
+        "final_equity": 11782.55,
+        "net_pnl": 1782.55,
+        "return_pct": 17.83,
+        "cagr_pct": 11.99,
+        "projected_2yr_return_pct": 25.42,
+        "projected_2yr_equity_dkk": 12542.0,
+        "trades": 18,
+        "win_rate": 50.0,
+        "max_dd_dkk": 1581.55,
+        "costs_dkk": 544.35
+      },
+      "test_30pct_oos": {
+        "final_equity": 9589.35,
+        "net_pnl": -410.65,
+        "return_pct": -4.11,
+        "cagr_pct": -6.51,
+        "projected_2yr_return_pct": -12.59,
+        "projected_2yr_equity_dkk": 8741.0,
+        "trades": 14,
+        "win_rate": 35.7,
+        "max_dd_dkk": 1178.31,
+        "costs_dkk": 297.47
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -733.37,
+          "net_pnl": 1349.86,
+          "projected_2yr_return_pct": 13.0,
+          "cagr_pct": 6.3,
+          "oos_net_pnl": -410.65,
+          "max_dd_dkk": 1636.87,
+          "costs_dkk": 824.05
+        }
+      ]
+    },
+    {
+      "id": "SQUEEZE_20_S1_C4.0_A3.0_P2_R17.0",
+      "label": "Volatility Squeeze | Geninvest 4.0% | Long+Short | ATR 3.0 | 2 pladser",
+      "entry_style": "SQUEEZE_20",
+      "allow_short": true,
+      "compounding_pct": 4.0,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 3.0,
+      "max_positions": 2,
+      "rsi_thresh": 17.0,
+      "target_2yr_return_pct": 100.0,
+      "origin": "REFINE_2YR_TARGET",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
+      "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
+      "oos_verified": true,
+      "doubles_in_2yr": false,
+      "robust_score": 1382.46,
+      "full_period": {
+        "final_equity": 12949.6,
+        "net_pnl": 2949.6,
+        "return_pct": 29.5,
+        "cagr_pct": 13.29,
+        "projected_2yr_return_pct": 28.35,
+        "projected_2yr_equity_dkk": 12835.0,
+        "trades": 30,
+        "win_rate": 46.7,
+        "max_dd_dkk": 1982.08,
+        "costs_dkk": 944.72
+      },
+      "train_70pct": {
+        "final_equity": 11842.82,
+        "net_pnl": 1842.82,
+        "return_pct": 18.43,
+        "cagr_pct": 12.39,
+        "projected_2yr_return_pct": 26.31,
+        "projected_2yr_equity_dkk": 12631.0,
+        "trades": 21,
+        "win_rate": 47.6,
+        "max_dd_dkk": 1982.08,
+        "costs_dkk": 663.03
+      },
+      "test_30pct_oos": {
+        "final_equity": 10402.68,
+        "net_pnl": 402.68,
+        "return_pct": 4.03,
+        "cagr_pct": 6.54,
+        "projected_2yr_return_pct": 13.51,
+        "projected_2yr_equity_dkk": 11351.0,
+        "trades": 11,
+        "win_rate": 45.5,
+        "max_dd_dkk": 966.53,
+        "costs_dkk": 310.45
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 1382.46,
+          "net_pnl": 2949.6,
+          "projected_2yr_return_pct": 28.35,
+          "cagr_pct": 13.29,
+          "oos_net_pnl": 402.68,
+          "max_dd_dkk": 1982.08,
+          "costs_dkk": 944.72
+        }
+      ]
+    },
+    {
+      "id": "SQUEEZE_20_S1_C4.0_A2.75_P3_R13.0",
+      "label": "Volatility Squeeze | Geninvest 4.0% | Long+Short | ATR 2.75 | 3 pladser",
+      "entry_style": "SQUEEZE_20",
+      "allow_short": true,
+      "compounding_pct": 4.0,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 2.75,
+      "max_positions": 3,
+      "rsi_thresh": 13.0,
+      "target_2yr_return_pct": 100.0,
+      "origin": "REFINE_2YR_TARGET",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
+      "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
+      "oos_verified": true,
+      "doubles_in_2yr": false,
+      "robust_score": 2512.96,
+      "full_period": {
+        "final_equity": 13646.62,
+        "net_pnl": 3646.62,
+        "return_pct": 36.47,
+        "cagr_pct": 16.19,
+        "projected_2yr_return_pct": 35.01,
+        "projected_2yr_equity_dkk": 13501.0,
+        "trades": 45,
+        "win_rate": 40.0,
+        "max_dd_dkk": 1601.09,
+        "costs_dkk": 1123.03
+      },
+      "train_70pct": {
+        "final_equity": 11761.52,
+        "net_pnl": 1761.52,
+        "return_pct": 17.62,
+        "cagr_pct": 11.85,
+        "projected_2yr_return_pct": 25.11,
+        "projected_2yr_equity_dkk": 12511.0,
+        "trades": 32,
+        "win_rate": 37.5,
+        "max_dd_dkk": 1601.09,
+        "costs_dkk": 783.33
+      },
+      "test_30pct_oos": {
+        "final_equity": 10803.14,
+        "net_pnl": 803.14,
+        "return_pct": 8.03,
+        "cagr_pct": 13.2,
+        "projected_2yr_return_pct": 28.14,
+        "projected_2yr_equity_dkk": 12814.0,
+        "trades": 16,
+        "win_rate": 43.8,
+        "max_dd_dkk": 956.57,
+        "costs_dkk": 381.24
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 2512.96,
+          "net_pnl": 3646.62,
+          "projected_2yr_return_pct": 35.01,
+          "cagr_pct": 16.19,
+          "oos_net_pnl": 803.14,
+          "max_dd_dkk": 1601.09,
+          "costs_dkk": 1123.03
+        }
+      ]
+    },
+    {
+      "id": "SQUEEZE_20_S1_C4.5_A3.0_P2_R9.0",
+      "label": "Volatility Squeeze | Geninvest 4.5% | Long+Short | ATR 3.0 | 2 pladser",
+      "entry_style": "SQUEEZE_20",
+      "allow_short": true,
+      "compounding_pct": 4.5,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 3.0,
+      "max_positions": 2,
+      "rsi_thresh": 9.0,
+      "target_2yr_return_pct": 100.0,
+      "origin": "REFINE_2YR_TARGET",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
+      "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
+      "oos_verified": true,
+      "doubles_in_2yr": false,
+      "robust_score": 1525.81,
+      "full_period": {
+        "final_equity": 13073.0,
+        "net_pnl": 3073.0,
+        "return_pct": 30.73,
+        "cagr_pct": 13.81,
+        "projected_2yr_return_pct": 29.53,
+        "projected_2yr_equity_dkk": 12953.0,
+        "trades": 30,
+        "win_rate": 46.7,
+        "max_dd_dkk": 1927.29,
+        "costs_dkk": 972.58
+      },
+      "train_70pct": {
+        "final_equity": 11868.78,
+        "net_pnl": 1868.78,
+        "return_pct": 18.69,
+        "cagr_pct": 12.56,
+        "projected_2yr_return_pct": 26.69,
+        "projected_2yr_equity_dkk": 12669.0,
+        "trades": 21,
+        "win_rate": 47.6,
+        "max_dd_dkk": 1927.29,
+        "costs_dkk": 669.31
+      },
+      "test_30pct_oos": {
+        "final_equity": 10368.83,
+        "net_pnl": 368.83,
+        "return_pct": 3.69,
+        "cagr_pct": 5.99,
+        "projected_2yr_return_pct": 12.33,
+        "projected_2yr_equity_dkk": 11233.0,
+        "trades": 11,
+        "win_rate": 45.5,
+        "max_dd_dkk": 1098.64,
+        "costs_dkk": 333.53
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 1525.81,
+          "net_pnl": 3073.0,
+          "projected_2yr_return_pct": 29.53,
+          "cagr_pct": 13.81,
+          "oos_net_pnl": 368.83,
+          "max_dd_dkk": 1927.29,
+          "costs_dkk": 972.58
+        }
+      ]
+    },
+    {
+      "id": "SQUEEZE_20_S0_C5.0_A2.75_P3_R13.0",
+      "label": "Volatility Squeeze | Geninvest 5.0% | Long Only | ATR 2.75 | 3 pladser",
+      "entry_style": "SQUEEZE_20",
+      "allow_short": false,
+      "compounding_pct": 5.0,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 2.75,
+      "max_positions": 3,
+      "rsi_thresh": 13.0,
+      "target_2yr_return_pct": 100.0,
+      "origin": "REFINE_2YR_TARGET",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
+      "failure_reason": "OOS_FAIL",
+      "oos_verified": false,
+      "doubles_in_2yr": false,
+      "robust_score": -790.58,
+      "full_period": {
+        "final_equity": 11337.26,
+        "net_pnl": 1337.26,
+        "return_pct": 13.37,
+        "cagr_pct": 6.25,
+        "projected_2yr_return_pct": 12.88,
+        "projected_2yr_equity_dkk": 11288.0,
+        "trades": 27,
+        "win_rate": 40.7,
+        "max_dd_dkk": 1707.99,
+        "costs_dkk": 867.48
+      },
+      "train_70pct": {
+        "final_equity": 11637.75,
+        "net_pnl": 1637.75,
+        "return_pct": 16.38,
+        "cagr_pct": 11.04,
+        "projected_2yr_return_pct": 23.3,
+        "projected_2yr_equity_dkk": 12330.0,
+        "trades": 18,
+        "win_rate": 50.0,
+        "max_dd_dkk": 1451.06,
+        "costs_dkk": 578.52
+      },
+      "test_30pct_oos": {
+        "final_equity": 9553.52,
+        "net_pnl": -446.48,
+        "return_pct": -4.46,
+        "cagr_pct": -7.07,
+        "projected_2yr_return_pct": -13.64,
+        "projected_2yr_equity_dkk": 8636.0,
+        "trades": 11,
+        "win_rate": 36.4,
+        "max_dd_dkk": 1224.39,
+        "costs_dkk": 301.74
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -790.58,
+          "net_pnl": 1337.26,
+          "projected_2yr_return_pct": 12.88,
+          "cagr_pct": 6.25,
+          "oos_net_pnl": -446.48,
+          "max_dd_dkk": 1707.99,
+          "costs_dkk": 867.48
+        }
+      ]
+    },
+    {
+      "id": "SQUEEZE_20_S0_C4.5_A2.5_P2_R20.0",
+      "label": "Volatility Squeeze | Geninvest 4.5% | Long Only | ATR 2.5 | 2 pladser",
+      "entry_style": "SQUEEZE_20",
+      "allow_short": false,
+      "compounding_pct": 4.5,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 2.5,
+      "max_positions": 2,
+      "rsi_thresh": 20.0,
+      "target_2yr_return_pct": 100.0,
+      "origin": "REFINE_2YR_TARGET",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
+      "failure_reason": "OOS_FAIL",
+      "oos_verified": false,
+      "doubles_in_2yr": false,
+      "robust_score": -893.91,
+      "full_period": {
+        "final_equity": 11071.46,
+        "net_pnl": 1071.46,
+        "return_pct": 10.71,
+        "cagr_pct": 5.04,
+        "projected_2yr_return_pct": 10.33,
+        "projected_2yr_equity_dkk": 11033.0,
+        "trades": 23,
+        "win_rate": 43.5,
+        "max_dd_dkk": 1374.62,
+        "costs_dkk": 837.68
+      },
+      "train_70pct": {
+        "final_equity": 10296.05,
+        "net_pnl": 296.05,
+        "return_pct": 2.96,
+        "cagr_pct": 2.03,
+        "projected_2yr_return_pct": 4.11,
+        "projected_2yr_equity_dkk": 10411.0,
+        "trades": 17,
+        "win_rate": 47.1,
+        "max_dd_dkk": 1374.62,
+        "costs_dkk": 583.86
+      },
+      "test_30pct_oos": {
+        "final_equity": 9721.59,
+        "net_pnl": -278.41,
+        "return_pct": -2.78,
+        "cagr_pct": -4.43,
+        "projected_2yr_return_pct": -8.67,
+        "projected_2yr_equity_dkk": 9133.0,
+        "trades": 10,
+        "win_rate": 30.0,
+        "max_dd_dkk": 1012.78,
+        "costs_dkk": 331.01
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -893.91,
+          "net_pnl": 1071.46,
+          "projected_2yr_return_pct": 10.33,
+          "cagr_pct": 5.04,
+          "oos_net_pnl": -278.41,
+          "max_dd_dkk": 1374.62,
+          "costs_dkk": 837.68
+        }
+      ]
+    },
+    {
+      "id": "SQUEEZE_20_S1_C1.5_A2.5_P2_R5.0",
+      "label": "Volatility Squeeze | Geninvest 1.5% | Long+Short | ATR 2.5 | 2 pladser",
+      "entry_style": "SQUEEZE_20",
+      "allow_short": true,
+      "compounding_pct": 1.5,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 2.5,
+      "max_positions": 2,
+      "rsi_thresh": 5.0,
+      "target_2yr_return_pct": 100.0,
+      "origin": "EXPLORE_NEW",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
+      "failure_reason": "OOS_FAIL",
+      "oos_verified": false,
+      "doubles_in_2yr": false,
+      "robust_score": -1565.14,
+      "full_period": {
+        "final_equity": 10201.44,
+        "net_pnl": 201.44,
+        "return_pct": 2.01,
+        "cagr_pct": 0.97,
+        "projected_2yr_return_pct": 1.94,
+        "projected_2yr_equity_dkk": 10194.0,
+        "trades": 39,
+        "win_rate": 41.0,
+        "max_dd_dkk": 779.1,
+        "costs_dkk": 619.46
+      },
+      "train_70pct": {
+        "final_equity": 10235.24,
+        "net_pnl": 235.24,
+        "return_pct": 2.35,
+        "cagr_pct": 1.62,
+        "projected_2yr_return_pct": 3.26,
+        "projected_2yr_equity_dkk": 10326.0,
+        "trades": 25,
+        "win_rate": 40.0,
+        "max_dd_dkk": 779.1,
+        "costs_dkk": 393.91
+      },
+      "test_30pct_oos": {
+        "final_equity": 9954.01,
+        "net_pnl": -45.99,
+        "return_pct": -0.46,
+        "cagr_pct": -0.74,
+        "projected_2yr_return_pct": -1.47,
+        "projected_2yr_equity_dkk": 9853.0,
+        "trades": 16,
+        "win_rate": 43.8,
+        "max_dd_dkk": 362.69,
+        "costs_dkk": 248.54
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -1565.14,
+          "net_pnl": 201.44,
+          "projected_2yr_return_pct": 1.94,
+          "cagr_pct": 0.97,
+          "oos_net_pnl": -45.99,
+          "max_dd_dkk": 779.1,
+          "costs_dkk": 619.46
+        }
+      ]
+    },
+    {
+      "id": "SQUEEZE_20_S1_C3.5_A3.0_P3_R7.5",
+      "label": "Volatility Squeeze | Geninvest 3.5% | Long+Short | ATR 3.0 | 3 pladser",
+      "entry_style": "SQUEEZE_20",
+      "allow_short": true,
+      "compounding_pct": 3.5,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 3.0,
+      "max_positions": 3,
+      "rsi_thresh": 7.5,
+      "target_2yr_return_pct": 100.0,
+      "origin": "EXPLORE_NEW",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
+      "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
+      "oos_verified": true,
+      "doubles_in_2yr": false,
+      "robust_score": 1494.53,
+      "full_period": {
+        "final_equity": 12822.71,
+        "net_pnl": 2822.71,
+        "return_pct": 28.23,
+        "cagr_pct": 12.75,
+        "projected_2yr_return_pct": 27.13,
+        "projected_2yr_equity_dkk": 12713.0,
+        "trades": 44,
+        "win_rate": 43.2,
+        "max_dd_dkk": 1829.66,
+        "costs_dkk": 1032.66
+      },
+      "train_70pct": {
+        "final_equity": 11540.74,
+        "net_pnl": 1540.74,
+        "return_pct": 15.41,
+        "cagr_pct": 10.4,
+        "projected_2yr_return_pct": 21.88,
+        "projected_2yr_equity_dkk": 12188.0,
+        "trades": 30,
+        "win_rate": 43.3,
+        "max_dd_dkk": 1829.66,
+        "costs_dkk": 716.71
+      },
+      "test_30pct_oos": {
+        "final_equity": 10810.51,
+        "net_pnl": 810.51,
+        "return_pct": 8.11,
+        "cagr_pct": 13.33,
+        "projected_2yr_return_pct": 28.43,
+        "projected_2yr_equity_dkk": 12843.0,
+        "trades": 14,
+        "win_rate": 42.9,
+        "max_dd_dkk": 877.53,
+        "costs_dkk": 297.45
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": 1494.53,
+          "net_pnl": 2822.71,
+          "projected_2yr_return_pct": 27.13,
+          "cagr_pct": 12.75,
+          "oos_net_pnl": 810.51,
+          "max_dd_dkk": 1829.66,
+          "costs_dkk": 1032.66
+        }
+      ]
+    },
+    {
+      "id": "SQUEEZE_20_S1_C5.0_A2.25_P1_R10.0",
+      "label": "Volatility Squeeze | Geninvest 5.0% | Long+Short | ATR 2.25 | 1 pladser",
+      "entry_style": "SQUEEZE_20",
+      "allow_short": true,
+      "compounding_pct": 5.0,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 2.25,
+      "max_positions": 1,
+      "rsi_thresh": 10.0,
+      "target_2yr_return_pct": 100.0,
+      "origin": "EXPLORE_NEW",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
+      "failure_reason": "DEEP_DRAWDOWN",
+      "oos_verified": false,
+      "doubles_in_2yr": false,
+      "robust_score": -4492.77,
+      "full_period": {
+        "final_equity": 8531.64,
+        "net_pnl": -1468.36,
+        "return_pct": -14.68,
+        "cagr_pct": -7.38,
+        "projected_2yr_return_pct": -14.22,
+        "projected_2yr_equity_dkk": 8578.0,
+        "trades": 22,
+        "win_rate": 36.4,
+        "max_dd_dkk": 2929.35,
+        "costs_dkk": 1166.3
+      },
+      "train_70pct": {
+        "final_equity": 10314.46,
+        "net_pnl": 314.46,
+        "return_pct": 3.14,
+        "cagr_pct": 2.16,
+        "projected_2yr_return_pct": 4.37,
+        "projected_2yr_equity_dkk": 10437.0,
+        "trades": 15,
+        "win_rate": 40.0,
+        "max_dd_dkk": 1631.28,
+        "costs_dkk": 743.93
+      },
+      "test_30pct_oos": {
+        "final_equity": 9428.32,
+        "net_pnl": -571.68,
+        "return_pct": -5.72,
+        "cagr_pct": -9.02,
+        "projected_2yr_return_pct": -17.22,
+        "projected_2yr_equity_dkk": 8278.0,
+        "trades": 10,
+        "win_rate": 40.0,
+        "max_dd_dkk": 1379.53,
+        "costs_dkk": 524.8
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -4492.77,
+          "net_pnl": -1468.36,
+          "projected_2yr_return_pct": -14.22,
+          "cagr_pct": -7.38,
+          "oos_net_pnl": -571.68,
+          "max_dd_dkk": 2929.35,
+          "costs_dkk": 1166.3
+        }
+      ]
+    },
+    {
+      "id": "SQUEEZE_20_S1_C2.0_A1.8_P3_R15.0",
+      "label": "Volatility Squeeze | Geninvest 2.0% | Long+Short | ATR 1.8 | 3 pladser",
+      "entry_style": "SQUEEZE_20",
+      "allow_short": true,
+      "compounding_pct": 2.0,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 1.8,
+      "max_positions": 3,
+      "rsi_thresh": 15.0,
+      "target_2yr_return_pct": 100.0,
+      "origin": "EXPLORE_NEW",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
+      "failure_reason": "OOS_FAIL",
+      "oos_verified": false,
+      "doubles_in_2yr": false,
+      "robust_score": -1231.52,
+      "full_period": {
+        "final_equity": 10891.0,
+        "net_pnl": 891.0,
+        "return_pct": 8.91,
+        "cagr_pct": 4.21,
+        "projected_2yr_return_pct": 8.59,
+        "projected_2yr_equity_dkk": 10859.0,
+        "trades": 71,
+        "win_rate": 42.3,
+        "max_dd_dkk": 1582.6,
+        "costs_dkk": 1762.07
+      },
+      "train_70pct": {
+        "final_equity": 11584.79,
+        "net_pnl": 1584.79,
+        "return_pct": 15.85,
+        "cagr_pct": 10.69,
+        "projected_2yr_return_pct": 22.52,
+        "projected_2yr_equity_dkk": 12252.0,
+        "trades": 43,
+        "win_rate": 44.2,
+        "max_dd_dkk": 1580.54,
+        "costs_dkk": 1044.05
+      },
+      "test_30pct_oos": {
+        "final_equity": 9605.07,
+        "net_pnl": -394.93,
+        "return_pct": -3.95,
+        "cagr_pct": -6.26,
+        "projected_2yr_return_pct": -12.13,
+        "projected_2yr_equity_dkk": 8787.0,
+        "trades": 28,
+        "win_rate": 39.3,
+        "max_dd_dkk": 1039.12,
+        "costs_dkk": 635.38
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -1231.52,
+          "net_pnl": 891.0,
+          "projected_2yr_return_pct": 8.59,
+          "cagr_pct": 4.21,
+          "oos_net_pnl": -394.93,
+          "max_dd_dkk": 1582.6,
+          "costs_dkk": 1762.07
+        }
+      ]
+    },
+    {
+      "id": "SQUEEZE_20_S1_C2.5_A2.5_P3_R7.5",
+      "label": "Volatility Squeeze | Geninvest 2.5% | Long+Short | ATR 2.5 | 3 pladser",
+      "entry_style": "SQUEEZE_20",
+      "allow_short": true,
+      "compounding_pct": 2.5,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 2.5,
+      "max_positions": 3,
+      "rsi_thresh": 7.5,
+      "target_2yr_return_pct": 100.0,
+      "origin": "EXPLORE_NEW",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
+      "failure_reason": "OOS_FAIL",
+      "oos_verified": false,
+      "doubles_in_2yr": false,
+      "robust_score": -1766.84,
+      "full_period": {
+        "final_equity": 10508.3,
+        "net_pnl": 508.3,
+        "return_pct": 5.08,
+        "cagr_pct": 2.42,
+        "projected_2yr_return_pct": 4.9,
+        "projected_2yr_equity_dkk": 10490.0,
+        "trades": 54,
+        "win_rate": 37.0,
+        "max_dd_dkk": 2263.49,
+        "costs_dkk": 1157.84
+      },
+      "train_70pct": {
+        "final_equity": 10198.79,
+        "net_pnl": 198.79,
+        "return_pct": 1.99,
+        "cagr_pct": 1.37,
+        "projected_2yr_return_pct": 2.76,
+        "projected_2yr_equity_dkk": 10276.0,
+        "trades": 35,
+        "win_rate": 37.1,
+        "max_dd_dkk": 2263.49,
+        "costs_dkk": 782.38
+      },
+      "test_30pct_oos": {
+        "final_equity": 9887.17,
+        "net_pnl": -112.83,
+        "return_pct": -1.13,
+        "cagr_pct": -1.8,
+        "projected_2yr_return_pct": -3.58,
+        "projected_2yr_equity_dkk": 9642.0,
+        "trades": 22,
+        "win_rate": 36.4,
+        "max_dd_dkk": 727.97,
+        "costs_dkk": 437.17
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -1766.84,
+          "net_pnl": 508.3,
+          "projected_2yr_return_pct": 4.9,
+          "cagr_pct": 2.42,
+          "oos_net_pnl": -112.83,
+          "max_dd_dkk": 2263.49,
+          "costs_dkk": 1157.84
+        }
+      ]
+    },
+    {
+      "id": "SQUEEZE_20_S1_C2.0_A1.5_P3_R12.5",
+      "label": "Volatility Squeeze | Geninvest 2.0% | Long+Short | ATR 1.5 | 3 pladser",
+      "entry_style": "SQUEEZE_20",
+      "allow_short": true,
+      "compounding_pct": 2.0,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 1.5,
+      "max_positions": 3,
+      "rsi_thresh": 12.5,
+      "target_2yr_return_pct": 100.0,
+      "origin": "EXPLORE_NEW",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
+      "failure_reason": "DEEP_DRAWDOWN",
+      "oos_verified": true,
+      "doubles_in_2yr": false,
+      "robust_score": -1731.56,
+      "full_period": {
+        "final_equity": 10401.84,
+        "net_pnl": 401.84,
+        "return_pct": 4.02,
+        "cagr_pct": 1.92,
+        "projected_2yr_return_pct": 3.88,
+        "projected_2yr_equity_dkk": 10388.0,
+        "trades": 76,
+        "win_rate": 39.5,
+        "max_dd_dkk": 2604.13,
+        "costs_dkk": 1983.05
+      },
+      "train_70pct": {
+        "final_equity": 10177.55,
+        "net_pnl": 177.55,
+        "return_pct": 1.78,
+        "cagr_pct": 1.22,
+        "projected_2yr_return_pct": 2.46,
+        "projected_2yr_equity_dkk": 10246.0,
+        "trades": 45,
+        "win_rate": 42.2,
+        "max_dd_dkk": 1893.08,
+        "costs_dkk": 1170.8
+      },
+      "test_30pct_oos": {
+        "final_equity": 10439.7,
+        "net_pnl": 439.7,
+        "return_pct": 4.4,
+        "cagr_pct": 7.15,
+        "projected_2yr_return_pct": 14.81,
+        "projected_2yr_equity_dkk": 11481.0,
+        "trades": 31,
+        "win_rate": 35.5,
+        "max_dd_dkk": 979.17,
+        "costs_dkk": 815.64
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -1731.56,
+          "net_pnl": 401.84,
+          "projected_2yr_return_pct": 3.88,
+          "cagr_pct": 1.92,
+          "oos_net_pnl": 439.7,
+          "max_dd_dkk": 2604.13,
+          "costs_dkk": 1983.05
+        }
+      ]
+    },
+    {
+      "id": "SQUEEZE_20_S1_C4.5_A2.0_P2_R5.0",
+      "label": "Volatility Squeeze | Geninvest 4.5% | Long+Short | ATR 2.0 | 2 pladser",
+      "entry_style": "SQUEEZE_20",
+      "allow_short": true,
+      "compounding_pct": 4.5,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 2.0,
+      "max_positions": 2,
+      "rsi_thresh": 5.0,
+      "target_2yr_return_pct": 100.0,
+      "origin": "EXPLORE_NEW",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
+      "failure_reason": "HIGH_COST_DRAG",
+      "oos_verified": false,
+      "doubles_in_2yr": false,
+      "robust_score": -3655.28,
+      "full_period": {
+        "final_equity": 9214.87,
+        "net_pnl": -785.13,
+        "return_pct": -7.85,
+        "cagr_pct": -3.87,
+        "projected_2yr_return_pct": -7.59,
+        "projected_2yr_equity_dkk": 9241.0,
+        "trades": 56,
+        "win_rate": 33.9,
+        "max_dd_dkk": 2752.69,
+        "costs_dkk": 1839.77
+      },
+      "train_70pct": {
+        "final_equity": 10158.49,
+        "net_pnl": 158.49,
+        "return_pct": 1.58,
+        "cagr_pct": 1.09,
+        "projected_2yr_return_pct": 2.19,
+        "projected_2yr_equity_dkk": 10219.0,
+        "trades": 34,
+        "win_rate": 35.3,
+        "max_dd_dkk": 2648.82,
+        "costs_dkk": 1105.52
+      },
+      "test_30pct_oos": {
+        "final_equity": 9414.29,
+        "net_pnl": -585.71,
+        "return_pct": -5.86,
+        "cagr_pct": -9.23,
+        "projected_2yr_return_pct": -17.61,
+        "projected_2yr_equity_dkk": 8239.0,
+        "trades": 22,
+        "win_rate": 31.8,
+        "max_dd_dkk": 1420.82,
+        "costs_dkk": 749.12
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -3655.28,
+          "net_pnl": -785.13,
+          "projected_2yr_return_pct": -7.59,
+          "cagr_pct": -3.87,
+          "oos_net_pnl": -585.71,
+          "max_dd_dkk": 2752.69,
+          "costs_dkk": 1839.77
+        }
+      ]
+    },
+    {
+      "id": "SQUEEZE_20_S1_C2.5_A3.0_P4_R5.0",
+      "label": "Volatility Squeeze | Geninvest 2.5% | Long+Short | ATR 3.0 | 4 pladser",
+      "entry_style": "SQUEEZE_20",
+      "allow_short": true,
+      "compounding_pct": 2.5,
+      "fixed_risk_dkk": 200.0,
+      "atr_mult": 3.0,
+      "max_positions": 4,
+      "rsi_thresh": 5.0,
+      "target_2yr_return_pct": 100.0,
+      "origin": "EXPLORE_NEW",
+      "last_evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+      "data_end_date": "2026-12-06",
+      "failure_reason": "BELOW_2YR_DOUBLE_TARGET",
+      "oos_verified": true,
+      "doubles_in_2yr": false,
+      "robust_score": -92.02,
+      "full_period": {
+        "final_equity": 11486.78,
+        "net_pnl": 1486.78,
+        "return_pct": 14.87,
+        "cagr_pct": 6.92,
+        "projected_2yr_return_pct": 14.32,
+        "projected_2yr_equity_dkk": 11432.0,
+        "trades": 52,
+        "win_rate": 38.5,
+        "max_dd_dkk": 1955.23,
+        "costs_dkk": 998.98
+      },
+      "train_70pct": {
+        "final_equity": 10892.68,
+        "net_pnl": 892.68,
+        "return_pct": 8.93,
+        "cagr_pct": 6.08,
+        "projected_2yr_return_pct": 12.53,
+        "projected_2yr_equity_dkk": 11253.0,
+        "trades": 34,
+        "win_rate": 41.2,
+        "max_dd_dkk": 1955.23,
+        "costs_dkk": 664.58
+      },
+      "test_30pct_oos": {
+        "final_equity": 10781.46,
+        "net_pnl": 781.46,
+        "return_pct": 7.81,
+        "cagr_pct": 12.84,
+        "projected_2yr_return_pct": 27.32,
+        "projected_2yr_equity_dkk": 12732.0,
+        "trades": 18,
+        "win_rate": 38.9,
+        "max_dd_dkk": 739.53,
+        "costs_dkk": 294.66
+      },
+      "evaluation_history": [
+        {
+          "evaluated_at": "2026-12-06T19:44:08.409883+00:00",
+          "data_end_date": "2026-12-06",
+          "robust_score": -92.02,
+          "net_pnl": 1486.78,
+          "projected_2yr_return_pct": 14.32,
+          "cagr_pct": 6.92,
+          "oos_net_pnl": 781.46,
+          "max_dd_dkk": 1955.23,
+          "costs_dkk": 998.98
         }
       ]
     }

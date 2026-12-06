@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-06T18:36:44.959036+00:00",
-  "cycles": 91,
+  "updated_at": "2026-12-06T19:44:08.409883+00:00",
+  "cycles": 92,
   "error_counts": {
-    "OOS_FAIL": 1758,
-    "HIGH_COST_DRAG": 1662,
-    "DEEP_DRAWDOWN": 978,
+    "OOS_FAIL": 1781,
+    "HIGH_COST_DRAG": 1684,
+    "DEEP_DRAWDOWN": 984,
     "LOW_WIN_OR_CHOP": 8,
-    "BELOW_2YR_DOUBLE_TARGET": 2790
+    "BELOW_2YR_DOUBLE_TARGET": 2819
   },
   "style_failures": {
-    "SQUEEZE_20": 3797,
-    "DONCHIAN_30": 354,
+    "SQUEEZE_20": 3866,
+    "DONCHIAN_30": 356,
     "DONCHIAN_15": 2280,
     "DONCHIAN_20": 21,
     "RSI2_SWING": 20,
-    "SMA_TREND": 371,
-    "DONCHIAN_55": 353
+    "SMA_TREND": 374,
+    "DONCHIAN_55": 359
   },
   "top_performers": [
     {
@@ -1074,7 +1074,7 @@
     }
   ],
   "adaptation_notes": [
-    "Hyppigste fejlkilde registreret: BELOW_2YR_DOUBLE_TARGET (2790 forekomster).",
+    "Hyppigste fejlkilde registreret: BELOW_2YR_DOUBLE_TARGET (2819 forekomster).",
     "Førende strategi (geninvesterer 5.0% gevinst/indsats): Volatility Squeeze | Geninvest 5.0% | Long+Short | ATR 2.75 | 3 pladser | Est. 2-års afkast: +49.0% (mål: +100.0%, CAGR: +22.1%/år)."
   ]
 }
