@@ -1,6 +1,6 @@
 {
   "status": "OK",
-  "timestamp": "2026-12-05T23:35:06.759385+00:00",
+  "timestamp": "2026-12-06T00:44:47.349765+00:00",
   "fact_locks": {
     "max_initial_capital_dkk": 10000.0,
     "leverage": 1.0,
@@ -12,29 +12,29 @@
     "out_of_sample_split": "70% train / 30% unseen test"
   },
   "data_period": {
-    "start_date": "2025-07-02",
-    "oos_split_date": "2026-07-02",
-    "end_date": "2026-12-05",
+    "start_date": "2025-07-03",
+    "oos_split_date": "2026-07-03",
+    "end_date": "2026-12-06",
     "verified_assets": 12
   },
   "learning_summary": {
-    "updated_at": "2026-12-05T23:35:06.759385+00:00",
-    "cycles": 74,
+    "updated_at": "2026-12-06T00:44:47.349765+00:00",
+    "cycles": 75,
     "error_counts": {
-      "OOS_FAIL": 1383,
-      "HIGH_COST_DRAG": 1355,
-      "DEEP_DRAWDOWN": 885,
+      "OOS_FAIL": 1406,
+      "HIGH_COST_DRAG": 1369,
+      "DEEP_DRAWDOWN": 889,
       "LOW_WIN_OR_CHOP": 8,
-      "BELOW_2YR_DOUBLE_TARGET": 2205
+      "BELOW_2YR_DOUBLE_TARGET": 2244
     },
     "style_failures": {
-      "SQUEEZE_20": 2648,
-      "DONCHIAN_30": 284,
+      "SQUEEZE_20": 2718,
+      "DONCHIAN_30": 286,
       "DONCHIAN_15": 2280,
       "DONCHIAN_20": 21,
       "RSI2_SWING": 20,
-      "SMA_TREND": 301,
-      "DONCHIAN_55": 282
+      "SMA_TREND": 305,
+      "DONCHIAN_55": 286
     },
     "top_performers": [
       {
@@ -1159,13 +1159,13 @@
       }
     ],
     "adaptation_notes": [
-      "Hyppigste fejlkilde registreret: BELOW_2YR_DOUBLE_TARGET (2205 forekomster).",
+      "Hyppigste fejlkilde registreret: BELOW_2YR_DOUBLE_TARGET (2244 forekomster).",
       "Førende strategi (geninvesterer 5.0% gevinst/indsats): Volatility Squeeze | Geninvest 5.0% | Long+Short | ATR 2.75 | 3 pladser | Est. 2-års afkast: +51.4% (mål: +100.0%, CAGR: +23.1%/år)."
     ]
   },
   "batch_tested_this_hour": 80,
-  "candidates_tested": 2737,
-  "oos_verified_count": 1300,
+  "candidates_tested": 2759,
+  "oos_verified_count": 1306,
   "doubles_in_2yr_count": 0,
   "best_verified_strategy": {
     "id": "SQUEEZE_20_S1_C5.0_A2.75_P3_R4.0",
