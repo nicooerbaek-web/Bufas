@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T23:50:47.419513+00:00",
+  "updated_at": "2026-12-09T00:58:36.615340+00:00",
   "live_trading_enabled": false,
   "cash_dkk": 10000.0,
   "portfolio_dkk": 0.0,
@@ -9,7 +9,7 @@
   "open_positions": [],
   "trades": [],
   "cycle_logs": [
-    "Fakta-låst søgning færdig (3453 testet, 1496 godkendt på usete data frem til 2026-12-08): Vinder = Volatility Squeeze | Geninvest 5.0% | Long+Short | ATR 2.75 | 3 pladser | Hele perioden: +4728.00 DKK (+47.28%), omkostninger: 1143.04 DKK | Usete sidste 30%: +1305.60 DKK.",
+    "Fakta-låst søgning færdig (3459 testet, 1499 godkendt på usete data frem til 2026-12-09): Vinder = Volatility Squeeze | Geninvest 5.0% | Long+Short | ATR 2.75 | 3 pladser | Hele perioden: +4728.00 DKK (+47.28%), omkostninger: 1143.04 DKK | Usete sidste 30%: +1305.60 DKK.",
     "[LOG-SYNC ADVARSEL] name 'Path' is not defined",
     "[KØBT - PAPER] AAPL (STOCK): 1.4633 stk @ 354.05 USD | Trailing SL: 335.37",
     "[KØBT - PAPER] META (STOCK): 0.4124 stk @ 660.62 USD | Trailing SL: 594.33"
