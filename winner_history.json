@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-20T00:21:38.189031+00:00",
+  "updated_at": "2026-12-20T05:50:22.940523+00:00",
   "target_2yr_return_pct": 100.0,
   "required_cagr_pct": 41.42,
-  "total_winner_snapshots": 38,
+  "total_winner_snapshots": 39,
   "all_time_best": {
     "recorded_at": "2026-12-05T16:40:40.325716+00:00",
     "cycle": 67,
@@ -1637,6 +1637,48 @@
         "win_rate": 43.8,
         "max_dd_dkk": 1039.51,
         "costs_dkk": 395.29
+      }
+    },
+    {
+      "recorded_at": "2026-12-20T05:50:22.940523+00:00",
+      "cycle": 168,
+      "data_period": "2025-07-17 -> 2026-12-20",
+      "strategy_id": "SQUEEZE_20_S1_C5.0_A2.75_P3_R25.0",
+      "label": "Volatility Squeeze | Geninvest 5.0% | Long+Short | ATR 2.75 | 3 pladser",
+      "parameters": {
+        "entry_style": "SQUEEZE_20",
+        "compounding_pct": 5.0,
+        "fixed_risk_dkk": 200.0,
+        "atr_mult": 2.75,
+        "max_positions": 3,
+        "rsi_thresh": 25.0
+      },
+      "robust_score": 3570.43,
+      "oos_verified": true,
+      "doubles_in_2yr": false,
+      "full_period": {
+        "final_equity": 14414.68,
+        "net_pnl": 4414.68,
+        "return_pct": 44.15,
+        "cagr_pct": 19.31,
+        "projected_2yr_return_pct": 42.34,
+        "projected_2yr_equity_dkk": 14234.0,
+        "trades": 45,
+        "win_rate": 40.0,
+        "max_dd_dkk": 1462.49,
+        "costs_dkk": 1144.63
+      },
+      "test_30pct_oos": {
+        "final_equity": 11065.04,
+        "net_pnl": 1065.04,
+        "return_pct": 10.65,
+        "cagr_pct": 17.64,
+        "projected_2yr_return_pct": 38.39,
+        "projected_2yr_equity_dkk": 13839.0,
+        "trades": 16,
+        "win_rate": 43.8,
+        "max_dd_dkk": 1039.51,
+        "costs_dkk": 395.94
       }
     }
   ]
