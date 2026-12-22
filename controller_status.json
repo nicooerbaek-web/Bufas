@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-21T23:25:16.093242+00:00",
+  "timestamp": "2026-12-22T05:10:51.575079+00:00",
   "fact_locks": {
     "max_initial_capital_dkk": 10000.0,
     "leverage": 1.0,
@@ -15,7 +15,7 @@
   "risk_can_trade": true,
   "best_verified_strategy": "Volatility Squeeze | Geninvest 4.5% | Long+Short | ATR 2.75 | 3 pladser",
   "logs": [
-    "Fakta-låst søgning færdig (3719 testet, 1743 godkendt på usete data frem til 2026-12-21): Vinder = Volatility Squeeze | Geninvest 4.5% | Long+Short | ATR 2.75 | 3 pladser | Hele perioden: +4156.82 DKK (+41.57%), omkostninger: 1133.72 DKK | Usete sidste 30%: +1072.85 DKK.",
+    "Fakta-låst søgning færdig (3723 testet, 1763 godkendt på usete data frem til 2026-12-22): Vinder = Volatility Squeeze | Geninvest 4.5% | Long+Short | ATR 2.75 | 3 pladser | Hele perioden: +4156.82 DKK (+41.57%), omkostninger: 1133.72 DKK | Usete sidste 30%: +1072.85 DKK.",
     "[LOG-SYNC ADVARSEL] name 'Path' is not defined",
     "[KØBT - PAPER] AMZN (STOCK): 1.5791 stk @ 269.62 USD | Trailing SL: 252.31"
   ]
