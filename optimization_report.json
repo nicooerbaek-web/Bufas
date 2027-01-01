@@ -1,6 +1,6 @@
 {
   "status": "OK",
-  "timestamp": "2027-01-01T09:10:28.451313+00:00",
+  "timestamp": "2027-01-01T17:53:16.504104+00:00",
   "fact_locks": {
     "max_initial_capital_dkk": 10000.0,
     "leverage": 1.0,
@@ -18,23 +18,23 @@
     "verified_assets": 12
   },
   "learning_summary": {
-    "updated_at": "2027-01-01T09:10:28.451313+00:00",
-    "cycles": 214,
+    "updated_at": "2027-01-01T17:53:16.504104+00:00",
+    "cycles": 215,
     "error_counts": {
-      "OOS_FAIL": 3931,
-      "HIGH_COST_DRAG": 4503,
-      "DEEP_DRAWDOWN": 1393,
+      "OOS_FAIL": 3943,
+      "HIGH_COST_DRAG": 4530,
+      "DEEP_DRAWDOWN": 1396,
       "LOW_WIN_OR_CHOP": 8,
-      "BELOW_2YR_DOUBLE_TARGET": 7201
+      "BELOW_2YR_DOUBLE_TARGET": 7239
     },
     "style_failures": {
-      "SQUEEZE_20": 12251,
-      "DONCHIAN_30": 795,
+      "SQUEEZE_20": 12320,
+      "DONCHIAN_30": 797,
       "DONCHIAN_15": 2280,
       "DONCHIAN_20": 21,
       "RSI2_SWING": 20,
-      "SMA_TREND": 862,
-      "DONCHIAN_55": 807
+      "SMA_TREND": 867,
+      "DONCHIAN_55": 811
     },
     "top_performers": [
       {
@@ -2017,13 +2017,13 @@
       }
     ],
     "adaptation_notes": [
-      "Hyppigste fejlkilde registreret: BELOW_2YR_DOUBLE_TARGET (7201 forekomster).",
+      "Hyppigste fejlkilde registreret: BELOW_2YR_DOUBLE_TARGET (7239 forekomster).",
       "Førende strategi (geninvesterer 5.0% gevinst/indsats): Volatility Squeeze | Geninvest 5.0% | Long+Short | ATR 2.75 | 3 pladser | Est. 2-års afkast: +34.2% (mål: +100.0%, CAGR: +15.8%/år)."
     ]
   },
   "batch_tested_this_hour": 80,
-  "candidates_tested": 3865,
-  "oos_verified_count": 2111,
+  "candidates_tested": 3869,
+  "oos_verified_count": 2121,
   "doubles_in_2yr_count": 0,
   "best_verified_strategy": {
     "id": "SQUEEZE_20_S1_C5.0_A2.75_P3_R19.0",
